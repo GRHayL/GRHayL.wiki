@@ -32,3 +32,15 @@ Note, however, that the gems in `GRHayL` do not require all of these quantities.
 | xa | $X_{\rm a}$ | The alpha particle mass fraction |
 | xh | $X_{\rm h}$ | The heavy nuclei mass fraction |
 | xl | $X_{\rm l}$ | The light nuclei mass fraction |
+
+# ASCII
+
+The contents of ASCII tables are expected to match those of the 3D tables available in the [CompOSE database](https://compose.obspm.fr/). More specifically, for a given equation of state `eos`, the following files are required:
+
+* `eos.t` — contains the temperature in MeV
+* `eos.nb` — contains the baryon number density in ${\rm fm^{-3}}$
+* `eos.yq` — contains the charge fraction of strongly interacting particles
+* `eos.thermo` — contains pressure per baryon, entropy per baryon, scaled baryon chemical potential, scaled charge chemical potential, scaled effective lepton chemical potential, scaled free energy per baryon, and scaled internal energy per baryon.
+* `eos.compo` —  contains the mass fractions
+
+Most of these quantities require adjustments to match those obtained from the HDF5 tables. Here we describe the necessary conversions.
