@@ -15,11 +15,20 @@ Note, however, that the gems in `GRHayL` do not require all of these quantities.
 | Table key | Quantity | Description | 
 |:---------:|:--------:|:------------|
 | logrho | $\log \rho$ | Natural logarithm of the density (in ${\rm g/cm^{3}}$) |
-| logtemp | $\log T$ | Natural logarithm of the temperature (in MeV) |
+| logtemp | $\log T$ | Natural logarithm of the temperature ($T$ in MeV) |
 | ye | $Y_{\rm e}$ | The electron fraction |
-| logpress | $\log P$ | Natural logarithm of the pressure (in cgs units) |
-| logenergy | $\log(\epsilon+\epsilon_{0})$ | Natural logarithm of the specific internal energy (in cgs units) |
-| energy_shift | $\epsilon_{0}$ | Shift added to the energy to avoid negative arguments in the logarithm |
-| entropy | $S$ | The entropy |
-| mu_e | $\mu_{\rm e}$ | The chemical potential of the electron |
-| mu_e | $\mu_{\rm e}$ | The chemical potential of the electron |
+| logpress | $\log P$ | Natural logarithm of the pressure ($P$ in ${\rm dyne/cm^{2}}$) |
+| logenergy | $\log(\epsilon+\epsilon_{0})$ | Natural logarithm of the specific internal energy ($\epsilon$ in ${\rm erg/g}$) |
+| energy_shift | $\epsilon_{0}$ | Shift added to the energy to avoid negative arguments in the logarithm (in ${\rm erg/g}$) |
+| entropy | $S$ | The specific entropy (in $k_{\rm b}/$ baryon) |
+| mu_e | $\mu_{\rm e}$ | The chemical potential of the electron (in MeV) |
+| mu_n | $\mu_{\rm n}$ | The chemical potential of the neutron (in MeV) |
+| mu_p | $\mu_{\rm p}$ | The chemical potential of the proton (in MeV) |
+| munu | $\mu_{\nu}$ | The chemical potential of the neutrino $\mu_{\nu} = \mu_{\rm n} - \mu_{\rm p} + \mu_{\rm e}$ (in MeV) |
+| muhat | $\hat\mu$ | The quantity $\hat\mu = \mu_{\rm n} - \mu_{\rm p}$ (in MeV) |
+| cs2 | $c_{\rm s}^{2}$ | The speed of sound squared (in ${\rm cm^{2}/s^{2}}$) |
+| xn | $X_{\rm n}$ | The neutron mass fraction |
+| xp | $X_{\rm p}$ | The proton mass fraction|
+| xa | $X_{\rm a}$ | The alpha particle mass fraction |
+| xh | $X_{\rm h}$ | The heavy nuclei mass fraction |
+| xl | $X_{\rm l}$ | The light nuclei mass fraction |
