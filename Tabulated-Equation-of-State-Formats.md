@@ -1,3 +1,5 @@
+We provide an overview of how to handle equation of state (EOS) tables. All examples will use `Python` since the programs are simpler to implement and we can focus our discussion on specific details of the files.
+
 # HDF5
 
 The contents of [HDF5](https://www.hdfgroup.org/solutions/hdf5/) tables are assumed to match the ones in [stellarcollapse](https://stellarcollapse.org). These tables provide hydrodynamic quantities as functions of $(\rho, T, Y_{\rm e})$ — the baryonic density, temperature, and electron fraction, respectively. The files are expected to have (at least) the following datasets:
@@ -44,3 +46,26 @@ The contents of ASCII tables are expected to match those of the 3D tables availa
 * `eos.compo` —  contains the mass fractions
 
 Most of these quantities require adjustments to match those obtained from the HDF5 tables. Here we describe the necessary conversions.
+
+## `eos.t`, `eos.nb`, and `eos.yq`
+
+All these files are quite simple to read. Here is an example using [this table](https://compose.obspm.fr/eos/141):
+
+```Python
+>>> t  = loadtxt("eos.t")
+>>> nb = loadtxt("eos.nb")
+>>> yq = loadtxt("eos.yq")
+>>> n_t , t  = int(t[1] ),  t[2:]
+>>> n_nb, nb = int(nb[1]), nb[2:]
+>>> n_yq, yq = int(yq[1]), yq[2:]
+>>> if n_t==len(t) and n_nb==len(nb) and n_yq==len(yq):
+...     print("Successfully read in eos.t, eos.nb, and eos.yq")
+...     print("n_t  =", n_t)
+...     print("n_nb =", n_nb)
+...     print("n_yq =", n_yq)
+... 
+Successfully read in eos.t, eos.nb, and eos.yq
+n_t  = 163
+n_nb = 391
+n_yq = 66
+```
