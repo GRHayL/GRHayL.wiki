@@ -17,9 +17,10 @@ This module is organized as follows
    1. [Code Implementation](#impl)
 
 <a id='introduction'></a>
-# Step 1: Introduction \[Back to [top](#toc)\]
+# Introduction \[Back to [top](#toc)\]
 
-The `HLL_flux` function computes the right-hand side of $\underline{A}_i$. Recall that underlined variables are staggered. The `calculate_phitilde_and_A_gauge_rhs` function provides the gauge contributions to the right-hand side of the induction equation, while this function calculates the contribution from $B$. For example,
+The `HLL_flux` function computes the right-hand side of $\underline{A}_i$. Recall that, as per our notation, underlined variables are staggered. The `calculate_phitilde_and_A_gauge_rhs` function provides the gauge contributions to the right-hand side of the induction equation, while this function calculates the contribution from $\underline{B}$. For example,
+
 $$
 \partial_t A_y = \psi^{6} (v^z B^x - v^x B^z)
 $$
@@ -34,7 +35,7 @@ First, let's look at the arguments of `HLL_flux`:
 double HLL_flux(const A_no_gauge_vars *restrict vars)
 ```
 
-The only argument is a struct containing stencils for the needed input variables. This struct is defined as
+The only argument for this function is a struct containing stencils for the needed input variables. This struct is defined as
 ```
 typedef struct A_no_gauge_vars {
   double psi6;
@@ -46,16 +47,27 @@ typedef struct A_no_gauge_vars {
   double v2rr, v2rl, v2lr, v2ll;
 } A_no_gauge_vars;
 ```
-The 1 and 2 portions of the names come from the curl operation which gives the right-hand side. These $B^i$ are at the staggered grid points and are not cell-centered. The $r$ and $l$ represent the right/left faces. For example, $vxrr$ is the reconstructed right face of $v_x^R$, which is itself the reconstructed right face of $v_x$. The returned value is $A_i^{\rm RHS}$, where $i$ depends on the inputs.
+The 1 and 2 portions of the names come from the curl operation which gives the right-hand side. These $\underline{B}^i$ are at the staggered grid points and are not cell-centered. The $r$ and $l$ represent the right/left faces. For example, `vxrr` is the reconstructed right face of $v_x^R$, which is itself the reconstructed right face of $v_x$. The returned value is $A_i^{\rm RHS}$. Since the function is direction-agnostic, the value of $i$ is determined by the incoming data, not by anything internal to the function.
 
 Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term. In this case,
-\begin{align}
-v_1 &= v_x \\
-v_2 &= v_y \\
-B^1 &= B^x \\
-B^2 &= B^y
-\end{align}
-and so on. That is to say, all the "1" variables are the $x$ components, and the "2" variables are the $y$ components.  For the point $(i,j,k)$, the $v$ variables come from the point $(i+1,j+1,k)$. In general, the directions perpendicular to the $i$ of $A_i^{\rm RHS}$ are increased by 1. The point of $B_1$ variables are from the point $(i,j+1,k)$, and the point of $B_2$ variables are from the point $(i+1,j,k)$. In general, the $B$ variables add 1 to the index $i$ of $A_i^{\rm RHS}$ permuted by 1. Finally, the element `psi6` stores $\psi^{6\phi}$ at the staggered point $(i+\frac{1}{2},j+\frac{1}{2},k)$. In general, `psi6` is staggered in the directions perpendicular to the $i$ of $A_i^{\rm RHS}$. Since $\psi^{6\phi}$ is naturally cell-centered, this usually requires interpolating the point before packing the struct. A table summarizing the grid points for these is given below:
+
+$$
+v_1 = v_x
+$$
+
+$$
+v_2 = v_y
+$$
+
+$$
+\underline{B}^1 = \underline{B}^x
+$$
+
+$$
+\underline{B}^2 = \underline{B}^y
+$$
+
+and so on. That is to say, all the "1" variables are the $x$ components, and the "2" variables are the $y$ components.  For the point $(i,j,k)$, the $v$ variables come from the point $(i+1,j+1,k)$. In general, the directions perpendicular to the $i$ of $A_i^{\rm RHS}$ are increased by 1. The point of $\underline{B}^1$ variables are from the point $(i,j+1,k)$, and the point of $\underline{B}^2$ variables are from the point $(i+1,j,k)$. In general, the $B$ variables add 1 to the index $i$ of $A_i^{\rm RHS}$ permuted by 1. Finally, the element `psi6` stores $\psi^{6\phi}$ at the staggered point $(i+\frac{1}{2},j+\frac{1}{2},k)$. In general, `psi6` is staggered in the directions perpendicular to the $i$ of $A_i^{\rm RHS}$. Since $\psi^{6\phi}$ is naturally cell-centered, this usually requires interpolating the point before packing the struct. A table summarizing the grid points for these is given below:
 
 |  $A_i^{\rm RHS}$ Direction  |  $v$ Index  | $B_1$ Index  | $B_2$ Index  | $psi6$ Index  |
 |:-----------------:|:-------------:|:-----------:|:-----------:|:-----------------------------------:|
@@ -63,7 +75,7 @@ and so on. That is to say, all the "1" variables are the $x$ components, and the
 |         y         | $$(i+1,j,k+1)$$ | $$(i+1,j,k)$$ | $$(i,j,k+1)$$ | $$(i+\frac{1}{2},j,k+\frac{1}{2})$$ |
 |         z         | $$(i+1,j+1,k)$$ | $$(i,j+1,k)$$ | $$(i+1,j,k)$$ | $$(i+\frac{1}{2},j+\frac{1}{2},k)$$ |
 
-To see a practical example of how to pack this grid function, see `A_no_gauge_rhs.c` in the `GRHayL_IGM` implementation. This implementation also shows how to easily produce the desired indices depending on the $A_i^{\rm RHS}$ being computed.
+To see a practical example of how to pack this grid function, see [A_no_gauge_rhs.c](https://github.com/SamuelCupp/GRHayL_beta/blob/main/implementations/GRHayL_IGM/src/A_no_gauge_rhs.c) in the `GRHayL_IGM` implementation. This implementation also shows how to easily produce the desired indices depending on the $A_i^{\rm RHS}$ being computed.
 
 <a id='function'></a>
 ## Code Implementation \[Back to [top](#toc)\]
