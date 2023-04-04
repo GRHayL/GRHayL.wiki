@@ -1,15 +1,10 @@
 # Tutorial: simple_ppm.c
 
-## Authors: Leo Werneck, Zach Etienne, and Samuel Cupp
+Authors: Leo Werneck, Zach Etienne, and Samuel Cupp
 
 **This module is currently under development**
 
-In this tutorial module we explain the function `HLL_flux`. This function computes the right-hand side for $\underline{A}_i$, excluding the gauge contribution.
-
-### Required and recommended citations:
-* **(Required)** Etienne, Z. B., Paschalidis, V., Haas R., Mösta P., and Shapiro, S. L. IllinoisGRMHD: an open-source, user-friendly GRMHD code for dynamical spacetimes. Class. Quantum Grav. 32 (2015) 175009. ([arxiv:1501.07276](http://arxiv.org/abs/1501.07276)).
-* **(Required)** Noble, S. C., Gammie, C. F., McKinney, J. C., Del Zanna, L. Primitive Variable Solvers for Conservative General Relativistic Magnetohydrodynamics. Astrophysical Journal, 641, 626 (2006) ([astro-ph/0512420](https://arxiv.org/abs/astro-ph/0512420)).
-* **(Recommended)** Del Zanna, L., Bucciantini N., Londrillo, P. An efficient shock-capturing central-type scheme for multidimensional relativistic flows - II. Magnetohydrodynamics. A&A 400 (2) 397-413 (2003). DOI: 10.1051/0004-6361:20021641 ([astro-ph/0210618](https://arxiv.org/abs/astro-ph/0210618)).
+TODO: add sources/references
 
 <a id='toc'></a>
 # Table of Contents
