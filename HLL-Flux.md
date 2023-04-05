@@ -19,7 +19,7 @@ This module is organized as follows
 <a id='introduction'></a>
 # Introduction \[Back to [top](#toc)\]
 
-The `HLL_flux` function computes the right-hand side of $\underline{A}_i$. Recall that, as per our notation, underlined variables are staggered. The `calculate_phitilde_and_A_gauge_rhs` function provides the gauge contributions to the right-hand side of the induction equation, while this function calculates the contribution from $\underline{B}$. For example,
+The `HLL_flux` function computes the right-hand side of $\underline{A}_i$. The `calculate_phitilde_and_A_gauge_rhs` function provides the gauge contributions to the right-hand side of the induction equation, while this function calculates the contribution from $B$. For example,
 
 $$
 \partial_t A_y = \psi^{6} (v^z B^x - v^x B^z)
@@ -47,7 +47,7 @@ typedef struct A_no_gauge_vars {
   double v2rr, v2rl, v2lr, v2ll;
 } A_no_gauge_vars;
 ```
-The 1 and 2 portions of the names come from the curl operation which gives the right-hand side. These $\underline{B}^i$ are at the staggered grid points and are not cell-centered. The $r$ and $l$ represent the right/left faces. For example, `vxrr` is the reconstructed right face of $v_x^R$, which is itself the reconstructed right face of $v_x$. The returned value is $A_i^{\rm RHS}$. Since the function is direction-agnostic, the value of $i$ is determined by the incoming data, not by anything internal to the function.
+The 1 and 2 portions of the names come from the curl operation which gives the right-hand side. The $r$ and $l$ represent the right/left faces from reconstruction. This is because, usually, $A_i$ is staggered, while $B$ and $v$ are not. Thus, we require the reconstructed values at the faces. As an example, the staggered vector potential component $\underline{A}_z$ lives at $(i+\frac{1}{2},+\frac{1}{2},k)$. The velocities are generally only known at cell centers, so they must be reconstructed in both the x and y direction to get the value at $(i+\frac{1}{2},+\frac{1}{2},k)$. This leads to the notation for `v1` and `v2`. For a reconstructed $\underline{A}_z$, `v1rr` is $v^x$ reconstructed at $(i+\frac{1}{2},+\frac{1}{2},k)$, taking the right face of both reconstructions. The returned value is $\underline{A}_i^{\rm RHS}$. Since the function is direction-agnostic, the value of $i$ is determined by the incoming data, not by anything internal to the function. In addition, the function is unaware of the actual grid structure, so it could also be used to compute $A_i^{\rm RHS}$ if the cell-centered vector potential is being evolved.
 
 Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term. In this case,
 
