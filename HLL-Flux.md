@@ -4,7 +4,13 @@ Authors: Leo Werneck, Zach Etienne, and Samuel Cupp
 
 **This module is currently under development**
 
-TODO: add sources/references
+**Citations**
+
+GRHayL: TBD
+
+Original code from IllinoisGRMHD: [Etienne, Paschalidis, Haas, Mösta, and Shapiro](http://arxiv.org/abs/1501.07276)
+
+HLL Flux equation: Eq. 44 of [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618)
 
 <a id='introduction'></a>
 # Introduction \[Back to [top](#top)\]
