@@ -38,9 +38,12 @@ The 1 and 2 portions of the names come from the curl operation which gives the r
 
 This function assumes that a staggered quantity $\underline{B}^i$ is known which is staggered only in the direction of $i$. For example, $\underline{B}^x$ is defined at $(i+\frac{1}{2},j,k)$. The $r$ and $\ell$ elements are reconstructed quantities for the single reconstruction of the staggered quantity.
 
+Finally, the element `psi6phi` stores the value of $\tilde{\phi}$ at the staggered point. Since $\tilde{\phi}$ is naturally cell-centered, this usually requires interpolating the point before packing the struct. 
 
 ## Coordinate-specific Example \[Back to [top](#top)\]
-Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term and using the indexing in (TODO: link to GRHayL_IGM). In this case,
+Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term and using the indexing in
+[GRHayL_IGM](https://github.com/SamuelCupp/GRHayL_beta/blob/main/implementations/GRHayL_IGM/src/A_no_gauge_rhs.c)
+. In this case,
 
 $$
 v_1 = v_x
@@ -58,15 +61,15 @@ $$
 \underline{B}^2 = \underline{B}^y
 $$
 
-That is to say, all the "1" variables are the $x$ components, and the "2" variables are the $y$ components. Since the GRHayL reconstruction method reconstructs to $-\frac{1}{2}$, the indices need to be incremented by 1 to get the correct coordinate. For the point $(i,j,k)$, the $v$ variables come from the index $(i+1,j+1,k)$. In general, the directions perpendicular to the $i$ of $A_i^{\rm RHS}$ are increased by 1. The $\underline{B}^1$ variables are from the index $(i,j+1,k)$, and the point of $\underline{B}^2$ variables are from the point $(i+1,j,k)$. In general, the $B$ variables add 1 to the index $i$ of $A_i^{\rm RHS}$ permuted by 1. Finally, the element `psi6` stores $\psi^{6\phi}$ at the staggered point $(i+\frac{1}{2},j+\frac{1}{2},k)$. In general, `psi6` is staggered in the directions perpendicular to the $i$ of $A_i^{\rm RHS}$. Since $\psi^{6\phi}$ is naturally cell-centered, this usually requires interpolating the point before packing the struct. A table summarizing the grid points for these is given below:
+That is to say, all the "1" variables are the $x$ components, and the "2" variables are the $y$ components. Since the GRHayL reconstruction method reconstructs to a point staggered by $-\frac{1}{2}$, the indices need to be incremented by 1 to get the correct coordinate. For the point $(i,j,k)$, the $v$ variables come from the index $(i+1,j+1,k)$. In general, the directions perpendicular to the $i$ of $A_i^{\rm RHS}$ are increased by 1. The $\underline{B}^x$ variables are from the index $(i,j+1,k)$, and the point of $\underline{B}^y$ variables are from the point $(i+1,j,k)$. In general, the $B$ variables add 1 to the index $i$ of $A_i^{\rm RHS}$ permuted by 1. Finally, $\tilde{phi}$ is interpolated to the staggered point. A table summarizing the grid points for these is given below:
 
 |  $A_i^{\rm RHS}$ Direction  |  $v$ Index  | $B_1$ Index  | $B_2$ Index  | $psi6$ Index  |
 |:-----------------:|:-------------:|:-----------:|:-----------:|:-----------------------------------:|
-|         x         | $$(i,j+1,k+1)$$ | $$(i,j,k+1)$$ | $$(i,j+1,k)$$ | $$(i,j+\frac{1}{2},k+\frac{1}{2})$$ |
-|         y         | $$(i+1,j,k+1)$$ | $$(i+1,j,k)$$ | $$(i,j,k+1)$$ | $$(i+\frac{1}{2},j,k+\frac{1}{2})$$ |
-|         z         | $$(i+1,j+1,k)$$ | $$(i,j+1,k)$$ | $$(i+1,j,k)$$ | $$(i+\frac{1}{2},j+\frac{1}{2},k)$$ |
+|         x         | $$(i,j+1,k+1)$$ | $$(i,j,k+1)$$ | $$(i,j+1,k)$$ | Interpolated to $$(i,j+\frac{1}{2},k+\frac{1}{2})$$ |
+|         y         | $$(i+1,j,k+1)$$ | $$(i+1,j,k)$$ | $$(i,j,k+1)$$ | Interpolated to $$(i+\frac{1}{2},j,k+\frac{1}{2})$$ |
+|         z         | $$(i+1,j+1,k)$$ | $$(i,j+1,k)$$ | $$(i+1,j,k)$$ | Interpolated to $$(i+\frac{1}{2},j+\frac{1}{2},k)$$ |
 
-To see a practical example of how to pack this grid function, see [A_no_gauge_rhs.c](https://github.com/SamuelCupp/GRHayL_beta/blob/main/implementations/GRHayL_IGM/src/A_no_gauge_rhs.c) in the `GRHayL_IGM` implementation. This implementation also shows how to easily produce the desired indices depending on the $A_i^{\rm RHS}$ being computed.
+To see a practical example of how to pack this grid function, see [A_no_gauge_rhs.c](https://github.com/SamuelCupp/GRHayL_beta/blob/main/implementations/GRHayL_IGM/src/A_no_gauge_rhs.c) in the `GRHayL_IGM` implementation. This function also demonstrates how to easily produce the desired indices depending on the $A_i^{\rm RHS}$ being computed.
 
 <a id='function'></a>
 ## Code Implementation \[Back to [top](#top)\]
@@ -74,12 +77,12 @@ To see a practical example of how to pack this grid function, see [A_no_gauge_rh
 Within the `HLL_flux` function, we first compute the face values for $A_3^{\rm RHS}$
 
 $$
-\left(A_3^{\rm RHS}\right)_{ij} = \psi^{6\phi} \left( \left(v_1\right)_{ij}\left(B_2\right)_{i} - \left(v_2\right)_{ij}\left(B_2\right)_{j} \right)
+\left(A_3^{\rm RHS}\right)_{mn} = \psi^{6\phi} \left( \left(v_1\right)_{mn}\left(B_2\right)_{m} - \left(v_2\right)_{mn}\left(B_2\right)_{n} \right)
 $$
 
-where $i$,$j$ represent the faces $r$ and $l$. So, $\left(B_1\right)_{r}$ is the struct element `B1r`, and $\left(B_2\right)_{r}$ is the struct element `B2l`.
+where $m$, $n$ represent the faces $r$ and $l$. So, $\left(B_1\right)_{r}$ is the struct element `B1r`, and $\left(B_2\right)_{r}$ is the struct element `B2l`.
 
-We also compute
+We also compute the intermediate quantities
 
 $$
 \Delta \tilde{B}_1 = \psi^{6\phi}\left( \left(B_1\right)_{r} - \left(B_1\right)_{l} \right) \\
@@ -93,7 +96,7 @@ c_1^{\rm sum} = c_1^{\rm min} + c_1^{\rm max} \\
 c_2^{\rm sum} = c_2^{\rm min} + c_2^{\rm max}
 $$
 
-With all of these, we can compute the RHS value using the HLL flux (see [see Del Zanna, Bucciantini & Londrillo A&A 400, 397 (2003), Eq. (44)])
+With all of these, we can compute the RHS value using the HLL flux (see Eq. 44 in [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618))
 
 $$
 A_3^{\rm RHS} = \frac{c_1^{\rm max} c_2^{\rm max}}{c_1^{\rm sum} c_2^{\rm sum}}\left(A_3^{\rm RHS}\right)_{ll}
