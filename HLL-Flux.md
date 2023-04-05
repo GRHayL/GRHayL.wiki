@@ -1,5 +1,3 @@
-# Tutorial: simple_ppm.c
-
 Authors: Leo Werneck, Zach Etienne, and Samuel Cupp
 
 **This module is currently under development**
