@@ -38,7 +38,9 @@ The 1 and 2 portions of the names come from the curl operation which gives the r
 
 This function assumes that a staggered quantity $\underline{B}^i$ is known which is staggered only in the direction of $i$. For example, $\underline{B}^x$ is defined at $(i+\frac{1}{2},j,k)$. The $r$ and $\ell$ elements are reconstructed quantities for the single reconstruction of the staggered quantity.
 
-Finally, the element `psi6phi` stores the value of $\tilde{\phi}$ at the staggered point. Since $\tilde{\phi}$ is naturally cell-centered, this usually requires interpolating the point before packing the struct. 
+The $c$ elements (e.g. `c1_min`) are the characteristic speeds for that point. These can be computed using the `calculate_characteristic_speed_dirn` functions (for [x](https://github.com/SamuelCupp/GRHayL_beta/blob/main/GRHayL/Flux_Source/calculate_characteristic_speed_dirn0.c), [y](https://github.com/SamuelCupp/GRHayL_beta/blob/main/GRHayL/Flux_Source/calculate_characteristic_speed_dirn1.c), and [z](https://github.com/SamuelCupp/GRHayL_beta/blob/main/GRHayL/Flux_Source/calculate_characteristic_speed_dirn2.c)) in the Flux_Source gem. It is important to calculate these values using the properly reconstructed values. For example, the right and left face values for the `dirn0` characteristic speeds should have been reconstructed in the $x$ direction. This is discussed more in their Wiki page(TODO: link to page when created).
+
+Finally, the element `psi6phi` stores the value of $\tilde{\phi}$ at the staggered point. Since $\tilde{\phi}$ is naturally cell-centered, this usually requires interpolating the point before packing the struct.
 
 ## Coordinate-specific Example \[Back to [top](#top)\]
 Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term and using the indexing in
@@ -69,6 +71,8 @@ That is to say, all the "1" variables are the $x$ components, and the "2" variab
 |         y         | $$(i+1,j,k+1)$$ | $$(i+1,j,k)$$ | $$(i,j,k+1)$$ | Interpolated to $$(i+\frac{1}{2},j,k+\frac{1}{2})$$ |
 |         z         | $$(i+1,j+1,k)$$ | $$(i,j+1,k)$$ | $$(i+1,j,k)$$ | Interpolated to $$(i+\frac{1}{2},j+\frac{1}{2},k)$$ |
 
+TODO: explanation of characteristic speed indexing in GRHayL_IGM
+
 To see a practical example of how to pack this grid function, see [A_no_gauge_rhs.c](https://github.com/SamuelCupp/GRHayL_beta/blob/main/implementations/GRHayL_IGM/src/A_no_gauge_rhs.c) in the `GRHayL_IGM` implementation. This function also demonstrates how to easily produce the desired indices depending on the $A_i^{\rm RHS}$ being computed.
 
 <a id='function'></a>
@@ -80,7 +84,7 @@ $$
 \left(A_3^{\rm RHS}\right)_{mn} = \psi^{6\phi} \left( \left(v_1\right)_{mn}\left(B_2\right)_{m} - \left(v_2\right)_{mn}\left(B_2\right)_{n} \right)
 $$
 
-where $m$, $n$ represent the faces $r$ and $l$. So, $\left(B_1\right)_{r}$ is the struct element `B1r`, and $\left(B_2\right)_{r}$ is the struct element `B2l`.
+where $m$, $n$ represent the faces $r$ and $\ell$. So, $\left(B_1\right)_r$ is the struct element `B1r`, and $\left(B_2\right)_r$ is the struct element `B2l`.
 
 We also compute the intermediate quantities
 
