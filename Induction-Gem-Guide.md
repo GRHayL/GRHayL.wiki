@@ -26,7 +26,7 @@ TODO: give explicit definition of $B$, since we do differ from e.g. Noble2D by f
 ```
 double HLL_flux(const A_no_gauge_vars *restrict vars)
 ```
-which directly returns the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `A_no_gauge_vars` struct. The A_no_gauge_vars struct is more complicated than most structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the [HLL Flux](https://github.com/SamuelCupp/GRHayL_beta/wiki/HLL-Flux) documentation before using. This function requires multiple reconstructions of the velocities to get to the staggered gridpoint of $underline{A}_i$, and improperly packing the struct will cause unexpected behavior.
+which directly returns the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `A_no_gauge_vars` struct. The A_no_gauge_vars struct is more complicated than most structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the [HLL Flux](https://github.com/SamuelCupp/GRHayL_beta/wiki/HLL-Flux) documentation before using. This function requires multiple reconstructions of the velocities to get to the staggered gridpoint of $\underline{A}_i$, and improperly packing the struct will cause unexpected behavior.
 
 ## Gauge Terms \[Back to [top](#top)\]
 
@@ -52,8 +52,6 @@ void calculate_phitilde_and_A_gauge_rhs(
       A_gauge_rhs_vars *restrict vars)
 ```
 takes stencils of the intermediate quantities and returns $\underline{\tilde{\Phi}}^{\rm RHS}$ and the gauge contribution to $\underline{A}_i{\rm RHS}$. While users are free to compute these intermediate quantities in their own way, it is highly recommended to use the two functions together.
-
-
 
 # Usage Example \[Back to [top](#top)\]
 
