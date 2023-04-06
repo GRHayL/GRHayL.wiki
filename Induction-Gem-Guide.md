@@ -15,7 +15,7 @@ The `Induction` gem provides several functions assist with computing the right-h
 
 # General Design \[Back to [top](#top)\]
 
-To compute the RHS, several considerations have to be made. First, we need to decide if we have staggered variables. Currently, all `GRHayL` functions assume that the vector potential $A_i$ is staggered in the perpendicular directions (i.e. $A_x$ is staggered in the y,z directions and $A_y$ is staggered in the x,z directions). Due to the implementation of the HLL flux, `GRHayL`'s notation also assumes the presence of a $B^i$ staggered in one direction (i.e. $B^x$ is staggered in the x direction and $B^y$ is staggered in the y direction). However, note that since all `GRHayL` functions only take stencils of variables, whether there is actually a grid variable $B_{\stagger} is entirely unknown to `GRHayL`, so long as it is able to be passed the expected variables. The scalar potential $\underline{\tilde{Phi}}$ is fully staggered to (i+1/2,j+1/2,k+1/2). For clarity, we will label any staggered variables using $\underline{A}$.
+To compute the RHS, several considerations have to be made. First, we need to decide if we have staggered variables. Currently, all `GRHayL` functions assume that the vector potential $A_i$ is staggered in the perpendicular directions (i.e. $A_x$ is staggered in the y,z directions and $A_y$ is staggered in the x,z directions). Due to the implementation of the HLL flux, `GRHayL`'s notation also assumes the presence of a $B^i$ staggered in one direction (i.e. $B^x$ is staggered in the x direction and $B^y$ is staggered in the y direction). However, note that since all `GRHayL` functions only take stencils of variables, whether there is actually a grid variable $B_{\stagger}$ is entirely unknown to `GRHayL`, so long as it is able to be passed the expected variables. The scalar potential $\underline{\tilde{Phi}}$ is fully staggered to (i+1/2,j+1/2,k+1/2). For clarity, we will label any staggered variables using $\underline{A}$.
 
 TODO: give explicit definition of $B$, since we do differ from e.g. Noble2D by factor
 
@@ -30,7 +30,7 @@ which directly returns the RHS contribution. The flux computation is completely 
 
 ## Gauge Terms \[Back to [top](#top)\]
 
-`GRHayL` implements the RHS of $\underline{\tilde{\Phi}}^{\rm RHS}$ and the gauge terms of $underline{A}_i^{\rm RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), the two functions `interpolate_for_A_gauge_rhs` and `calculate_phitilde_and_A_gauge_rhs` are provided to assist with computing these RHS values.
+`GRHayL` implements the RHS of $\underline{\tilde{\Phi}}^{\rm RHS}$ and the gauge terms of $\underline{A}_i^{\rm RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), the two functions `interpolate_for_A_gauge_rhs` and `calculate_phitilde_and_A_gauge_rhs` are provided to assist with computing these RHS values.
 
 The first function
 ```
@@ -40,7 +40,7 @@ void interpolate_for_A_gauge_rhs(
 ```
 takes stencils of the metric quantities and $\underline{A}_i$ and computes intermediaries for the second function. The documentation for interpolate_for_A_gauge_rhs(TODO: link) provides more details about the input and output structs and the expected stencils.
 
-The required input variables are the inverse BSSN metric $\tilde{g}^{ij}, the BSSN variable $\psi$, the lapse and shift, and the vector potential $\underline{A}_i$.
+The required input variables are the inverse BSSN metric $\tilde{g}^{ij}$, the BSSN variable $\psi$, the lapse and shift, and the vector potential $\underline{A}_i$.
 
 The output variables are the lapse, shift, and $\alpha \Phi - \beta^j A_j$ interpolated to the staggered location of $\underline{\tilde{\Phi}}$ (i+1/2,j+1/2,k+1/2), and $\alpha \sqrt{gamma} A_i$ interpolated to the location of $A_i$.
 
