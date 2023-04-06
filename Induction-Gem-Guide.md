@@ -28,7 +28,7 @@ double HLL_flux(const A_no_gauge_vars *restrict vars)
 ```
 which directly returns the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `A_no_gauge_vars` struct. The A_no_gauge_vars struct is more complicated than most structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the [HLL Flux](https://github.com/SamuelCupp/GRHayL_beta/wiki/HLL-Flux) documentation before using. This function requires multiple reconstructions of the velocities to get to the staggered gridpoint of $underline{A}_i$, and improperly packing the struct will cause unexpected behavior.
 
-## Step 2.b: Gauge Terms \[Back to [top](#top)\]
+## Gauge Terms \[Back to [top](#top)\]
 
 `GRHayL` implements the RHS of $\underline{\tilde{\Phi}}^{\rm RHS}$ and the gauge terms of $underline{A}_i^{\rm RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), the two functions `interpolate_for_A_gauge_rhs` and `calculate_phitilde_and_A_gauge_rhs` are provided to assist with computing these RHS values.
 
