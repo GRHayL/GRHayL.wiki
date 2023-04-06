@@ -1,6 +1,6 @@
 <a id='top'></a>
 
-Authors: Leo Werneck, Zach Etienne, and Samuel Cupp
+Authors: Samuel Cupp, Leo Werneck, and Zach Etienne
 
 **This module is currently under development**
 
