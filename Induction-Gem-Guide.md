@@ -1,6 +1,6 @@
 <a id='top'></a>
 
-Authors: Samuel Cupp, Zach Etienne, Leo Werneck
+Authors: Samuel Cupp, Leo Werneck, and Zach Etienne
 
 *This module is currently under development**
 
@@ -52,3 +52,15 @@ void calculate_phitilde_and_A_gauge_rhs(
       A_gauge_rhs_vars *restrict vars)
 ```
 takes stencils of the intermediate quantities and returns $\underline{\tilde{\Phi}}^{\rm RHS}$ and the gauge contribution to $\underline{A}_i{\rm RHS}$. While users are free to compute these intermediate quantities in their own way, it is highly recommended to use the two functions together.
+
+
+
+# Usage Example \[Back to [top](#top)\]
+
+This example is taken from the `GRHayL_IGM` implementation in [evaluate_MHD_rhs.c](https://github.com/SamuelCupp/GRHayL_beta/blob/main/implementations/GRHayL_IGM/src/evaluate_MHD_rhs.c). While this function computes all the RHS variables, only the outline of steps for the induction equation will be included here. Reconstructed variables will be denoted with an $R$ followed by the coordinates they've been reconstructed in.
+
+## Steps
+
+1. Reconstruct $\rho_b$, pressure, $v^i$, $^x$, $B^z$ $\underline{B}_y$ in the $x$ direction using `simple_ppm`
+2. Compute the characteristic speeds in the $x$ direction using `calculate_characteristic_speed_dirn0`
+2. 
