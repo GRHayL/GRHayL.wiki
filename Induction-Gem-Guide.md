@@ -1,5 +1,3 @@
-<a id='top'></a>
-
 Authors: Samuel Cupp, Leo Werneck, and Zach Etienne
 
 ### Required and recommended citations:
@@ -23,34 +21,15 @@ To compute the RHS, several considerations have to be made. First, we need to de
 double ghl_HLL_2D_flux_with_B(const double psi6, const HLL_2D_vars *restrict vars);
 double ghl_HLL_2D_flux_with_Btilde(const HLL_2D_vars *restrict vars);
 ```
-which directly return the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `HLL_2D_vars` struct. The difference between the two functions is based on whether the staggered $B^i$ is densitized or not. The flux calculation is more naturally computed from the densitized $B$ field, so the function which takes undensitized $B$ needs $\psi^6$ to densitize $B$ internally.
+which directly return the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `HLL_2D_vars` struct. The difference between the two functions is based on whether the staggered $B^i$ is densitized or not. The flux calculation is more naturally computed from the densitized $\tilde{B}$ field, so the function which takes undensitized $B$ needs $\psi^6$ to densitize $B$ internally.
 
-The `HLL_2D_vars` struct is more complicated than most GRHayL structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the [HLL Flux]() documentation before using. This function requires multiple reconstructions of the velocities to get to the staggered gridpoint of $A_i$, and improperly packing the struct will cause unexpected behavior.
+The `ghl_HLL_2D_vars` struct is more complicated than most GRHayL structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the function documentation before using. These functions requires multiple reconstructions of the velocities to get to the staggered gridpoint of $A_i$, and improperly packing the struct will cause unexpected behavior.
 
 ## Gauge Terms
 
-`GRHayL` implements the RHS of $\tilde{\Phi}^\mathrm{RHS}$ and the gauge terms of $A_i^\mathrm{RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), the two functions `interpolate_for_A_gauge_rhs` and `calculate_phitilde_and_A_gauge_rhs` are provided to assist with computing these RHS values.
+`GRHayL` implements the RHS of $\tilde{\Phi}^\mathrm{RHS}$ and the gauge terms of $A_i^\mathrm{RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), we split this into two separate stages. First, we provide a variety of interpolators which take spacetime quantities and $A_i$ and compute interpolated quantities. Second, we provide a function to compute $\tilde{\Phi}^\mathrm{RHS}$ using these quantities. The contribution to $A_i^\mathrm{RHS}$ is directly computed from the interpolated quantities, so we do not provide a function for this.
 
-The first function
-```
-void interpolate_for_A_gauge_rhs(
-      A_gauge_vars *restrict gauge_vars,
-      A_gauge_rhs_vars *restrict gauge_rhs_vars)
-```
-takes stencils of the metric quantities and $\underline{A}_i$ and computes intermediaries for the second function. The documentation for interpolate_for_A_gauge_rhs(TODO: link) provides more details about the input and output structs and the expected stencils.
-
-The required input variables are the inverse BSSN metric $\tilde{g}^{ij}$, the BSSN variable $\psi$, the lapse and shift, and the vector potential $\underline{A}_i$.
-
-The output variables are the lapse, shift, and $\alpha \Phi - \beta^j A_j$ interpolated to the staggered location of $\underline{\tilde{\Phi}}$ (i+1/2,j+1/2,k+1/2), and $\alpha \sqrt{gamma} A_i$ interpolated to the location of $A_i$.
-
-
-The second function
-```
-void calculate_phitilde_and_A_gauge_rhs(
-      const double Lorenz_damping_factor,
-      A_gauge_rhs_vars *restrict vars)
-```
-takes stencils of the intermediate quantities and returns $\underline{\tilde{\Phi}}^{\rm RHS}$ and the gauge contribution to $\underline{A}_i{\rm RHS}$. While users are free to compute these intermediate quantities in their own way, it is highly recommended to use the two functions together.
+We provide a set of 'interpolate_with_*' functions which fill an `induction_interp_vars` struct. The returned values are $\alpha \Phi \beta^j A_j$ (a.k.a $A_i^\mathrm{RHS}$ on the fully staggered grid and $\sqrt{-g}\A^i$ on the same staggered grid as $A_i$. The different flavors of these functions depend on the metric quantities available. Depending on the spacetime code, these quantities could be cell-centered or vertex-centered. Additionally, we provide a cell-centered BSSN variant which mimics the behavior of the original IllinoisGRMHD code.
 
 # Usage Example \[Back to [top](#top)\]
 
