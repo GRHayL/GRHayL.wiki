@@ -1,7 +1,7 @@
 # ghl_initialize_metric
 
 ```
-ghl_initialize_metric(
+void ghl_initialize_metric(
       lapse, betax, betay, betaz,
       gxx, gxy, gxz,
       gyy, gyz, gzz,
