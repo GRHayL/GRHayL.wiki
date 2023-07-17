@@ -12,8 +12,17 @@ void ghl_interpolate_with_cell_centered_ADM(
 
 ## Input Arguments:
 - metric_stencil
-  - Type: `metric_quantities`[2][2][2]
-  - Description: A multidimensional array of [ghl_HLL_2D_vars](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_vars) struct. This contains the reconstructed values for the velocities, $\tilde{B}$ field, and characteristic speeds.
+  - Type: 3D array of `metric_quantities`
+  - Description: A multidimensional array of [metric_quantities](https://github.com/GRHayL/GRHayL/wiki/metric_quantities) struct. This contains a stencil of the metric quantities from $(i, j, k)$ to $(i+1, j+1, k+1)$.
+- Ax_stencil
+  - Type: 3D array of double
+  - Description: A multidimensional array of doubles. This contains a stencil of $A_x$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
+- Ay_stencil
+  - Type: 3D array of double
+  - Description: A multidimensional array of doubles. This contains a stencil of $A_y$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
+- Az_stencil
+  - Type: 3D array of double
+  - Description: A multidimensional array of doubles. This contains a stencil of $A_z$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
 
 ## Output Arguments:
 - interp_vars
