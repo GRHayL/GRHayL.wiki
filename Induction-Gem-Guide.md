@@ -29,14 +29,4 @@ The `ghl_HLL_2D_vars` struct is more complicated than most GRHayL structs due to
 
 `GRHayL` implements the RHS of $\tilde{\Phi}^\mathrm{RHS}$ and the gauge terms of $A_i^\mathrm{RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), we split this into two separate stages. First, we provide a variety of interpolators which take spacetime quantities and $A_i$ and compute interpolated quantities. Second, we provide a function to compute $\tilde{\Phi}^\mathrm{RHS}$ using these quantities. The contribution to $A_i^\mathrm{RHS}$ is directly computed from the interpolated quantities, so we do not provide a function for this.
 
-We provide a set of 'interpolate_with_*' functions which fill an `induction_interp_vars` struct. The returned values are $\alpha \Phi \beta^j A_j$ (a.k.a $A_i^\mathrm{RHS}$ on the fully staggered grid and $\sqrt{-g}\A^i$ on the same staggered grid as $A_i$. The different flavors of these functions depend on the metric quantities available. Depending on the spacetime code, these quantities could be cell-centered or vertex-centered. Additionally, we provide a cell-centered BSSN variant which mimics the behavior of the original IllinoisGRMHD code.
-
-# Usage Example \[Back to [top](#top)\]
-
-This example is taken from the `GRHayL_IGM` implementation in [evaluate_MHD_rhs.c](https://github.com/SamuelCupp/GRHayL_beta/blob/main/implementations/GRHayL_IGM/src/evaluate_MHD_rhs.c). While this function computes all the RHS variables, only the outline of steps for the induction equation will be included here. Reconstructed variables will be denoted with an $R$ followed by the coordinates they've been reconstructed in.
-
-## Steps
-
-1. Reconstruct $\rho_b$, pressure, $v^i$, $^x$, $B^z$ $\underline{B}_y$ in the $x$ direction using `simple_ppm`
-2. Compute the characteristic speeds in the $x$ direction using `calculate_characteristic_speed_dirn0`
-2. 
+We provide a set of 'interpolate_with_*' functions which fill an `induction_interp_vars` struct. The returned values are $\alpha \Phi \beta^j A_j$ (a.k.a $A_i^\mathrm{RHS}$ on the fully staggered grid and $\sqrt{-g}A^i$ on the same staggered grid as $A_i$. The different flavors of these functions depend on the metric quantities available. Depending on the spacetime code, these quantities could be cell-centered or vertex-centered. Additionally, we provide a cell-centered BSSN variant which mimics the behavior of the original IllinoisGRMHD code.
