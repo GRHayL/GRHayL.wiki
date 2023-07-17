@@ -1,7 +1,7 @@
 # ghl_initialize_metric
 
 ```
-void ghl_initialize_metric(
+ghl_initialize_metric(
       lapse, betax, betay, betaz,
       gxx, gxy, gxz,
       gyy, gyz, gzz,
@@ -22,6 +22,8 @@ void ghl_initialize_metric(
 ## Output Arguments:
 - metric
   - Type: pointer to [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct
+
+## Returns `void`
 
 # Function Description
 
