@@ -1,21 +1,23 @@
-<a id='top'></a>
+# ghl_HLL_2D_flux_with_B
 
-Authors: Samuel Cupp, Leo Werneck, and Zach Etienne
+```
+ghl_HLL_2D_flux_with_B(psi6, HLL_input_vars)
+```
 
-**This module is currently under development**
+## Input Arguments:
+- psi6
+  - Type: double
+  - Description: The spacetime quantity $\psi^6 = \sqrt{\gamma}$ at the gridpoint of $A_i$
+- HLL_input_vars
+  - Type: *`ghl_HLL_2D_vars`
+  - Description: A pointer to a `ghl_HLL_2D_vars` struct. This contains the reconstructed values for the velocities, $B$ field, and characteristic speeds.
 
-**Citations**
+## Returns
+- $A_i$ RHS from fluxes
 
-GRHayL: TBD
+# Function Description
 
-Original code from IllinoisGRMHD: [Etienne, Paschalidis, Haas, Mösta, and Shapiro](http://arxiv.org/abs/1501.07276)
-
-HLL Flux equation: Eq. 44 of [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618)
-
-<a id='introduction'></a>
-# Introduction \[Back to [top](#top)\]
-
-The `HLL_flux` function computes the right-hand side of $\underline{A}_i$. The `calculate_phitilde_and_A_gauge_rhs` function provides the gauge contributions to the right-hand side of the induction equation, while this function calculates the contribution from $B$. For example,
+The `ghl_HLL_2D_flux_with_B` function computes the right-hand side for a single direction of $A_i$ using the undensitized magnetic field $B$. The specific direction $i$ is based on the data in `ghl_HLL_2D_vars`. For example,
 
 $$
 \partial_t A_y = \psi^{6} (v^z B^x - v^x B^z)
