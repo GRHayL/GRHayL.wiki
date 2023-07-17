@@ -1,7 +1,7 @@
 # ghl_interpolate_with_cell_centered_ADM
 
 ```
-ghl_interpolate_with_cell_centered_ADM(
+void ghl_interpolate_with_cell_centered_ADM(
       const ghl_metric_quantities metric_stencil[2][2][2],
       const double Ax_stencil[3][3][3],
       const double Ay_stencil[3][3][3],
