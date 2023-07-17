@@ -2,7 +2,6 @@
 
 ```
 typedef struct ghl_HLL_2D_vars {
-  double psi6;
   double B1r, B1l;
   double B2r, B2l;
   double c1_min, c1_max;
