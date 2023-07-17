@@ -2,35 +2,34 @@
 
 Authors: Samuel Cupp, Leo Werneck, and Zach Etienne
 
-*This module is currently under development**
-
 ### Required and recommended citations:
 * **(Required)** GRHayL (TBD)
 * **(Required)** Etienne, Z. B., Paschalidis, V., Haas R., Mösta P., and Shapiro, S. L. IllinoisGRMHD: an open-source, user-friendly GRMHD code for dynamical spacetimes. Class. Quantum Grav. 32 (2015) 175009. ([arxiv:1501.07276](http://arxiv.org/abs/1501.07276)).
 * **(Recommended)** Del Zanna, L., Bucciantini N., Londrillo, P. An efficient shock-capturing central-type scheme for multidimensional relativistic flows - II. Magnetohydrodynamics. A&A 400 (2) 397-413 (2003). DOI: 10.1051/0004-6361:20021641 ([astro-ph/0210618](https://arxiv.org/abs/astro-ph/0210618)).
 
-# Introduction \[Back to [top](#top)\]
+# Introduction
 
-The `Induction` gem provides several functions assist with computing the right-hand sides (RHS) for the induction equation. These functions are split between those which are naturally computed in a single direction (flux contributions to $A_i^{\rm RHS}$) and those which are direction-independent ($\tilde{\Phi}^{\rm RHS}$ and gauge contributions to $A_i^{\rm RHS}$).
+The `Induction` gem provides several functions assist with computing the right-hand sides (RHS) for the induction equation. These functions are split between those which are naturally computed in a single direction (flux contributions to $A_i^\mathrm{RHS}$) and those which are direction-independent ($\tilde{\Phi}^\mathrm{RHS}$ and gauge contributions to $A_i^\mathrm{\rm RHS}$).
 
-# General Design \[Back to [top](#top)\]
+# General Design
 
-To compute the RHS, several considerations have to be made. First, we need to decide if we have staggered variables. Currently, all `GRHayL` functions assume that the vector potential $A_i$ is staggered in the perpendicular directions (i.e. $A_x$ is staggered in the y,z directions and $A_y$ is staggered in the x,z directions). Due to the implementation of the HLL flux, `GRHayL`'s notation also assumes the presence of a $B^i$ staggered in one direction (i.e. $B^x$ is staggered in the x direction and $B^y$ is staggered in the y direction). However, note that since all `GRHayL` functions only take stencils of variables, whether there is actually a grid variable $B_{\stagger}$ is entirely unknown to `GRHayL`, so long as it is able to be passed the expected variables. The scalar potential $\underline{\tilde{Phi}}$ is fully staggered to (i+1/2,j+1/2,k+1/2). For clarity, we will label any staggered variables using $\underline{A}$.
-
-TODO: give explicit definition of $B$, since we do differ from e.g. Noble2D by factor
+To compute the RHS, several considerations have to be made. First, we need to decide if we have staggered variables. Currently, all `GRHayL` functions assume that the vector potential $A_i$ is staggered in the perpendicular directions (i.e. $A_x$ is staggered in the y,z directions and $A_y$ is staggered in the x,z directions). Due to the implementation of the HLL flux, `GRHayL`'s notation also assumes the presence of a $B^i$ staggered in one direction (i.e. $B^x$ is staggered in the x direction and $B^y$ is staggered in the y direction). However, note that since all `GRHayL` functions only take stencils of variables, whether there is actually a grid variable $B_{\stagger}$ is entirely unknown to `GRHayL`, so long as it is able to be passed the expected variables. The scalar potential $\underline{\tilde{Phi}}$ is fully staggered to (i+1/2,j+1/2,k+1/2).
 
 ## Flux Terms \[Back to [top](#top)\]
 
-`GRHayL` currently only implements the Harten, Lax, and van Leer (HLL) flux method (see e.g. [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618)). This is provided with the `HLL_flux` function:
+`GRHayL` currently only implements the Harten, Lax, and van Leer (HLL) flux method (see e.g. [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618)). This is provided with the `ghl_HLL_2D_flux` functions:
 
 ```
-double HLL_flux(const A_no_gauge_vars *restrict vars)
+double ghl_HLL_2D_flux_with_B(const double psi6, const HLL_2D_vars *restrict vars);
+double ghl_HLL_2D_flux_with_Btilde(const HLL_2D_vars *restrict vars);
 ```
-which directly returns the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `A_no_gauge_vars` struct. The A_no_gauge_vars struct is more complicated than most structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the [HLL Flux](https://github.com/SamuelCupp/GRHayL_beta/wiki/HLL-Flux) documentation before using. This function requires multiple reconstructions of the velocities to get to the staggered gridpoint of $\underline{A}_i$, and improperly packing the struct will cause unexpected behavior.
+which directly return the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `HLL_2D_vars` struct. The difference between the two functions is based on whether the staggered $B^i$ is densitized or not. The flux calculation is more naturally computed from the densitized $B$ field, so the function which takes undensitized $B$ needs $\psi^6$ to densitize $B$ internally.
 
-## Gauge Terms \[Back to [top](#top)\]
+The `HLL_2D_vars` struct is more complicated than most GRHayL structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the [HLL Flux]() documentation before using. This function requires multiple reconstructions of the velocities to get to the staggered gridpoint of $A_i$, and improperly packing the struct will cause unexpected behavior.
 
-`GRHayL` implements the RHS of $\underline{\tilde{\Phi}}^{\rm RHS}$ and the gauge terms of $\underline{A}_i^{\rm RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), the two functions `interpolate_for_A_gauge_rhs` and `calculate_phitilde_and_A_gauge_rhs` are provided to assist with computing these RHS values.
+## Gauge Terms
+
+`GRHayL` implements the RHS of $\tilde{\Phi}^\mathrm{RHS}$ and the gauge terms of $A_i^\mathrm{RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), the two functions `interpolate_for_A_gauge_rhs` and `calculate_phitilde_and_A_gauge_rhs` are provided to assist with computing these RHS values.
 
 The first function
 ```
