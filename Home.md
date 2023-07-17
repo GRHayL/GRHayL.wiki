@@ -1,3 +1,5 @@
-# Welcome to the GRHayL_beta wiki!
+# Welcome to the GRHayL wiki!
 
-Here we will provide details about `GRHayL`, including how certain gems are implemented.
+The General Relativistic Hydrodynamics Library (GRHayL) is an infrastructure-agnostic magnetohydrodynamics code library designed for modular development of GRMHD code. The library is divided into independent modules, or "gems", which provide various features needed for GRMHD simulations. The core GRHayL "chalice" provides core connective tissue in the form of C structs and very simple functions that act only on these structs.
+
+Adding onto GRHayL_Core are several gems which provide specific features. These currently include Atmosphere, Con2Prim, EOS, Flux_Source, Induction, Neutrinos, and Reconstruction. Each gem implements infrastructure-agnostic functions for computing quantities for GRMHD simulations. Individual pages summarize the provided features of these gems.
