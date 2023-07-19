@@ -1,0 +1,10 @@
+# Struct Packing/Unpacking
+
+# Simple Data Transfer Functions
+Several structs are frequently packed with grid variable data and unpacked into grid variables, so we provide functions to transfer this data using a function instead of manually setting each element. The following are simple data packing functions:
+
+* [ghl_initialize_metric](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_metric)
+* [ghl_initialize_conservatives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_conservatives)
+* [ghl_initialize_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_primitives)
+
+# EOS Setup functions
