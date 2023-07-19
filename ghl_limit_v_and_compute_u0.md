@@ -32,3 +32,5 @@ void ghl_limit_v_and_compute_u0(
 
 # Function Description:
 The `ghl_limit_v_and_compute_u0` function applies a speed limit to $v^i$ based on `params->W_max` and computes `prims->u0`.
+
+Let the maximum Lorenz factor be $W_\mathrm{max} \equiv 1 - \left( 1 - u^i u_i \right)^{-1\2}$
