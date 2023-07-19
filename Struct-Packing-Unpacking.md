@@ -6,5 +6,6 @@ Several structs are frequently packed with grid variable data and unpacked into 
 * [ghl_initialize_metric](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_metric)
 * [ghl_initialize_conservatives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_conservatives)
 * [ghl_initialize_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_primitives)
+* [ghl_initialize_stress_energy](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_stress_energy)
 
 # EOS Setup functions
