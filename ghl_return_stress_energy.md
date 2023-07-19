@@ -19,10 +19,10 @@ void ghl_return_stress_energy(
   - Description: pointer to stress-energy scalar
 - Ttx, Tty, Ttz
   - Type: double*
-  - Description: pointer to stress-energy vector elements
+  - Description: pointers to stress-energy vector elements
 - Txx, Txy, Txz, Tyy, Tyz, Tzz
   - Type: double*
-  - Description: pointer to stress-energy tensor elements
+  - Description: pointers to stress-energy tensor elements
 
 ## Returns `void`
 
