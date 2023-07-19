@@ -12,19 +12,28 @@ void ghl_initialize_primitives(
 ## Input Arguments:
 - rho
   - Type: double
-  - Description: The baryonic density $\rho_b$
+  - Description: baryonic density $\rho_b$
 - pressure
   - Type: double
-  - Description: The fluid pressure $P$
+  - Description: fluid pressure $P$
 - epsilon
   - Type: double
   - Description: TODO $\epsilon$
 - vx, vy, vz
   - Type: double
-  - Description: The x, y, and z components of the velocity, respectively.
+  - Description: x, y, and z components of the velocity, respectively.
 - Bx, By, Bz
   - Type: double
-  - Description: The x, y, and z components of the magnetic field, respectively.
+  - Description: x, y, and z components of the magnetic field, respectively.
+- entropy
+  - Type: double
+  - Description:  entropy of the fluid
+- Y_e
+  - Type: double
+  - Description: electron fraction
+- temperature
+  - Type: double
+  - Description: temperature
 
 ## Output Arguments:
 - prims
