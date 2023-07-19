@@ -1,7 +1,8 @@
 # ghl_HLL_2D_flux_with_Btilde
 
 ```
-double ghl_HLL_2D_flux_with_Btilde(const HLL_2D_vars *restrict vars)
+double ghl_HLL_2D_flux_with_Btilde(
+      const HLL_2D_vars *restrict vars)
 ```
 
 ## Input Arguments:
