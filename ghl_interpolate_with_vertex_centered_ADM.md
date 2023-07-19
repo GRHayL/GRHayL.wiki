@@ -1,0 +1,36 @@
+# ghl_interpolate_with_vertex_centered_ADM
+
+```
+void ghl_interpolate_with_vertex_centered_ADM(
+      const ghl_metric_quantities metric_stencil[2][2][2],
+      const double Ax_stencil[3][3][3],
+      const double Ay_stencil[3][3][3],
+      const double Az_stencil[3][3][3],
+      const double phitilde,
+      induction_interp_vars *restrict interp_vars)
+```
+
+## Input Arguments:
+- metric_stencil
+  - Type: 3D array of `metric_quantities`
+  - Description: A multidimensional array of [metric_quantities](https://github.com/GRHayL/GRHayL/wiki/metric_quantities) struct. This contains a stencil of the ADM metric quantities from $(i, j, k)$ to $(i+1, j+1, k+1)$.
+- Ax_stencil
+  - Type: 3D array of double
+  - Description: A multidimensional array of doubles. This contains a stencil of $A_x$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
+- Ay_stencil
+  - Type: 3D array of double
+  - Description: A multidimensional array of doubles. This contains a stencil of $A_y$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
+- Az_stencil
+  - Type: 3D array of double
+  - Description: A multidimensional array of doubles. This contains a stencil of $A_z$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
+
+## Output Arguments:
+- interp_vars
+  - Type *`induction_interp_vars`
+  - Description: A pointer to a [] struct. This contains the interpolated quantities for use in calculating $A_i^\mathrm{RHS}$ and $\tilde{\Phi}^\mathrm{RHS}$.
+
+## Returns `void`
+
+# Function Description
+
+The `ghl_interpolate_with_vertex_centered_ADM` function computes the elements of `interp_vars` using a vertex-centered ADM metric input. The `metric_stencil` elements requires some auxiliary quantities to be filled, so it is recommended to use the `ghl_initialize_metric` function to fill this struct.
