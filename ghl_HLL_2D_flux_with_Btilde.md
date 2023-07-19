@@ -1,11 +1,11 @@
 # ghl_HLL_2D_flux_with_Btilde
 
 ```
-ghl_HLL_2D_flux_with_Btilde(HLL_input_vars)
+double ghl_HLL_2D_flux_with_Btilde(const HLL_2D_vars *restrict vars)
 ```
 
 ## Input Arguments:
-- HLL_input_vars
+- vars
   - Type: *`ghl_HLL_2D_vars`
   - Description: A pointer to a [ghl_HLL_2D_vars](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_vars) struct. This contains the reconstructed values for the velocities, $\tilde{B}$ field, and characteristic speeds.
 
