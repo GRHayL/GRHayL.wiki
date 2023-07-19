@@ -1,0 +1,31 @@
+# ghl_initialize_conservatives
+
+```
+void ghl_initialize_conservatives(
+      const double lapse,
+      const double betax, const double betay, const double betaz,
+      const double gxx, const double gxy, const double gxz,
+      const double gyy, const double gyz, const double gzz,
+      ghl_metric_quantities *restrict metric)
+```
+
+## Input Arguments:
+- lapse
+  - Type: double
+  - Description: The spacetime quantity $\alpha$
+- betax, betay, betaz
+  - Type: double
+  - Description: The x, y, and z components of the shift, respectively.
+- gxx, gxy, gxz, gyy, gyz, gzz
+  - Type: double
+  - Description: The components of the metric
+
+## Output Arguments:
+- metric
+  - Type: pointer to [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct
+
+## Returns `void`
+
+# Function Description
+
+The `ghl_initialize_conservatives` function takes pointwise information about the spacetime and uses it to initialize every element of the given `ghl_metric_quantities` struct.
