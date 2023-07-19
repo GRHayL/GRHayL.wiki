@@ -1,4 +1,4 @@
-# ghl_interpolate_with_cell_centered_ADM
+# ghl_interpolate_with_cell_centered_BSSN
 
 ```
 void ghl_interpolate_with_cell_centered_BSSN(
