@@ -2,6 +2,7 @@
 * GRHayL Structures
   * [ghl_HLL_2D_vars](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_vars)
   *  [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities)
+  *  [ghl_induction_interp_vars](https://github.com/GRHayL/GRHayL/wiki/ghl_induction_interp_vars)
 * GRHayL_Core
   * [ghl_initialize_metric](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_metric)
 * [Induction](https://github.com/GRHayL/GRHayL/wiki/Induction-Gem-Guide)
