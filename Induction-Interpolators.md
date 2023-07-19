@@ -18,7 +18,7 @@ When computing the right-hand sides for the scalar and vector potentials, one ne
 | $\Phi$ | vertex | vertex | vertex |
 | metric | varies | varies | varies |
 
-To compute $A_i^\mathrm{RHS}$, we want to compute $\alpha \Phi - \beta^j A_j$ at the vertices. For $\tilde{\Phi}^\mathrm{RHS}$, we want to compute $\sqrt{-g} A^i$ and $\beta^j \tilde{\Phi}$. We can divide this into two categories: cell-centered spacetime and vertex-centered spacetime. For both, we need to compute $\alpha \Phi - \beta^j A_j$ and $\sqrt{-g} A^i$ by interpolating to various grid centerings
+To compute $A_i^\mathrm{RHS}$, we want to compute $\alpha \Phi - \beta^j A_j$. For $\tilde{\Phi}^\mathrm{RHS}$, we want to compute $\sqrt{-g} A^i$ and $\beta^j \tilde{\Phi}$. We can divide this into two categories: cell-centered spacetime and vertex-centered spacetime. For both, we need to compute $\alpha \Phi - \beta^j A_j$ and $\sqrt{-g} A^i$ by interpolating to various grid centerings
 
 |  Interpolated Quantity  | x centering | y centering | z centering |
 |:-----:|:------:|:------:|:------:|
