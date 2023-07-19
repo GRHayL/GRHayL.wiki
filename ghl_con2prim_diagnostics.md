@@ -1,3 +1,6 @@
+# ghl_con2prim_diagnostics
+
+```
 typedef struct ghl_con2prim_diagnostics {
   bool c2p_failed;
   int failures;
@@ -11,3 +14,9 @@ typedef struct ghl_con2prim_diagnostics {
   double error_int_denom;
   int n_iter;
 } ghl_con2prim_diagnostics;
+```
+
+## Notes
+The `ghl_con2prim_diagnostics` struct is used to collect diagnostic data from within the con2prim routines.
+
+TODO: explain elements
