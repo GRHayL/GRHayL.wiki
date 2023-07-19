@@ -1,0 +1,15 @@
+# ghl_extrinsic_curvature
+
+```
+typedef struct ghl_extrinsic_curvature {
+  double K[3][3];
+} ghl_extrinsic_curvature;
+```
+
+## Elements
+- K[3][3]
+  - Type: double array
+  - Description: the extrinsic curvature ${K_i j}$
+
+## Notes
+This struct is used to store the extrinsic curvature $K_{i j}$.
