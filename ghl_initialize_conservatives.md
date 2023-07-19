@@ -2,30 +2,32 @@
 
 ```
 void ghl_initialize_conservatives(
-      const double lapse,
-      const double betax, const double betay, const double betaz,
-      const double gxx, const double gxy, const double gxz,
-      const double gyy, const double gyz, const double gzz,
-      ghl_metric_quantities *restrict metric)
+      const double rho, const double tau,
+      const double S_x, const double S_y, const double S_z,
+      const double Y_e, const double entropy,
+      ghl_conservative_quantities *restrict cons)
 ```
 
 ## Input Arguments:
-- lapse
+- rho
   - Type: double
-  - Description: The spacetime quantity $\alpha$
-- betax, betay, betaz
+  - Description: density $\rho$
+- tau
   - Type: double
-  - Description: The x, y, and z components of the shift, respectively.
-- gxx, gxy, gxz, gyy, gyz, gzz
+  - Description: energy variable $\tau$
+- S_x, S_y, S_z
   - Type: double
-  - Description: The components of the metric
+  - Description: momentum variable $S_i$
+- entropy
+  - Type: double
+  - Description:  densitized entropy of the fluid
 
 ## Output Arguments:
-- metric
-  - Type: pointer to [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct
+- cons
+  - Type: pointer to [ghl_conservative_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_conservative_quantities) struct
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_initialize_conservatives` function takes pointwise information about the spacetime and uses it to initialize every element of the given `ghl_metric_quantities` struct.
+The `ghl_initialize_conservatives` function takes pointwise information about the hydrodynamic conservative variables and uses it to initialize every element of the given `ghl_conservative_quantities` struct.
