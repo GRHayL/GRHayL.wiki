@@ -2,10 +2,11 @@
 
 ```
 void ghl_initialize_metric(
-      lapse, betax, betay, betaz,
-      gxx, gxy, gxz,
-      gyy, gyz, gzz,
-      &metric)
+      const double lapse,
+      const double betax, const double betay, const double betaz,
+      const double gxx, const double gxy, const double gxz,
+      const double gyy, const double gyz, const double gzz,
+      ghl_metric_quantities *restrict metric)
 ```
 
 ## Input Arguments:
