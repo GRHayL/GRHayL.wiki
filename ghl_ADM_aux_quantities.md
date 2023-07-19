@@ -23,10 +23,10 @@ typedef struct ghl_ADM_aux_quantities {
   - Description: the BSSN quantity $\psi^{-4}$
 - g4DD[4][4]
   - Type: double array
-  - Description: the 4-metric $g_{\mu\nu}
+  - Description: the 4-metric $g_{\mu\nu}$
 - g4UU[4][4]
   - Type: double array
-  - Description: the inverse 4-metric $g^{\mu\nu}
+  - Description: the inverse 4-metric $g^{\mu\nu}$
 
 ## Notes
 This struct stores several auxiliary quantities used in the Con2Prim gem. This can be initialized by using [ghl_compute_ADM_auxiliaries](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_ADM_auxiliaries) function.
