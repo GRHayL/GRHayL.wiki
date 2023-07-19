@@ -46,7 +46,7 @@ $$ = \left( u^0 \alpha \right)^{-2} (u^0 \alpha - 1)$$
 
 $$1 - \left( u^0 \alpha \right)^{-2}$$
 
-where step 2 comes from Eq. 53 of arXiv:astro-ph/0503420, and step 4 comes from Eq. 56 of the same paper. The quantity $\Omega$ is conveniently related to both the Lorenz factor and $u^0, giving both of what we want. We first check that
+where step 2 comes from Eq. 53 of [Duez _et al._](https://arxiv.org/abs/astro-ph/0503420), and step 4 comes from Eq. 56 of the same paper. The quantity $\Omega$ is conveniently related to both the Lorenz factor and $u^0, giving both of what we want. We first check that
 
 $$\Omega < 1 - W_\mathrm{max}^{-2}$$
 
