@@ -12,13 +12,13 @@ void ghl_initialize_stress_energy(
 ## Input Arguments:
 - Ttt
   - Type: double
-  - Description: stress-energy scalar $T_{t t}$
+  - Description: stress-energy scalar
 - Ttx, Tty, Ttz
   - Type: double
-  - Description: stress-energy vector $T_{t i}$
+  - Description: stress-energy vector
 - Txx, Txy, Txz, Tyy, Tyz, Tzz
   - Type: double
-  - Description: stress-energy tensor $T_{i j}$
+  - Description: stress-energy tensor
 
 ## Output Arguments:
 - Tmunu
@@ -28,4 +28,4 @@ void ghl_initialize_stress_energy(
 
 # Function Description
 
-The `ghl_initialize_stress_energy` function takes pointwise information about the stress-energy tensor and uses it to initialize every element of the given `ghl_stress_energy` struct.
+The `ghl_initialize_stress_energy` function takes pointwise information about the stress-energy tensor and uses it to initialize every element of the given `ghl_stress_energy` struct. This can be used for either $T^{\mu\nu}$ or $T_{\mu\n}$, as neither this function nor the struct distinguish between raised or lowered indices.
