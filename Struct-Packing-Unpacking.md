@@ -8,4 +8,10 @@ Several structs are frequently packed with grid variable data and unpacked into 
 * [ghl_initialize_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_primitives)
 * [ghl_initialize_stress_energy](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_stress_energy)
 
+The following are simple data unpacking functions:
+* [ghl_return_conservatives](https://github.com/GRHayL/GRHayL/wiki/ghl_return_conservatives)
+* [ghl_return_primitives(https://github.com/GRHayL/GRHayL/wiki/ghl_return_primitives)
+
+
+
 # EOS Setup functions
