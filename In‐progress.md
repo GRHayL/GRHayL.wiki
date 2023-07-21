@@ -1,9 +1,8 @@
-[ghl_con2prim_diagnostics](https://github.com/GRHayL/GRHayL/wiki/ghl_con2prim_diagnostics) - describe struct elements
-
-[ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) - describe epsilon
-
-[ghl_return_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_return_primitives) - describe epsilon
-
-[ghl_initialize_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_primitives) - describe epsilon
-
-[]() - 
+* [ghl_con2prim_diagnostics](https://github.com/GRHayL/GRHayL/wiki/ghl_con2prim_diagnostics) - describe struct elements
+* describe epsilon:
+  * [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities)
+  * [ghl_return_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_return_primitives)
+  * [ghl_initialize_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_primitives)
+* properly link to EOS struct page:
+  * [ghl_limit_v_and_compute_u0](https://github.com/GRHayL/GRHayL/wiki/ghl_limit_v_and_compute_u0)
+  * [ghl_set_prims_to_constant_atm](https://github.com/GRHayL/GRHayL/wiki/ghl_set_prims_to_constant_atm)
