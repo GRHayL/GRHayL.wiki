@@ -1,0 +1,46 @@
+# ghl_calculate_phitilde_rhs
+
+```
+double ghl_calculate_phitilde_rhs(
+      const double dxi[3],
+      const double Lorenz_damping_factor,
+      const double alpha_interp,
+      const double shiftx_interp[5],
+      const double shifty_interp[5],
+      const double shiftz_interp[5],
+      const double sqrtg_Ai_stencil[3][2],
+      const double phitilde_stencil[3][5])
+```
+
+## Input Arguments:
+- dxi
+  - Type: double array
+  - Description: array of the inverse grid spacing
+- Lorenz_damping_factor
+  - Type: double
+  - Description: sets the damping factor for the generalized Lorenz gauge term in $\tilde{\Phi}^\mathrm{RHS}$
+- alpha_interp
+  - Type: double
+  - Description: value of the lapse at the location of $\tilde{\Phi}
+- shiftx_interp
+  - Type: double array
+  - Description: this array stores a stencil of $\beta^x$ in the y direction from $i-2$ to $i+2$
+- shifty_interp
+  - Type: double array
+  - Description: this array stores a stencil of $\beta^y$ in the y direction from $j-2$ to $j+2$
+- shiftz_interp
+  - Type: double array
+  - Description: this array stores a stencil of $\beta^z$ in the y direction from $k-2$ to $k+2$
+- sqrtg_Ai_stencil
+  - Type: 2D double array
+  - Description: an array with a stencil of the elements of $A_i$; the first dimension represents the component $i$, and the second dimension represents the stencil. The stencil goes from $i$ to $i+1$ (i.e. $A_x$ has a stencil in the x direction, $A_y$ has a stencil in the y direction, etc.)
+- phitilde_stencil
+  - Type: 2D double array
+  - Description: this array stores 3 different stencils of $\tilde{\Phi}$. The first dimension represents the direction of the stencil (x, y, z), and the second dimension is a stencil from $i-2$ to $i+2$.
+
+## Returns `double`
+- returns the value of $\tilde{\Phi}^\mathrm{RHS}$
+
+# Function Description
+
+The `ghl_calculate_phitilde_rhs` function computes $\tilde{\Phi}^\mathrm{RHS}$ using interpolated values of the metric and vector potential. These quantities can be computed using the Induction gem [Interpolators](https://github.com/GRHayL/GRHayL/wiki/Induction-Interpolators).
