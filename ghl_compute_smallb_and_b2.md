@@ -13,38 +13,41 @@ void ghl_compute_smallb_and_b2(
 - ADM_metric
   - Type: `ghl_metric_quantities`*
   - Description: A pointer to a [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct containing the ADM metric
-- HLL_input_vars
+- prims
   - Type: `ghl_primitive_quantities`*
   - Description: A pointer to a [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+- uDN
+  - Type: double array
+  - Description: the lowered 4-velocity $u_\mu$
+
+## Output Arguments:
+- smallb
+  - Type: double array
+  - Description: the vector $b^mu$
+- smallb2
+  - Type: double*
+  - Description: pointer to a double; set to $b^2$
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_HLL_2D_flux_with_B` function computes the right-hand side for a single direction of $A_i$ using the undensitized magnetic field $B$. The specific direction $i$ is based on the data in `ghl_HLL_2D_vars`. 
+The `ghl_compute_smallb_and_b2` function computes the quantity $b^\mu$ and its square using equations from [Duez _et al_](https://arxiv.org/abs/astro-ph/0503420v2). The 0th component is computed using Eqs. 23 and 31:
+$$b^t = \frac{u_i B^i}{\sqrt{4\pi}}$$
 
-Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term. In this case,
+The spatial components are computed using Eq. 24
+$$b^i = \frac{1}{\sqrt{4\pi}} B^i_u$$
+$$= \frac{1}{u^0 \sqrt{4\pi}} \left( B^i/\alpha + B^0_u u^i \right)$$
+$$= \frac{1}{u^0 \sqrt{4\pi}} \left( B^i/\alpha + \sqrt{4\pi} b^t u^i \right)$$
+$$= \frac{1}{\alpha u^0 \sqrt{4\pi}} \left( B^i + \alpha \sqrt{4\pi} b^t u^i \right)$$
+$$= \frac{1}{\alpha \sqrt{4\pi}} \left( B^i/u^0 + \alpha \sqrt{4\pi} b^t u^i/u^0 \right)$$
+$$= \frac{1}{\alpha \sqrt{4\pi}} \left( B^i/u^0 + \alpha \sqrt{4\pi} b^t v^i \right)$$
+$$= \frac{B^i}{\alpha u^0 \sqrt{4\pi}} + b^t v^i$$
 
-$$
-v1 = v_x
-$$
-
-$$
-v2 = v_y
-$$
-
-$$
-B1 = B_\mathrm{stagger}^x
-$$
-
-$$
-B2 = B_\mathrm{stagger}^y
-$$
-
-That is to say, all the "1" variables are the $x$ components, and the "2" variables are the $y$ components. Since the velocities are cell-centered---which we can refer to as having index $(i, j, k)$---they need to be computed at the correct index for $A_i$ (staggered in perpendicular directions). Generally, the hydrodynamic variables cannot simply be interpolated to due the possible presence of shocks. As such, these quantities are reconstructed to faces. Thus, we have a left and right value for a given point. The velocities have to be reconstructed twice, leading to four values.
-
-|  $A_i^\mathrm{RHS}$ Direction  |  $v$ Reconstructed in  | $B1$ reconstructed in  | $B_2$ reconstructed in  |
-|:-----------------:|:-------------:|:-----------:|:-----------:|
-|         x         | y, z | z | y |
-|         y         | z, x | x | z |
-|         z         | x, y | y | x |
+Then, we compute $b^2$ with
+$$b^2 = g_{\mu\nu}$$
+$$= g\_{tt}\left(b^t\right)^2 + g\_{xx}\left(b^x\right)^2 + g\_{yy}\left(b^y\right)^2 + g\_{zz}\left(b^z\right)^2 + 2\left(g\_{ti} b^t b^i + g\_{xy} b^x b^y + g\_{xz} b^x b^z + g\_{yz} b^y b^z\right)$$
+$$= \left( -\alpha^2 + \gamma\_{i j} \beta^i \beta^j \right) \left(b^t\right)^2 + \gamma\_{i j} b^i b^j + 2 g\_{t i} b^t b^i$$
+$$= -\left( \alpha b^t \right)^2 + \gamma\_{i j} \beta^i \beta^j \left(b^t\right)^2 + \gamma\_{i j} b^i b^j + 2 b^t (\gamma\_{i j}\beta^j) b^i$$
+$$= -\left( \alpha b^t \right)^2 + \gamma\_{i j} \left( \beta^i \beta^j \left(b^t\right)^2 + b^i b^j + 2 b^t \beta^j b^i \right)$$
+$$= -\left( \alpha b^t \right)^2 + \gamma\_{i j} \left(b^i + b^t\beta^i\right) \left(b^j + b^t\beta^j\right)$$
