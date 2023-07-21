@@ -13,7 +13,7 @@ void ghl_interpolate_with_vertex_centered_ADM(
 ## Input Arguments:
 - metric_stencil
   - Type: 3D array of `metric_quantities`
-  - Description: A multidimensional array of [metric_quantities](https://github.com/GRHayL/GRHayL/wiki/metric_quantities) struct. This contains a stencil of the ADM metric quantities from $(i, j, k)$ to $(i+1, j+1, k+1)$.
+  - Description: A multidimensional array of [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct. This contains a stencil of the ADM metric quantities from $(i, j, k)$ to $(i+1, j+1, k+1)$.
 - Ax_stencil
   - Type: 3D array of double
   - Description: A multidimensional array of doubles. This contains a stencil of $A_x$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
