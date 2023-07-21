@@ -1,6 +1,6 @@
 # Interpolators
 
-To compute $A_i^\mathrm{RHS}$ and $\tilde{\Phi}^\mathrm{RHS}$, several quantities need to be interpolated to the grid locations of these variables. The full list of options is provided below.
+To compute $A_i^\mathrm{RHS}$ and $\tilde{\Phi}^\mathrm{RHS}$, several quantities need to be interpolated to the grid locations of these variables. The full list of options is provided below. Note that we define "cell-centered" as being the grid containing the hydrodynamic quantities, and "vertex-centered" as the fully staggered grid with respect to the cell grid. GRHayL does not know the actual nature of the grid, so these are merely conventions for simplifying dicussions of the various staggered variables in the Induction gem.
 * [ghl_interpolate_with_cell_centered_ADM](https://github.com/GRHayL/GRHayL/wiki/ghl_interpolate_with_cell_centered_ADM)
 * [ghl_interpolate_with_cell_centered_BSSN](https://github.com/GRHayL/GRHayL/wiki/ghl_interpolate_with_cell_centered_BSSN)
 * [ghl_interpolate_with_vertex_centered_ADM](https://github.com/GRHayL/GRHayL/wiki/ghl_interpolate_with_vertex_centered_ADM)
