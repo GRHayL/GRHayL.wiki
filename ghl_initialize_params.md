@@ -31,7 +31,7 @@ void ghl_initialize_params(
   - Description: sets whether the provided `ghl_primitive_quantities` struct contains an initial Con2Prim guess for the 'ghl_con2prim_multi_method` function
 - psi6threshold
   - Type: double
-  - Description: upper limit of $\pis^6$ above which the limits on conservatives and primitives are adjusted
+  - Description: upper limit of $\psi^6$ above which the limits on conservatives and primitives are adjusted
 - Cupp_fix
   - Type: bool
   - Description: skips error with `Noble` Con2Prim routines
