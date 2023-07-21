@@ -22,7 +22,8 @@ void ghl_initialize_stress_energy(
 
 ## Output Arguments:
 - Tmunu
-  - Type: pointer to [ghl_stress_energy](https://github.com/GRHayL/GRHayL/wiki/ghl_stress_energy) struct
+  - Type: `ghl_stress_energy`*
+  - Description: pointer to [ghl_stress_energy](https://github.com/GRHayL/GRHayL/wiki/ghl_stress_energy) struct
 
 ## Returns `void`
 
