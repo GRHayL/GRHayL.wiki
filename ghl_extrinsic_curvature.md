@@ -12,4 +12,4 @@ typedef struct ghl_extrinsic_curvature {
   - Description: the extrinsic curvature ${K_i j}$
 
 ## Notes
-This struct is used to store the extrinsic curvature $K_{i j}$.
+This struct is used to store the extrinsic curvature $K_{i j}$. All elements of the array can be initialized by using the [ghl_initialize_extrinsic_curvature](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_extrinsic_curvature) function.
