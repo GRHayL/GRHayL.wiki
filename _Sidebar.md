@@ -2,6 +2,7 @@
 * [GRHayL Structures](https://github.com/GRHayL/GRHayL/wiki/GRHayL-Structures)
 * GRHayL_Core
   * [Struct Packing and Unpacking](https://github.com/GRHayL/GRHayL/wiki/Struct-Packing-and-Unpacking)
+  * [ghl_compute_smallb_and_b2](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_smallb_and_b2)
   * [ghl_limit_v_and_compute_u0](https://github.com/GRHayL/GRHayL/wiki/ghl_limit_v_and_compute_u0)
 * [Atmosphere](https://github.com/GRHayL/GRHayL/wiki/Atmosphere-Gem-Guide)
   * [ghl_set_prims_to_constant_atm](https://github.com/GRHayL/GRHayL/wiki/ghl_set_prims_to_constant_atm)
