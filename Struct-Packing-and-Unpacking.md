@@ -5,6 +5,7 @@ Several structs are frequently packed with grid variable data and unpacked into 
 
 * [ghl_initialize_params](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_params)
 * [ghl_initialize_metric](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_metric)
+* [ghl_compute_ADM_auxiliaries](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_ADM_auxiliaries)
 * [ghl_initialize_extrinsic_curvature](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_extrinsic_curvature)
 * [ghl_initialize_conservatives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_conservatives)
 * [ghl_initialize_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_primitives)
