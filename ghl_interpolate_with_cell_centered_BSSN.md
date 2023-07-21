@@ -14,7 +14,7 @@ void ghl_interpolate_with_cell_centered_BSSN(
 ## Input Arguments:
 - metric_stencil
   - Type: 3D array of `metric_quantities`
-  - Description: A multidimensional array of [metric_quantities](https://github.com/GRHayL/GRHayL/wiki/metric_quantities) struct. This contains a stencil of the BSSN metric quantities from $(i, j, k)$ to $(i+1, j+1, k+1)$.
+  - Description: A multidimensional array of [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct. This contains a stencil of the BSSN metric quantities from $(i, j, k)$ to $(i+1, j+1, k+1)$.
 - psi_stencil
   - Type: 3D array of double
   - Description: A multidimensional array of doubles. This contains a stencil of $\psi^6$. The stencil is from $(i, j, k)$ to $(i+1, j+1, k+1)$.
