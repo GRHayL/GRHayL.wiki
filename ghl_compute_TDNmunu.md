@@ -20,7 +20,7 @@ void ghl_compute_TDNmunu(
   - Description: A pointer to a [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
 
 ## Output Arguments:
-- smallb
+- Tmunu
   - Type: `ghl_stress_energy`*
   - Description: pointer to [ghl_stress_energy](https://github.com/GRHayL/GRHayL/wiki/ghl_stress_energy) struct
 
