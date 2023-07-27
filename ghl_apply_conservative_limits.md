@@ -75,7 +75,7 @@ $$
 \boxed{\bar{B} \equiv \sqrt{\bar{B}^{2}}}\ .
 $$
 
-Following this, we compute $\bar{B}\cdot S $, $\hat{\bar{B}}\cdot S $ and some other intermediate quantities. This section is written to prevent [floating-point underflow](https://en.wikipedia.org/wiki/Arithmetic_underflow). We start by checking if $B^2 < 1e-150$. Then, we compute
+Following this, we compute $\bar{B}\cdot S $, $\hat{\bar{B}}\cdot S $ and some other intermediate quantities:
 
 $$
 \Omega \equiv \mathrm{\texttt{BbardotS}} = \bar{B}^i \tilde{S}_i
@@ -98,5 +98,33 @@ W_\mathrm{min} \equiv \mathrm{\texttt{Wmin}} = \frac{\sqrt{S_m^2 + \rho^2}}{\sqr
 $$
 
 $$
-\frac{\sqrt{\gamma}\bar{B}^2}{2}
+\aleph \equiv \mathrm{\texttt{half\\_psi6\\_Bbar2}} = \frac{\sqrt{\gamma}\bar{B}^2}{2}
+$$
+
+$$
+\tau_\mathrm{fluid} \equiv = \mathrm{\texttt{tau\\_fluid\\_min}} = \frac{\bar{B}^2 \tilde{S}^2 - \Omega^2}{2 \sqrt{\gamma}\left( W\_\mathrm{min} + \bar{B}^2\right)^2}
+$$
+
+This section is written to prevent [floating-point underflow](https://en.wikipedia.org/wiki/Arithmetic_underflow), so we check if $B^2 < 1e-150$. For the case of very small $B$, we compute the previous values using expressions with $B=0$.
+
+## Modifying $\tilde{\tau}$
+
+Now, we apply the fix to $\tilde{\tau}$ with the conditional
+
+$$
+\tilde{\tau} < \frac{\psi^6 \bar{B}^2}{2}
+$$
+
+If this condition is met, then we reset $\tilde{\tau}$ to
+
+$$
+\tilde{\tau} = \tilde{\tau}_\mathrm{atm} \frac{\psi^6 \bar{B}^2}{2}
+$$
+
+## Modifying $\tilde{S}_{i}$
+
+The logic for modifying $\tilde{S}_i$ changes depending on the size of the magnetic field. If $\bar{B}^2 < \frac{P_\mathrm{atm}}{10^{32}}$, then we check if $\tilde{S}^2 > \tilde{\tau}(\tilde{\tau} + 2\tilde{D})$. If it is, then we set
+
+$$
+\tilde{S}_i = 
 $$
