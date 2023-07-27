@@ -68,37 +68,55 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
   - Type: double
   - Description: auxiliary variable, $1/W_{\rm max}^{2}$.
 
+# Hybrid EOS parameters
 
-
-
-  //----------- Hybrid Equation of State -----------
+```c
   int neos;
   double rho_ppoly[MAX_EOS_PARAMS-1];
   double Gamma_ppoly[MAX_EOS_PARAMS];
   double K_ppoly[MAX_EOS_PARAMS];
   double eps_integ_const[MAX_EOS_PARAMS];
   double Gamma_th;
-  //------------------------------------------------
+```
 
-  //---------- Tabulated Equation of State ---------
+## Elements
+
+- neos
+  - Type: int
+  - Description: number of piecewise polytrope pieces
+- rho_ppoly
+  - Type: double[MAX_EOS_PARAMS-1]
+  - Description: density divisions for piecewise polytrope (only initialized if `neos>1`)
+- Gamma_ppoly
+  - Type: double[MAX_EOS_PARAMS]
+  - Description: polytropic exponents
+- K_ppoly
+  - Type: double[MAX_EOS_PARAMS]
+  - Description: pressure/density scale factors
+- eps_integ_const
+  - Type: double[MAX_EOS_PARAMS]
+  - Description: integration constants used to compute the specific internal energy, with `eps_integ_const[0] = 0`
+- Gamma_th
+  - Type: double
+  - Description: determines the conversion efficiency of kinetic to thermal energy at shocks via $P = P_{\rm cold} + P_{\rm th}$ and $P_{\rm th} = \bigl(\epsilon - \epsilon_{\rm cold}\bigr)\rho\bigl(\Gamma_{\rm th}-1\bigr)$.
+
+# Tabulated EOS parameters
+
+```c
   double Y_e_atm, Y_e_min, Y_e_max;
   double T_atm, T_min, T_max;
   double eps_atm, eps_min, eps_max;
   double entropy_atm, entropy_min, entropy_max;
   double root_finding_precision;
-  double depsdT_threshold;
 
-  // Table size
   int N_rho, N_T, N_Ye;
 
-  // Tabulated quantities
   double *restrict table_all;
   double *restrict table_logrho;
   double *restrict table_logT;
   double *restrict table_Y_e;
   double *restrict table_eps;
 
-  // Table bounds
   double table_rho_min, table_rho_max;
   double table_T_min  , table_T_max;
   double table_Y_e_min , table_Y_e_max;
@@ -106,7 +124,6 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
   double table_eps_min, table_eps_max;
   double table_ent_min, table_ent_max;
 
-  // Auxiliary variables
   double energy_shift;
   double temp0, temp1;
   double dlintemp, dlintempi;
@@ -120,7 +137,139 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
   double drhoyei;
   double dtempyei;
   double drhotempyei;
-  //------------------------------------------------
-
-} ghl_eos_parameters;
 ```
+
+## Elements
+
+- Y_e_atm
+  - Type: double
+  - Description: atmosphere electron fraction
+- Y_e_min
+  - Type: double
+  - Description: minimum allowed electron fraction
+- Y_e_max
+  - Type: double
+  - Description: maximum allowed electron fraction
+- T_atm
+  - Type: double
+  - Description: atmosphere temperature
+- T_min
+  - Type: double
+  - Description: minimum allowed temperature
+- T_max
+  - Type: double
+  - Description: maximum allowed temperature
+- eps_atm
+  - Type: double
+  - Description: atmosphere specific internal energy
+- eps_min
+  - Type: double
+  - Description: minimum allowed specific internal energy
+- eps_max
+  - Type: double
+  - Description: maximum allowed specific internal energy
+- entropy_atm
+  - Type: double
+  - Description: atmosphere entropy
+- entropy_min
+  - Type: double
+  - Description: minimum allowed entropy
+- entropy_max
+  - Type: double
+  - Description: maximum allowed entropy
+- root_finding_precision
+  - Type: double
+  - Description: precision of root-finding method used to recover temperature from tabulated quantities
+- N_rho
+  - Type: int
+  - Description: number of density points in the EOS table
+- N_T
+  - Type: int
+  - Description: number of temperature points in the EOS table
+- N_Ye
+  - Type: int
+  - Description: number of electron fraction points in the EOS table
+- table_all
+  - Type: double *restrict
+  - Description: array that stores all of the EOS table data (it is not recommended to access this directly; use the EOS API instead)
+- table_logrho
+  - Type: double *restrict
+  - Description: array containing $\log(\rho)$ for the EOS table (it is not recommended to access this directly; use the EOS API instead)
+- table_logT
+  - Type: double *restrict
+  - Description: array containing $\log(T)$ for the EOS table (it is not recommended to access this directly; use the EOS API instead)
+- table_Y_e
+  - Type: double *restrict
+  - Description: array containing $Y_{\rm e}$ for the EOS table (it is not recommended to access this directly; use the EOS API instead)
+- table_eps
+  - Type: double *restrict
+  - Description: array containing $\log(\epsilon+\epsilon_{0})$ for the EOS table (it is not recommended to access this directly; use the EOS API instead)
+- table_rho_min
+  - Type: double
+  - Description: Minimum density in the table
+- table_rho_max
+  - Type: double
+  - Description: Maximum density in the table
+- table_T_min
+  - Type: double
+  - Description: Minimum temperature in the table
+- table_T_max
+  - Type: double
+  - Description: Maximum temperature in the table
+- table_Y_e_min
+  - Type: double
+  - Description: Minimum electron fraction in the table
+- table_Y_e_max
+  - Type: double
+  - Description: Maximum electron fraction in the table
+- table_P_min
+  - Type: double
+  - Description: Minimum pressure in the table
+- table_P_max
+  - Type: double
+  - Description: Maximum pressure in the table
+- table_eps_min
+  - Type: double
+  - Description: Minimum specific internal energy in the table
+- table_eps_max
+  - Type: double
+  - Description: Maximum specific internal energy in the table
+- table_ent_min
+  - Type: double
+  - Description: Minimum entropy in the table
+- table_ent_max
+  - Type: double
+  - Description: Maximum entropy in the table
+- energy_shift
+  - Type: double
+  - Description: Energy shift added to $\epsilon$ such that the argument of $\log(\epsilon+\epsilon_{0})$ is always positive
+- dtemp
+  - Type: double
+  - Description: $\Delta\log T = \log(T_{1})-\log(T_{0})$
+- dtempi
+  - Type: double
+  - Description: $1/\Delta\log T$
+- drho
+  - Type: double
+  - Description: $\Delta\log\rho = \log(\rho_{1})-\log(\rho_{0})$
+- drhoi
+  - Type: double
+  - Description: $1/\Delta\log\rho$
+- dye
+  - Type: double
+  - Description: $\Delta Y_{\rm e} = (Y_{\rm e})_{1} - (Y_{\rm e})_{0}$
+- dyei
+  - Type: double
+  - Description: $1/\Delta Y_{\rm e}$
+- drhotempi
+  - Type: double
+  - Description: $\bigl[\Delta\log\rho\ \Delta\log T\bigr]^{-1}$
+- drhoyei
+  - Type: double
+  - Description: $\bigl[\Delta\log\rho\ \Delta Y_{\rm e}\bigr]^{-1}$
+- dtempyei
+  - Type: double
+  - Description: $\bigl[\Delta\log T\ \Delta Y_{\rm e}\bigr]^{-1}$
+- drhotempyei
+  - Type: double
+  - Description: $\bigl[\Delta\log\rho\ \Delta\log T\ \Delta Y_{\rm e}\bigr]^{-1}$
