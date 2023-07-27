@@ -7,6 +7,7 @@
   * [ghl_limit_v_and_compute_u0](https://github.com/GRHayL/GRHayL/wiki/ghl_limit_v_and_compute_u0)
   * [ghl_set_prims_to_constant_atm](https://github.com/GRHayL/GRHayL/wiki/ghl_set_prims_to_constant_atm)
   * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits)
+  * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits)
 * needs more detailed description
   * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits)
   * [ghl_compute_conservs_and_Tmunu](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_conservs_and_Tmunu)
