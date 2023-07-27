@@ -1,6 +1,6 @@
 # ghl_return_stress_energy
 
-```
+```c
 void ghl_return_stress_energy(
       const ghl_stress_energy *restrict Tmunu,
       double *restrict Ttt, double *restrict Ttx, double *restrict Tty,

@@ -1,6 +1,6 @@
 # ghl_HLL_2D_flux_with_Btilde
 
-```
+```c
 double ghl_HLL_2D_flux_with_Btilde(
       const HLL_2D_vars *restrict vars)
 ```

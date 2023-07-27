@@ -1,6 +1,6 @@
 # ghl_stress_energy
 
-```
+```c
 typedef struct ghl_stress_energy {
   double T4[4][4];
 } ghl_stress_energy;

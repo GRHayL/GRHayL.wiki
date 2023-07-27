@@ -1,6 +1,6 @@
 # ghl_return_primitives
 
-```
+```c
 void ghl_return_primitives(
       const ghl_primitive_quantities *restrict prims,
       double *restrict rho, double *restrict press, double *restrict epsilon,

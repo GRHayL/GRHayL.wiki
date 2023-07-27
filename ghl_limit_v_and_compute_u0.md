@@ -1,6 +1,6 @@
 # ghl_limit_v_and_compute_u0
 
-```
+```c
 void ghl_limit_v_and_compute_u0(
       const ghl_eos_parameters *restrict eos,
       const ghl_metric_quantities *restrict ADM_metric,

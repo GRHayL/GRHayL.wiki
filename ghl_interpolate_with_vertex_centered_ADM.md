@@ -1,6 +1,6 @@
 # ghl_interpolate_with_vertex_centered_ADM
 
-```
+```c
 void ghl_interpolate_with_vertex_centered_ADM(
       const ghl_metric_quantities metric_stencil[2][2][2],
       const double Ax_stencil[3][3][3],

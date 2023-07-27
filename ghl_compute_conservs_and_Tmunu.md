@@ -1,6 +1,6 @@
 # ghl_apply_conservative_limits
 
-```
+```c
 void ghl_compute_conservs_and_Tmunu(
       const ghl_metric_quantities *restrict ADM_metric,
       const ghl_ADM_aux_quantities *restrict metric_aux,

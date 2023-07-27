@@ -1,6 +1,6 @@
 # ghl_extrinsic_curvature
 
-```
+```c
 typedef struct ghl_extrinsic_curvature {
   double K[3][3];
 } ghl_extrinsic_curvature;

@@ -1,6 +1,6 @@
 # ghl_metric_quantities
 
-```
+```c
 typedef struct ghl_metric_quantities {
   double lapse, lapseinv, lapseinv2;
   double detgamma, sqrt_detgamma;

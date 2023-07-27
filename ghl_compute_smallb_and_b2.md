@@ -1,6 +1,6 @@
 # ghl_compute_smallb_and_b2
 
-```
+```c
 void ghl_compute_smallb_and_b2(
       const ghl_metric_quantities *restrict ADM_metric,
       const ghl_primitive_quantities *restrict prims,

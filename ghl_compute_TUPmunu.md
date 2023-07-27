@@ -1,6 +1,6 @@
 # ghl_compute_TUPmunu
 
-```
+```c
 void ghl_compute_TUPmunu(
       const ghl_metric_quantities *restrict ADM_metric,
       const ghl_ADM_aux_quantities *restrict metric_aux,

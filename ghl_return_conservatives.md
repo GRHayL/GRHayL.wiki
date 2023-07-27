@@ -1,6 +1,6 @@
 # ghl_return_conservatives
 
-```
+```c
 void ghl_return_conservatives(
       const ghl_conservative_quantities *restrict cons,
       double *restrict rho, double *restrict tau,

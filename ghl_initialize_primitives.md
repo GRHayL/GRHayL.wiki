@@ -1,6 +1,6 @@
 # ghl_initialize_primitives
 
-```
+```c
 void ghl_initialize_primitives(
       const double rho, const double press, const double epsilon,
       const double vx, const double vy, const double vz,

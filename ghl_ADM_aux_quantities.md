@@ -1,6 +1,6 @@
 # ghl_ADM_aux_quantities
 
-```
+```c
 typedef struct ghl_ADM_aux_quantities {
   double phi;
   double psi2, psi4, psi4inv;

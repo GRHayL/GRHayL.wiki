@@ -1,6 +1,6 @@
 # ghl_initialize_metric
 
-```
+```c
 void ghl_initialize_metric(
       const double lapse,
       const double betax, const double betay, const double betaz,

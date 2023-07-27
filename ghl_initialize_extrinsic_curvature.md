@@ -1,6 +1,6 @@
 # ghl_initialize_extrinsic_curvature
 
-```
+```c
 void ghl_initialize_extrinsic_curvature(
       const double Kxx, const double Kxy, const double Kxz,
       const double Kyy, const double Kyz, const double Kzz,

@@ -1,6 +1,6 @@
 # ghl_parameters
 
-```
+```c
 typedef struct ghl_parameters {
   ghl_con2prim_method_t main_routine, backup_routine[3];
   bool evolve_entropy;

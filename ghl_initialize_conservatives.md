@@ -1,6 +1,6 @@
 # ghl_initialize_conservatives
 
-```
+```c
 void ghl_initialize_conservatives(
       const double rho, const double tau,
       const double S_x, const double S_y, const double S_z,

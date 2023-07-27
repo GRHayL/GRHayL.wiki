@@ -1,6 +1,6 @@
 # ghl_induction_interp_vars
 
-```
+```c
 typedef struct ghl_induction_interp_vars {
   double alpha;
   double alpha_Phi_minus_betaj_A_j;

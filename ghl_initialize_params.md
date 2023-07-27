@@ -1,6 +1,6 @@
 # ghl_initialize_params
 
-```
+```c
 void ghl_initialize_params(                     
       const ghl_con2prim_method_t main_routine,                   
       const ghl_con2prim_method_t backup_routine[3],

@@ -1,6 +1,6 @@
 # ghl_compute_vec2_from_vecU
 
-```
+```c
 double ghl_compute_vec2_from_vecU(
       const double gammaDD[3][3],
       const double *restrict vecU)

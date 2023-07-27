@@ -1,6 +1,6 @@
 # ghl_conservative_quantities
 
-```
+```c
 typedef struct ghl_conservative_quantities {
   double rho, tau, Y_e;
   double SD[3];

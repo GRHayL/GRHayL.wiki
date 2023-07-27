@@ -1,6 +1,6 @@
 # ghl_con2prim_diagnostics
 
-```
+```c
 typedef struct ghl_con2prim_diagnostics {
   bool c2p_failed;
   int failures;

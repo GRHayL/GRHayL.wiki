@@ -1,6 +1,6 @@
 # ghl_primitive_quantities
 
-```
+```c
 typedef struct ghl_primitive_quantities {
   double rho, press, eps;
   double u0, vU[3];

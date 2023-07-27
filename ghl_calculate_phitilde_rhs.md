@@ -1,6 +1,6 @@
 # ghl_calculate_phitilde_rhs
 
-```
+```c
 double ghl_calculate_phitilde_rhs(
       const double dxi[3],
       const double Lorenz_damping_factor,

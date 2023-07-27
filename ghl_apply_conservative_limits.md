@@ -1,6 +1,6 @@
 # ghl_apply_conservative_limits
 
-```
+```c
 void ghl_apply_conservative_limits(
       const ghl_parameters *restrict params,
       const ghl_eos_parameters *restrict eos,

@@ -1,6 +1,6 @@
 # ghl_interpolate_with_cell_centered_BSSN
 
-```
+```c
 void ghl_interpolate_with_cell_centered_BSSN(
       const ghl_metric_quantities metric_stencil[2][2][2],
       const double psi_stencil[2][2][2],

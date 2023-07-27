@@ -1,6 +1,6 @@
 # ghl_HLL_2D_vars
 
-```
+```c
 typedef struct ghl_HLL_2D_vars {
   double B1r, B1l;
   double B2r, B2l;

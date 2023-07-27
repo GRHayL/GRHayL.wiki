@@ -1,6 +1,6 @@
 # ghl_compute_TDNmunu
 
-```
+```c
 void ghl_compute_TDNmunu(
       const ghl_metric_quantities *restrict ADM_metric,
       const ghl_ADM_aux_quantities *restrict metric_aux,
