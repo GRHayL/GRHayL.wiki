@@ -17,3 +17,6 @@ The GRHayL library defines C structs to provide a more standardized interface fo
 ## Induction Equation helper structs
 * [ghl_HLL_2D_vars](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_vars)
 * [ghl_induction_interp_vars](https://github.com/GRHayL/GRHayL/wiki/ghl_induction_interp_vars)
+
+## Equation of state
+* [ghl_eos_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_eos_parameters)
