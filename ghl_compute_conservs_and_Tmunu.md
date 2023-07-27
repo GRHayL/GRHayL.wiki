@@ -1,4 +1,4 @@
-# ghl_apply_conservative_limits
+# ghl_compute_conservs_and_Tmunu
 
 ```c
 void ghl_compute_conservs_and_Tmunu(
