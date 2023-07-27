@@ -257,7 +257,7 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
   - Description: $1/\Delta\log\rho$
 - dye
   - Type: double
-  - Description: $\Delta Y_{\rm e} = (Y_{\rm e})_{1} - (Y_{\rm e})_{0}$
+  - Description: $\Delta Y\_{\rm e} = (Y\_{\rm e})\_{1} - (Y\_{\rm e})\_{0}$
 - dyei
   - Type: double
   - Description: $1/\Delta Y_{\rm e}$
