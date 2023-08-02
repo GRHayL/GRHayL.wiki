@@ -27,20 +27,37 @@ void ghl_minmod_reconstruction(
 ## Output Arguments:
 - Ur
   - Type: double*
-  - Description: pointer to a double; value set to the reconstructed right face value of $i-/frac{1}{2}$ face
+  - Description: pointer to a double; value set to the reconstructed right face value of $i-\frac{1}{2}$ face
 - Ul
   - Type: double*
-  - Description: pointer to a double; value set to the reconstructed left face value of $i-/frac{1}{2}$ face
+  - Description: pointer to a double; value set to the reconstructed left face value of $i-\frac{1}{2}$ face
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_minmod_reconstruction` function computes the right and left face values of variable $U$ at the face $i-/frac{1}{2}$ using the `minmod` method. This method compute
+The `ghl_minmod_reconstruction` function computes the right and left face values of variable $U$ at the face $i-\frac{1}{2}$ using the `minmod` method. For point $i$, this method chooses the smaller $\Delta U$ between $U_i - U_{i-1}$ and $U_{i+1}-U$ to use to take a half-step backwards to the right face:
 
+$$
+U_R = U_i - \frac{\Delta U}{2}
+$$
 
-  const double sigma_i   = ghl_minmod(U    - U_m1, U_p1 - U   );
-  const double sigma_im1 = ghl_minmod(U_m1 - U_m2, U    - U_m1);
+Similarly, the left face `Ul` uses the smaller $\Delta U$ between $U_{i-1} - U_{i-2}$ and $U_{i}-U_{i-1}$ to use to take a half-step forwards to the left face:
 
-  *Ur = U    - 0.5*sigma_i;
-  *Ul = U_m1 + 0.5*sigma_im1;
+$$
+U_L = U_{i-1} + \frac{\Delta U}{2}
+$$
+
+If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$. The internal selection function `ghl_minmod`
+```c
+double ghl_minmod(
+      const double a,
+      const double b)
+```
+uses the logic
+```
+         { a if |a| < |b| and ab > 0
+result = { b if |b| < |a| and ab > 0
+         { 0 if ab <= 0
+```
+to determine what should be used to approximate $\Delta U$.
