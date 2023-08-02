@@ -39,13 +39,13 @@ void ghl_minmod_reconstruction(
 The `ghl_minmod_reconstruction` function computes the right and left face values of variable $U$ at the face $i-\frac{1}{2}$ using the `minmod` method. For point $i$, this method chooses the smaller $\Delta U$ between $U_i - U_{i-1}$ and $U_{i+1}-U$ to use to take a half-step backwards to the right face:
 
 $$
-U_R = U_i - \frac{\Delta U}{2}
+U_R \equiv U_{i+\epsilon-1/2} = U_i - \frac{\Delta U}{2}
 $$
 
 Similarly, the left face `Ul` uses the smaller $\Delta U$ between $U_{i-1} - U_{i-2}$ and $U_{i}-U_{i-1}$ to use to take a half-step forwards to the left face:
 
 $$
-U_L = U_{i-1} + \frac{\Delta U}{2}
+U_L \equiv U_{i-\epsilon-1/2} = U_{i-1} + \frac{\Delta U}{2}
 $$
 
 If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$. The actual value selection is done via the [ghl_minmod](https://github.com/GRHayL/GRHayL/wiki/ghl_minmod) function.
