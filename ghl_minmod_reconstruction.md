@@ -48,16 +48,4 @@ $$
 U_L = U_{i-1} + \frac{\Delta U}{2}
 $$
 
-If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$. The internal selection function `ghl_minmod`
-```c
-double ghl_minmod(
-      const double a,
-      const double b)
-```
-uses the logic
-```
-         { a if |a| < |b| and ab > 0
-result = { b if |b| < |a| and ab > 0
-         { 0 if ab <= 0
-```
-to determine what should be used to approximate $\Delta U$.
+If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$. The actual value selection is done via the [ghl_minmod](https://github.com/GRHayL/GRHayL/wiki/ghl_minmod) function.
