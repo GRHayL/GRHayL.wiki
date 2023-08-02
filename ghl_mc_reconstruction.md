@@ -43,7 +43,7 @@ $$
 
 where $\Delta U$ is determined by repeated `ghl_minmod` function calls. The repeated calls effectively select the smallest magnitude $\Delta U$ from $\frac{1}{2}(U_{i+1} - U_{i-1})$, $2(U_{i} - U_{i-1})$, and $2(U_{i+1}-U_{i})$.
 
-Similarly, the left face `Ul` choosest the smallest magnitude $\Delta U$ from $\frac{1}{2}(U_{i} - U_{i-2})$, $2(U_{i-1} - U_{i-2})$, and $(U_{i}-U_{i-1})$ to compute
+Similarly, the left face `Ul` chooses the smallest magnitude $\Delta U$ from $\frac{1}{2}(U_{i} - U_{i-2})$, $2(U_{i-1} - U_{i-2})$, and $(U_{i}-U_{i-1})$ to compute
 
 $$
 U_L \equiv U_{i-\epsilon-1/2} = U_{i-1} + \frac{\Delta U}{2}
