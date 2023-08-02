@@ -36,7 +36,8 @@ void ghl_superbee_reconstruction(
 
 # Function Description
 
-The `ghl_superbee_reconstruction` function computes the right and left face values of variable $U$ at the face $i-\frac{1}{2}$ using the `superbee` method. For the right face,
+The `ghl_superbee_reconstruction` function computes the right and left face values of variable $U$ at the face $i-\frac{1}{2}$ using the `superbee` method. For the right face `Ur`,
+
 $$
 U_R \equiv U_{i+\epsilon-1/2} = U_i - \frac{\Delta U}{2}
 $$
