@@ -17,5 +17,9 @@
   * [ghl_HLL_2D_flux_with_Btilde](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_flux_with_Btilde)
   * [Interpolators](https://github.com/GRHayL/GRHayL/wiki/Induction-Interpolators)
   * [ghl_calculate_phitilde_rhs](https://github.com/GRHayL/GRHayL/wiki/ghl_calculate_phitilde_rhs)
+* [Reconstruction](https://github.com/GRHayL/GRHayL/wiki/Reconstruction-Gem-Guide)
+  * [ghl_minmod_reconstruction](https://github.com/GRHayL/GRHayL/wiki/ghl_minmod_reconstruction)
+  * [ghl_mc_reconstruction](https://github.com/GRHayL/GRHayL/wiki/ghl_mc_reconstruction)
+  * [ghl_superbee_reconstruction](https://github.com/GRHayL/GRHayL/wiki/ghl_superbee_reconstruction)
 
 [In-progress](https://github.com/GRHayL/GRHayL/wiki/In%E2%80%90progress)
