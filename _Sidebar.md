@@ -6,7 +6,7 @@
   * [ghl_compute_TDNmunu](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_TDNmunu)
   * [ghl_compute_TUPmunu](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_TUPmunu)
   * [ghl_limit_v_and_compute_u0](https://github.com/GRHayL/GRHayL/wiki/ghl_limit_v_and_compute_u0)
-  * [Metric Helpers](https://github.com/GRHayL/GRHayL/wiki/Metric-Helpers)
+  * [Raising and Lowering Operators](https://github.com/GRHayL/GRHayL/wiki/Raising-and-Lowering-Operators)
 * [Atmosphere](https://github.com/GRHayL/GRHayL/wiki/Atmosphere-Gem-Guide)
   * [ghl_set_prims_to_constant_atm](https://github.com/GRHayL/GRHayL/wiki/ghl_set_prims_to_constant_atm)
 * [Con2Prim](https://github.com/GRHayL/GRHayL/wiki/Con2Prim-Gem-Guide)
