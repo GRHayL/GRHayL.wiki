@@ -12,6 +12,7 @@
 * [Con2Prim](https://github.com/GRHayL/GRHayL/wiki/Con2Prim-Gem-Guide)
   * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits)
   * [ghl_compute_conservs_and_Tmunu](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_conservs_and_Tmunu)
+  * [ghl_compute_conservs](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_conservs)
 * [Induction](https://github.com/GRHayL/GRHayL/wiki/Induction-Gem-Guide)
   * [ghl_HLL_2D_flux_with_B](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_flux_with_B)
   * [ghl_HLL_2D_flux_with_Btilde](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_flux_with_Btilde)
