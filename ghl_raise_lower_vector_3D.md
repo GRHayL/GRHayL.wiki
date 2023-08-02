@@ -38,4 +38,4 @@ $v^\alpha$ and $\gamma\_{\alpha \beta}$ to compute $v\_\beta$
 
 or
 
-$v\_\alpha$ and $\g^{\alpha \beta}$ to compute $v^\beta$.
+$v\_\alpha$ and $\gamma^{\alpha \beta}$ to compute $v^\beta$.
