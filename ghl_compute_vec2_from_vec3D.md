@@ -16,7 +16,7 @@
   - Description: a [3][3] array containing the 3-metric
 - vec
   - Type: 1D double array
-  - Description: a [3] array containing the vector to be inverted
+  - Description: a [3] array containing the vector to be squared
 
 ## Returns `double`
 - returns value of `vec` squared
@@ -25,8 +25,8 @@
 
 The `ghl_compute_vec2_from_vec3D` function macro computes the square of a given 3-vector `vec`. The macro should either be given
 
-$v^\alpha$ and $\gamma\_{\alpha \beta}$
+$v^i$ and $\gamma\_{i j}$
 
 or
 
-$v\_\alpha$ and $\gamma^{\alpha \beta}$
+$v\_i$ and $\gamma^{i j}$
