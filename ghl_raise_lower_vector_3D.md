@@ -34,8 +34,8 @@
 
 The `ghl_raise_lower_vector_3D` function macro computes the inverse of a given 3-vector `vec`. This works for either raising or lowering, as the input metric determines which is taking place. The macro should either be given
 
-$v^\alpha$ and $\gamma\_{\alpha \beta}$ to compute $v\_\beta$
+$v^i$ and $\gamma\_{i j}$ to compute $v\_j$
 
 or
 
-$v\_\alpha$ and $\gamma^{\alpha \beta}$ to compute $v^\beta$.
+$v\_i$ and $\gamma^{i j}$ to compute $v^j$.
