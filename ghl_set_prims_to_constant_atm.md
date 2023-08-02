@@ -17,8 +17,7 @@ void ghl_set_prims_to_constant_atm(
   - Description: pointer to [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
 
 ## Returns `void`
-- $A_i$ RHS from fluxes
 
 # Function Description
 
-The `ghl_set_prims_to_constant_atm` function sets the given primitive struct to a constant atmosphere using the provided EOS information.
+The `ghl_set_prims_to_constant_atm` function sets the given primitive struct to a constant density atmosphere using the provided EOS information.
