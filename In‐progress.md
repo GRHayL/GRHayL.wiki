@@ -10,3 +10,5 @@
 * needs more detailed description
   * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits)
   * [ghl_compute_conservs_and_Tmunu](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_conservs_and_Tmunu)
+* needs a wiki page
+  * [ghl_enforce_detgtij_and_initialize_ADM_metric](https://github.com/GRHayL/GRHayL/wiki/ghl_enforce_detgtij_and_initialize_ADM_metric)
