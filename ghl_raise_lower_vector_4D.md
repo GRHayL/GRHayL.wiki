@@ -32,4 +32,7 @@
 
 # Function Description
 
-The `ghl_raise_lower_vector_4D` function macro computes the inverse of a given 4-vector `vec`. This works for either raising or lowering, as the input metric determines which is taking place. The macro should either be given $v^\alpha$ and $g\_{\alpha \beta}$ to compute $v\_\beta$, or $v\_\alpha$ and $g^{\alpha \beta}$ to compute $v^\beta$.
+The `ghl_raise_lower_vector_4D` function macro computes the inverse of a given 4-vector `vec`. This works for either raising or lowering, as the input metric determines which is taking place. The macro should either be given
+$v^\alpha$ and $g\_{\alpha \beta}$ to compute $v\_\beta$
+or
+$v\_\alpha$ and $g^{\alpha \beta}$ to compute $v^\beta$.
