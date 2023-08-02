@@ -7,12 +7,12 @@ double ghl_minmod(
 ```
 
 ## Input Arguments:
-- U_m2
+- a
   - Type: double
-  - Description: value of variable at index $i-2$
-- U_m1
+  - Description: first approximation of $\Delta U$
+- b
   - Type: double
-  - Description: value of variable at index $i-1$
+  - Description: second approximation of $\Delta U$
 
 ## Returns `double`
 - returns the approximate $\Delta U$ value for use in `minmod`, `mc`, and `superbee` reconstruction methods
