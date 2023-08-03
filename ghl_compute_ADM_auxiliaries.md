@@ -20,4 +20,4 @@ void ghl_compute_ADM_auxiliaries(
 
 # Function Description
 
-The `ghl_compute_ADM_auxiliaries` function takes a `ghl_metric_quantities` struct with ADM metric data and computes all the elements of the `ghl_ADM_aux_quantities` struct.
+The `ghl_compute_ADM_auxiliaries` function takes a [[ghl_metric_quantities]] struct with ADM metric data and computes all the elements of the [[ghl_ADM_aux_quantities]] struct.
