@@ -23,10 +23,10 @@ void ghl_initialize_stress_energy(
 ## Output Arguments:
 - Tmunu
   - Type: `ghl_stress_energy`*
-  - Description: pointer to [ghl_stress_energy](ghl_stress_energy) struct
+  - Description: pointer to [[ghl_stress_energy]]] struct
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_initialize_stress_energy` function takes pointwise information about the stress-energy tensor and uses it to initialize every element of the given `ghl_stress_energy` struct. This can be used for either $T^{\mu\nu}$ or $T_{\mu\nu}$, as neither this function nor the struct distinguish between raised or lowered indices.
+The `ghl_initialize_stress_energy` function takes pointwise information about the stress-energy tensor and uses it to initialize every element of the given [[ghl_stress_energy]] struct. This can be used for either $T^{\mu\nu}$ or $T_{\mu\nu}$, as neither this function nor the struct distinguish between raised or lowered indices.
