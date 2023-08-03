@@ -22,7 +22,7 @@ void ghl_initialize_metric(
 
 ## Output Arguments:
 - metric
-  - Type: pointer to [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct
+  - Type: pointer to [ghl_metric_quantities](ghl_metric_quantities) struct
 
 ## Returns `void`
 
