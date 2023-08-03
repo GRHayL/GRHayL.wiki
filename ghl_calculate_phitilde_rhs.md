@@ -43,4 +43,4 @@ double ghl_calculate_phitilde_rhs(
 
 # Function Description
 
-The `ghl_calculate_phitilde_rhs` function computes $\tilde{\Phi}^\mathrm{RHS}$ using interpolated values of the metric and vector potential. These quantities can be computed using the Induction gem [Interpolators](https://github.com/GRHayL/GRHayL/wiki/Induction-Interpolators).
+The `ghl_calculate_phitilde_rhs` function computes $\tilde{\Phi}^\mathrm{RHS}$ using interpolated values of the metric and vector potential. These quantities can be computed using the Induction gem [Interpolators](Induction-Interpolators).
