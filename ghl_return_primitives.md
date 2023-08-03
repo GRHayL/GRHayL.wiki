@@ -12,7 +12,7 @@ void ghl_return_primitives(
 ## Input Arguments:
 - prims
   - Type: ghl_primitive_quantities*
-  - Description: pointer to [ghl_primitive_quantities](ghl_primitive_quantities) struct
+  - Description: pointer to [[ghl_primitive_quantities]] struct
 
 ## Output Arguments:
 - rho
@@ -44,4 +44,4 @@ void ghl_return_primitives(
 
 # Function Description
 
-The `ghl_return_primitives` function takes data from the `ghl_primitive_quantities` struct and unpacks (i.e. copies) the data into the memory locations passed to the function.
+The `ghl_return_primitives` function takes data from the [[ghl_primitive_quantities]] struct and unpacks (i.e. copies) the data into the memory locations passed to the function.
