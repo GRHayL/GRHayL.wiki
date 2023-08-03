@@ -12,10 +12,10 @@ void ghl_compute_smallb_and_b2(
 ## Input Arguments:
 - ADM_metric
   - Type: `ghl_metric_quantities`*
-  - Description: A pointer to a [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct containing the ADM metric
+  - Description: A pointer to a [ghl_metric_quantities](ghl_metric_quantities) struct containing the ADM metric
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+  - Description: A pointer to a [ghl_primitive_quantities](ghl_primitive_quantities) struct
 - uDN
   - Type: double array
   - Description: the lowered 4-velocity $u_\mu$
