@@ -39,4 +39,4 @@ typedef struct ghl_primitive_quantities {
   - Description: temperature
 
 ## Notes
-This struct stores the hydrodynamic primitive variables for a gridpoint. The [ghl_initialize_primitives](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_primitives) function initializes all the elements except for $u0$, which is only needed for functions which compute the stress-energy tensor and conservatives.
+This struct stores the hydrodynamic primitive variables for a gridpoint. The [ghl_initialize_primitives](ghl_initialize_primitives) function initializes all the elements except for $u0$, which is only needed for functions which compute the stress-energy tensor and conservatives.
