@@ -37,10 +37,10 @@ void ghl_initialize_primitives(
 
 ## Output Arguments:
 - prims
-  - Type: pointer to [ghl_primitive_quantities](ghl_primitive_quantities) struct
+  - Type: pointer to [[ghl_primitive_quantities]] struct
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_initialize_primitives` function takes pointwise information about the hydrodynamic primitive variables and uses it to initialize every element of the given `ghl_primitive_quantities` struct.
+The `ghl_initialize_primitives` function takes pointwise information about the hydrodynamic primitive variables and uses it to initialize every element of the given [[ghl_primitive_quantities]] struct.
