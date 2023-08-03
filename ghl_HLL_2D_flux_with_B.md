@@ -1,6 +1,6 @@
 # ghl_HLL_2D_flux_with_B
 
-```
+```c
 double ghl_HLL_2D_flux_with_B(
       const double psi6,
       const HLL_2D_vars *restrict vars)
