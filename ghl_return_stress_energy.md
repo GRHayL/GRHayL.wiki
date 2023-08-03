@@ -11,7 +11,7 @@ void ghl_return_stress_energy(
 
 ## Input Arguments:
 - Tmunu
-  - Type: pointer to [ghl_stress_energy](https://github.com/GRHayL/GRHayL/wiki/ghl_stress_energy) struct
+  - Type: pointer to [ghl_stress_energy](ghl_stress_energy) struct
 
 ## Output Arguments:
 - Ttt
