@@ -12,21 +12,21 @@ void ghl_compute_conservs_and_Tmunu(
 ## Input Arguments:
 - ADM_metric
   - Type: `ghl_metric_quantities`*
-  - Description: A pointer to a [ghl_metric_quantities](ghl_metric_quantities) struct containing the ADM metric
+  - Description: A pointer to a [[ghl_metric_quantities]] struct containing the ADM metric
 - metric_aux
   - Type: `ghl_ADM_aux_quantities`*
-  - Description: pointer to a [ghl_ADM_aux_quantities](ghl_ADM_aux_quantities) struct
+  - Description: pointer to a [[ghl_ADM_aux_quantities]] struct
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [ghl_primitive_quantities](ghl_primitive_quantities) struct
+  - Description: A pointer to a [[ghl_primitive_quantities]] struct
 
 ## Output Arguments:
 - cons
   - Type: `ghl_conservative_quantities`*
-  - Description: pointer to [ghl_conservative_quantities](ghl_conservative_quantities) struct
+  - Description: pointer to [[ghl_conservative_quantities]] struct
 - Tmunu
   - Type: `ghl_stress_energy`*
-  - Description: pointer to [ghl_stress_energy](ghl_stress_energy) struct
+  - Description: pointer to [[ghl_stress_energy]] struct
 ## Returns `void`
 
 # Function Description
