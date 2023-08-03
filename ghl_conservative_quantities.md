@@ -24,4 +24,4 @@ typedef struct ghl_conservative_quantities {
   - Description:  densitized entropy of the fluid
 
 ## Notes
-This struct stores the hydrodynamic conservative variables for a gridpoint. The [ghl_initialize_conservatives](ghl_initialize_conservatives) function initializes all the elements except for `u0`, which is only needed for functions which compute the stress-energy tensor and conservatives.
+This struct stores the hydrodynamic conservative variables for a gridpoint. The [[ghl_initialize_conservatives]] function initializes all the elements except for `u0`, which is only needed for functions which compute the stress-energy tensor and conservatives.
