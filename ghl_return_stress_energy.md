@@ -11,7 +11,7 @@ void ghl_return_stress_energy(
 
 ## Input Arguments:
 - Tmunu
-  - Type: pointer to [ghl_stress_energy](ghl_stress_energy) struct
+  - Type: pointer to [[ghl_stress_energy]] struct
 
 ## Output Arguments:
 - Ttt
@@ -28,4 +28,4 @@ void ghl_return_stress_energy(
 
 # Function Description
 
-The `ghl_return_stress_energy` function takes data from the `ghl_stress_energy` struct and unpacks (i.e. copies) the data into the memory locations passed to the function.
+The `ghl_return_stress_energy` function takes data from the [[ghl_stress_energy]] struct and unpacks (i.e. copies) the data into the memory locations passed to the function.
