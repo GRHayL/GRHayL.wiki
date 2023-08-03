@@ -24,10 +24,10 @@ void ghl_initialize_conservatives(
 
 ## Output Arguments:
 - cons
-  - Type: pointer to [ghl_conservative_quantities](ghl_conservative_quantities) struct
+  - Type: pointer to [[ghl_conservative_quantities]] struct
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_initialize_conservatives` function takes pointwise information about the hydrodynamic conservative variables and uses it to initialize every element of the given `ghl_conservative_quantities` struct.
+The `ghl_initialize_conservatives` function takes pointwise information about the hydrodynamic conservative variables and uses it to initialize every element of the given [[ghl_conservative_quantities]] struct.
