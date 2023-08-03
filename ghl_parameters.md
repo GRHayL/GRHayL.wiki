@@ -39,4 +39,4 @@ typedef struct ghl_parameters {
   - Description: sets the damping factor for the Lorenz gauge term in $\tilde{\Phi}^\mathrm{RHS}$
 
 ## Notes
-This struct stores basic GRHayL parameters for controlling evolution. The [ghl_initialize_params](https://github.com/GRHayL/GRHayL/wiki/ghl_initialize_params) function fills all these elements with the input arguments.
+This struct stores basic GRHayL parameters for controlling evolution. The [ghl_initialize_params](ghl_initialize_params) function fills all these elements with the input arguments.
