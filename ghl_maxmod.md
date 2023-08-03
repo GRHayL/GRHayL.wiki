@@ -15,7 +15,7 @@ double ghl_maxmod(
   - Description: second approximation of $\Delta U$
 
 ## Returns `double`
-- returns the approximate $\Delta U$ value for use in the `superbee` reconstruction method
+- returns the approximate $\Delta U$ value for use in the [ghl_superbee_reconstruction](ghl_superbee_reconstruction) reconstruction method
 
 # Function Description
 
