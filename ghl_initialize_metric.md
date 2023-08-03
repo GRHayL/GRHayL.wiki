@@ -22,10 +22,10 @@ void ghl_initialize_metric(
 
 ## Output Arguments:
 - metric
-  - Type: pointer to [ghl_metric_quantities](ghl_metric_quantities) struct
+  - Type: pointer to [[ghl_metric_quantities]] struct
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_initialize_metric` function takes pointwise information about the spacetime and uses it to initialize every element of the given `ghl_metric_quantities` struct. It also computes all the additional struct elements which are derived from these inputs.
+The `ghl_initialize_metric` function takes pointwise information about the spacetime and uses it to initialize every element of the given [[ghl_metric_quantities]] struct. It also computes all the additional struct elements which are derived from these inputs.
