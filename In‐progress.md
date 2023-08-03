@@ -1,4 +1,5 @@
 * [ghl_con2prim_diagnostics](ghl_con2prim_diagnostics) - describe struct elements
+* [ghl_eos_parameters](ghl_eos_parameters) - needs more user-friendly description, either in the EOS guide or on the page
 * describe epsilon:
   * [ghl_primitive_quantities](ghl_primitive_quantities)
   * [ghl_return_primitives](ghl_return_primitives)
