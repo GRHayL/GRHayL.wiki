@@ -11,7 +11,7 @@ void ghl_return_conservatives(
 ## Input Arguments:
 - cons
   - Type: ghl_conservative_quantities*
-  - Description: pointer to [ghl_conservative_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_conservative_quantities) struct
+  - Description: pointer to [ghl_conservative_quantities](ghl_conservative_quantities) struct
 
 ## Output Arguments:
 - rho
