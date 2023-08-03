@@ -11,7 +11,7 @@ void ghl_return_conservatives(
 ## Input Arguments:
 - cons
   - Type: ghl_conservative_quantities*
-  - Description: pointer to [ghl_conservative_quantities](ghl_conservative_quantities) struct
+  - Description: pointer to [[ghl_conservative_quantities]] struct
 
 ## Output Arguments:
 - rho
@@ -31,4 +31,4 @@ void ghl_return_conservatives(
 
 # Function Description
 
-The `ghl_return_conservatives` function takes data from the `ghl_conservative_quantities` struct and unpacks (i.e. copies) the data into the memory locations passed to the function.
+The `ghl_return_conservatives` function takes data from the [[ghl_conservative_quantities]] struct and unpacks (i.e. copies) the data into the memory locations passed to the function.
