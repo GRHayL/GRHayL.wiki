@@ -14,10 +14,10 @@ void ghl_initialize_extrinsic_curvature(
 
 ## Output Arguments:
 - cons
-  - Type: pointer to [ghl_extrinsic_curvature](ghl_extrinsic_curvature) struct
+  - Type: pointer to [[ghl_extrinsic_curvature]] struct
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_initialize_extrinsic_curvature` function takes pointwise information about the extrinsic curvature and uses it to initialize every element of the given `ghl_extrinsic_curvature` struct.
+The `ghl_initialize_extrinsic_curvature` function takes pointwise information about the extrinsic curvature and uses it to initialize every element of the given [[ghl_extrinsic_curvature]] struct.
