@@ -9,12 +9,12 @@ void ghl_compute_ADM_auxiliaries(
 ## Input Arguments:
 - ADM_metric
   - Type: *`ghl_metric_quantities`
-  - Description: pointer to a [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct
+  - Description: pointer to a [ghl_metric_quantities](ghl_metric_quantities) struct
 
 ## Output Arguments:
 - metric_aux
   - Type: *`ghl_ADM_aux_quantities`
-  - Description: pointer to a [ghl_ADM_aux_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_ADM_aux_quantities) struct
+  - Description: pointer to a [ghl_ADM_aux_quantities](ghl_ADM_aux_quantities) struct
 
 ## Returns `void`
 
