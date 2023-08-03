@@ -16,7 +16,7 @@ void ghl_apply_conservative_limits(
   - Description: A pointer to a [ghl_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_parameters) struct
 - eos
   - Type: ghl_eos_parameters*
-  - Description: pointer to a [ghl_eos_parameters](TODO) struct
+  - Description: pointer to a [ghl_eos_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_eos_parameters) struct
 - ADM_metric
   - Type: `ghl_metric_quantities`*
   - Description: A pointer to a [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct containing the ADM metric
@@ -75,7 +75,7 @@ $$
 \boxed{\bar{B} \equiv \sqrt{\bar{B}^{2}}}\ .
 $$
 
-Following this, we compute $\bar{B}\cdot S $, $\hat{\bar{B}}\cdot S $ and some other intermediate quantities:
+Following this, we compute $\bar{B}\cdot S$, $\hat{\bar{B}}\cdot S$ and some other intermediate quantities:
 
 $$
 \Omega \equiv \mathrm{\texttt{BbardotS}} = \bar{B}^i \tilde{S}_i
