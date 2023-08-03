@@ -29,4 +29,4 @@ typedef struct ghl_ADM_aux_quantities {
   - Description: the inverse 4-metric $g^{\mu\nu}$
 
 ## Notes
-This struct stores several auxiliary quantities used in the Con2Prim gem. This can be initialized by using [ghl_compute_ADM_auxiliaries](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_ADM_auxiliaries) function.
+This struct stores several auxiliary quantities used in the Con2Prim gem. This can be initialized by using [ghl_compute_ADM_auxiliaries](ghl_compute_ADM_auxiliaries) function.
