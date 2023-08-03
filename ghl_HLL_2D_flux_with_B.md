@@ -12,7 +12,7 @@ double ghl_HLL_2D_flux_with_B(
   - Description: The spacetime quantity $\psi^6 = \sqrt{\gamma}$ at the gridpoint of $A_i$
 - HLL_input_vars
   - Type: `ghl_HLL_2D_vars`*
-  - Description: A pointer to a [ghl_HLL_2D_vars](https://github.com/GRHayL/GRHayL/wiki/ghl_HLL_2D_vars) struct. This contains the reconstructed values for the velocities, $B$ field, and characteristic speeds.
+  - Description: A pointer to a [ghl_HLL_2D_vars](ghl_HLL_2D_vars) struct. This contains the reconstructed values for the velocities, $B$ field, and characteristic speeds.
 
 ## Returns `double`
 - $A_i$ RHS from fluxes
