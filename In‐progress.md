@@ -8,7 +8,7 @@
   * [ghl_set_prims_to_constant_atm](https://github.com/GRHayL/GRHayL/wiki/ghl_set_prims_to_constant_atm)
   * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits)
 * needs more detailed description
-  * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits)
+  * [ghl_apply_conservative_limits](https://github.com/GRHayL/GRHayL/wiki/ghl_apply_conservative_limits) - needs citation; needs to describe $S_i$ fixes
   * [ghl_compute_conservs_and_Tmunu](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_conservs_and_Tmunu)
 * needs a wiki page
   * [ghl_enforce_detgtij_and_initialize_ADM_metric](https://github.com/GRHayL/GRHayL/wiki/ghl_enforce_detgtij_and_initialize_ADM_metric) from GRHayL\_Core
