@@ -12,21 +12,21 @@ void ghl_enforce_primitive_limits_and_compute_u0(
 ## Input Arguments:
 - params
   - Type: ghl_parameters*
-  - Description: pointer to a [ghl_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_parameters) struct
+  - Description: pointer to a [ghl_parameters](ghl_parameters) struct
 - eos
   - Type: ghl_eos_parameters*
-  - Description: pointer to a [ghl_eos_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_eos_parameters) struct
+  - Description: pointer to a [ghl_eos_parameters](ghl_eos_parameters) struct
 - ADM_metric
   - Type: `ghl_metric_quantities`*
-  - Description: A pointer to a [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct containing the ADM metric
+  - Description: A pointer to a [ghl_metric_quantities](ghl_metric_quantities) struct containing the ADM metric
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+  - Description: A pointer to a [ghl_primitive_quantities](ghl_primitive_quantities) struct
 
 ## Output Arguments:
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+  - Description: A pointer to a [ghl_primitive_quantities](ghl_primitive_quantities) struct
 
 
 ## Returns `void`
