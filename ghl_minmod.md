@@ -15,7 +15,7 @@ double ghl_minmod(
   - Description: second approximation of $\Delta U$
 
 ## Returns `double`
-- returns the approximate $\Delta U$ value for use in `minmod`, `mc`, and `superbee` reconstruction methods
+- returns the approximate $\Delta U$ value for use in [ghl_minmod_reconstruction](ghl_minmod_reconstruction), [ghl_mc_reconstruction](ghl_mc_reconstruction), and [ghl_superbee_reconstruction](ghl_superbee_reconstruction) reconstruction methods
 
 # Function Description
 
