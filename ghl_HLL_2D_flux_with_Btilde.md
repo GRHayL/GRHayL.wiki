@@ -8,14 +8,14 @@ double ghl_HLL_2D_flux_with_Btilde(
 ## Input Arguments:
 - vars
   - Type: `ghl_HLL_2D_vars`*
-  - Description: A pointer to a [ghl_HLL_2D_vars](ghl_HLL_2D_vars) struct. This contains the reconstructed values for the velocities, $\tilde{B}$ field, and characteristic speeds.
+  - Description: A pointer to a [[ghl_HLL_2D_vars]] struct. This contains the reconstructed values for the velocities, $\tilde{B}$ field, and characteristic speeds.
 
 ## Returns `double`
 - $A_i$ RHS from fluxes
 
 # Function Description
 
-The `ghl_HLL_2D_flux_with_Btilde` function computes the right-hand side for a single direction of $A_i$ using the densitized magnetic field $\tilde{B}$. The specific direction $i$ is based on the data in `ghl_HLL_2D_vars`.
+The `ghl_HLL_2D_flux_with_Btilde` function computes the right-hand side for a single direction of $A_i$ using the densitized magnetic field $\tilde{B}$. The specific direction $i$ is based on the data in [[ghl_HLL_2D_vars]].
 
 Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term. In this case,
 
