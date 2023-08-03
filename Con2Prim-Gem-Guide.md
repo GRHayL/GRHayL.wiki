@@ -21,6 +21,15 @@ The routines provided for the hybrid (a.k.a. piecewise polytrope) equation of st
 | Font1D| ghl_Font1D | ? |
 
 ## Noble routines
+As shown in the table, we provide 4 different flavors of the Noble solvers. All the `Noble` routines use a Newton-Raphson method to find values from which we can compute the primitives. The GRHayL implementation inherits its Noble routines from IllinoisGRMHD, which itself took the core Noble solvers from the [HARM](https://arxiv.org/abs/astro-ph/0301509) code.
+
+All the Noble routines compute the quantity
+
+$$
+Z\equiv \frac{W^2 \tilde{D} h}{\psi^6}
+$$
+
+where $W$ is the Lorentz factor, $\tilde{D} = \sqrt{\gamma} D = \sqrt{\gamma} W \rho$ is the densitized density used by `GRHayL`, and $h$ is the enthalpy. The `Noble2D` routine also computes the squared 4-velocity $u^2$. The variable $\tilde{D}$ is also sometimes referred to as $\rho_*$.
 
 ### Noble2D
 
