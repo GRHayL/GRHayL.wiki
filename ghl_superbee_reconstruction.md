@@ -43,9 +43,9 @@ U_R \equiv U_{i+\epsilon-1/2} = U_i - \frac{\Delta U}{2}
 $$
 
 where $\Delta U$ is determined by using both
-[ghl_maxmod](https://github.com/GRHayL/GRHayL/wiki/ghl_maxmod)
+[ghl_maxmod](ghl_maxmod)
 and
-[ghl_minmod](https://github.com/GRHayL/GRHayL/wiki/ghl_minmod)
+[ghl_minmod](ghl_minmod)
 functions. Specifically, it is computed as
 
 $$
