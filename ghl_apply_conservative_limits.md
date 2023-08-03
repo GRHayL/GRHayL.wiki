@@ -13,27 +13,27 @@ void ghl_apply_conservative_limits(
 ## Input Arguments:
 - params
   - Type: `ghl_parameters`*
-  - Description: A pointer to a [ghl_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_parameters) struct
+  - Description: A pointer to a [ghl_parameters](ghl_parameters) struct
 - eos
   - Type: ghl_eos_parameters*
-  - Description: pointer to a [ghl_eos_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_eos_parameters) struct
+  - Description: pointer to a [ghl_eos_parameters](ghl_eos_parameters) struct
 - ADM_metric
   - Type: `ghl_metric_quantities`*
-  - Description: A pointer to a [ghl_metric_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_metric_quantities) struct containing the ADM metric
+  - Description: A pointer to a [ghl_metric_quantities](ghl_metric_quantities) struct containing the ADM metric
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+  - Description: A pointer to a [ghl_primitive_quantities](ghl_primitive_quantities) struct
 - cons
   - Type: `ghl_conservative_quantities`*
-  - Description: pointer to [ghl_conservative_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_conservative_quantities) struct
+  - Description: pointer to [ghl_conservative_quantities](ghl_conservative_quantities) struct
 
 ## Output Arguments:
 - cons
   - Type: `ghl_conservative_quantities`*
-  - Description: pointer to [ghl_conservative_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_conservative_quantities) struct
+  - Description: pointer to [ghl_conservative_quantities](ghl_conservative_quantities) struct
 - diagnostics
   - Type: `ghl_con2prim_diagnostics`*
-  - Description: pointer to [ghl_con2prim_diagnostics](https://github.com/GRHayL/GRHayL/wiki/ghl_con2prim_diagnostics) struct
+  - Description: pointer to [ghl_con2prim_diagnostics](ghl_con2prim_diagnostics) struct
 
 ## Returns `void`
 
