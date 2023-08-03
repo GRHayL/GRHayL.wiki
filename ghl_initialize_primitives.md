@@ -37,7 +37,7 @@ void ghl_initialize_primitives(
 
 ## Output Arguments:
 - prims
-  - Type: pointer to [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+  - Type: pointer to [ghl_primitive_quantities](ghl_primitive_quantities) struct
 
 ## Returns `void`
 
