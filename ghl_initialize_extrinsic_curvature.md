@@ -14,7 +14,7 @@ void ghl_initialize_extrinsic_curvature(
 
 ## Output Arguments:
 - cons
-  - Type: pointer to [ghl_extrinsic_curvature](https://github.com/GRHayL/GRHayL/wiki/ghl_extrinsic_curvature) struct
+  - Type: pointer to [ghl_extrinsic_curvature](ghl_extrinsic_curvature) struct
 
 ## Returns `void`
 
