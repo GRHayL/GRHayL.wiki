@@ -41,7 +41,7 @@ void ghl_initialize_params(
 
 ## Output Arguments:
 - params
-  - Type: pointer to [ghl_parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_parameters) struct
+  - Type: pointer to [ghl_parameters](ghl_parameters) struct
 
 ## Returns `void`
 
