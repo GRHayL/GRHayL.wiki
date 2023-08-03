@@ -2,31 +2,32 @@ Authors: Samuel Cupp, Leo Werneck, and Zach Etienne
 
 ### Required and recommended citations:
 * **(Required)** GRHayL (TBD)
-* **(Required)** Etienne, Z. B., Paschalidis, V., Haas R., Mösta P., and Shapiro, S. L. IllinoisGRMHD: an open-source, user-friendly GRMHD code for dynamical spacetimes. Class. Quantum Grav. 32 (2015) 175009. ([arxiv:1501.07276](http://arxiv.org/abs/1501.07276)).
-* **(Recommended)** [Etienne, Liu, Paschalidis, and Shapiro. General relativistic simulations of black hole-neutron star mergers: Effects of magnetic fields (2012)](https://arxiv.org/abs/1112.0568v4).
+* **(Recommended)** Etienne, Z. B., Paschalidis, V., Haas R., Mösta P., and Shapiro, S. L. IllinoisGRMHD: an open-source, user-friendly GRMHD code for dynamical spacetimes. Class. Quantum Grav. 32 (2015) 175009. ([arxiv:1501.07276](http://arxiv.org/abs/1501.07276)).
+* **(Recommended)** Etienne, Liu, Paschalidis, and Shapiro. General relativistic simulations of black hole-neutron star mergers: Effects of magnetic fields (2012). ([arxiv:1112.0568](https://arxiv.org/abs/1112.0568v4)).
 
 # Introduction
 
-The `Con2Prim` gem provides a variety of conservative-to-primitive routines.several functions assist with computing the right-hand sides (RHS) for the induction equation. These functions are split between those which are naturally computed in a single direction (flux contributions to $A_i^\mathrm{RHS}$) and those which are direction-independent ($\tilde{\Phi}^\mathrm{RHS}$ and gauge contributions to $A_i^\mathrm{RHS}$).
+The `Con2Prim` gem provides a variety of conservative-to-primitive routines for both hybrid and tabulated equation of state. There is no (known) closed-form solution that allows for directly computing the primitive variables from the conservative variables, so this inversion must be done numerically using an iterative solver. Here we briefly describe the provided Con2Prim methods and link to the function documentation pages.
 
-# General Design
+# Hybrid EOS
 
-To compute the RHS, several considerations have to be made. First, we need to decide if we have staggered variables. Currently, all `GRHayL` functions assume that the vector potential $A_i$ is staggered in the perpendicular directions (i.e. $A_x$ is staggered in the y,z directions and $A_y$ is staggered in the x,z directions). Due to the implementation of the HLL flux, `GRHayL`'s notation also assumes the presence of a $B^i$ staggered in one direction (i.e. $B^x$ is staggered in the x direction and $B^y$ is staggered in the y direction). However, note that since all `GRHayL` functions only take stencils of variables, whether there is actually a grid variable $B_\mathrm{stagger}$ is entirely unknown to `GRHayL`, so long as it is able to be passed the expected variables. The scalar potential $\tilde{Phi}$ is fully staggered to (i+1/2,j+1/2,k+1/2).
+The routines provided for the hybrid (a.k.a. piecewise polytrope) equation of state are given in the table below.
 
-## Flux Terms
+| Method         | Function Name            | Method Paper |
+|:--------------:|:------------------------:|:------------:|
+| Noble2D        | ghl_Noble2D              | [Noble _et al._ (2006)](https://arxiv.org/abs/astro-ph/0512420) |
+| Noble1D        | ghl_Noble1D              | [Noble _et al._ (2006)](https://arxiv.org/abs/astro-ph/0512420) |
+| Noble1D with entropy| ghl_Noble1D_entropy | ? |
+| Font1D| ghl_Font1D | ? |
 
-`GRHayL` currently only implements the Harten, Lax, and van Leer (HLL) flux method (see e.g. [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618)). This is provided with the `ghl_HLL_2D_flux` functions:
+## Noble routines
 
-```c
-double ghl_HLL_2D_flux_with_B(const double psi6, const HLL_2D_vars *restrict vars);
-double ghl_HLL_2D_flux_with_Btilde(const HLL_2D_vars *restrict vars);
-```
-which directly return the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `HLL_2D_vars` struct. The difference between the two functions is based on whether the staggered $B^i$ is densitized or not. The flux calculation is more naturally computed from the densitized $\tilde{B}$ field, so the function which takes undensitized $B$ needs $\psi^6$ to densitize $B$ internally.
+### Noble2D
 
-The `ghl_HLL_2D_vars` struct is more complicated than most GRHayL structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the function documentation before using. These functions requires multiple reconstructions of the velocities to get to the staggered gridpoint of $A_i$, and improperly packing the struct will cause unexpected behavior.
 
-## Gauge Terms
+## Font1D
 
-`GRHayL` implements the RHS of $\tilde{\Phi}^\mathrm{RHS}$ and the gauge terms of $A_i^\mathrm{RHS}$ in the same function. However, these calculations require stencils of quantities that have to be computed. To make the gem infrastructure-agnostic (and to help with OMP parallelism), we split this into two separate stages. First, we provide a variety of interpolators which take spacetime quantities and $A_i$ and compute interpolated quantities. Second, we provide a function to compute $\tilde{\Phi}^\mathrm{RHS}$ using these quantities. The contribution to $A_i^\mathrm{RHS}$ is directly computed from the interpolated quantities, so we do not provide a function for this.
 
-We provide a set of 'interpolate_with_*' functions which fill an `induction_interp_vars` struct. The returned values are $\alpha \Phi \beta^j A_j$ (a.k.a $A_i^\mathrm{RHS}$ on the fully staggered grid and $\sqrt{-g}A^i$ on the same staggered grid as $A_i$. The different flavors of these functions depend on the metric quantities available. Depending on the spacetime code, these quantities could be cell-centered or vertex-centered. Additionally, we provide a cell-centered BSSN variant which mimics the behavior of the original IllinoisGRMHD code.
+# Tabulated EOS
+
+## Palenzuela1D
