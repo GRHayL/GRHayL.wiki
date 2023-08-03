@@ -24,7 +24,7 @@ void ghl_initialize_conservatives(
 
 ## Output Arguments:
 - cons
-  - Type: pointer to [ghl_conservative_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_conservative_quantities) struct
+  - Type: pointer to [ghl_conservative_quantities](ghl_conservative_quantities) struct
 
 ## Returns `void`
 
