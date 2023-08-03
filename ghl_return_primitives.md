@@ -12,7 +12,7 @@ void ghl_return_primitives(
 ## Input Arguments:
 - prims
   - Type: ghl_primitive_quantities*
-  - Description: pointer to [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+  - Description: pointer to [ghl_primitive_quantities](ghl_primitive_quantities) struct
 
 ## Output Arguments:
 - rho
