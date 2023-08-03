@@ -13,8 +13,8 @@ typedef struct ghl_eos_parameters {
 For quick navigation, please use the following links:
 
 * [General parameters](ghl_eos_parameters#general-parameters)
-* [Hybrid EOS parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_eos_parameters#hybrid-eos-parameters)
-* [Tabulated EOS parameters](https://github.com/GRHayL/GRHayL/wiki/ghl_eos_parameters#tabulated-eos-parameters)
+* [Hybrid EOS parameters](ghl_eos_parameters#hybrid-eos-parameters)
+* [Tabulated EOS parameters](ghl_eos_parameters#tabulated-eos-parameters)
 
 **Note**: we define an EOS type via the following enumeration:
 
