@@ -48,4 +48,4 @@ $$
 U_L \equiv U_{i-\epsilon-1/2} = U_{i-1} + \frac{\Delta U}{2}
 $$
 
-If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$. The actual value selection is done via the [ghl_minmod](https://github.com/GRHayL/GRHayL/wiki/ghl_minmod) function.
+If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$. The actual value selection is done via the [ghl_minmod](ghl_minmod) function.
