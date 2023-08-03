@@ -37,4 +37,4 @@ typedef struct ghl_metric_quantities {
   - Description: the square root of the determinant of the metric $\sqrt{\gamma}$
 
 ## Notes
-This struct stores the basic spacetime quantities and some simple derived quantities. The [ghl_initialize_metric](ghl_initialize_metric) function takes the lapse, shift, and metric as inputs and computes all the additional quantities for this struct.
+This struct stores the basic spacetime quantities and some simple derived quantities. The [[ghl_initialize_metric]] function takes the lapse, shift, and metric as inputs and computes all the additional quantities for this struct.
