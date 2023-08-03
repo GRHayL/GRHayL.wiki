@@ -41,7 +41,7 @@ $$
 U_R \equiv U_{i+\epsilon-1/2} = U_i - \frac{\Delta U}{2}
 $$
 
-where $\Delta U$ is determined by repeated [ghl_minmod](ghl_minmod) function calls. The repeated calls effectively select the smallest magnitude $\Delta U$ from $\frac{1}{2}(U_{i+1} - U_{i-1})$, $2(U_{i} - U_{i-1})$, and $2(U_{i+1}-U_{i})$.
+where $\Delta U$ is determined by repeated [[ghl_minmod]] function calls. The repeated calls effectively select the smallest magnitude $\Delta U$ from $\frac{1}{2}(U_{i+1} - U_{i-1})$, $2(U_{i} - U_{i-1})$, and $2(U_{i+1}-U_{i})$.
 
 Similarly, the left face `Ul` chooses the smallest magnitude $\Delta U$ from $\frac{1}{2}(U_{i} - U_{i-2})$, $2(U_{i-1} - U_{i-2})$, and $(U_{i}-U_{i-1})$ to compute
 
@@ -49,4 +49,4 @@ $$
 U_L \equiv U_{i-\epsilon-1/2} = U_{i-1} + \frac{\Delta U}{2}
 $$
 
-If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$, as with `minmod`. The actual value selection is done via the [ghl_minmod](ghl_minmod) function.
+If the two options of $\Delta U$ are of different sign, then the method sets $\Delta U=0$, as with `minmod`.
