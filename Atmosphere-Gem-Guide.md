@@ -10,4 +10,4 @@ The `Atmosphere` gem provides atmosphere prescriptions for setting primitives to
 
 # Available prescriptions
 
-* [constant density atmosphere](https://github.com/GRHayL/GRHayL/wiki/ghl_set_prims_to_constant_atm)
+* [constant density atmosphere](ghl_set_prims_to_constant_atm)
