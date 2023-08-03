@@ -16,10 +16,10 @@ void ghl_initialize_params(
 ## Input Arguments:
 - main_routine
   - Type: int
-  - Description: selects the primary conservative-to-primitive routine for `ghl_con2prim_multi_method` function; options are limited to the `ghl_con2prim_method_t` enum
+  - Description: selects the primary conservative-to-primitive routine for [[ghl_con2prim_multi_method]] function; options are limited to the `ghl_con2prim_method_t` enum
 - backup_routine[3]
   - Type: int array
-  - Description: selects backup conservative-to-primitive routines for `ghl_con2prim_multi_method` function; up to 3 backups can be selected, with no backup being -1; options are limited to the `ghl_con2prim_method_t` enum
+  - Description: selects backup conservative-to-primitive routines for [[ghl_con2prim_multi_method]] function; up to 3 backups can be selected, with no backup being -1; options are limited to the `ghl_con2prim_method_t` enum
 - evolve_entropy
   - Type: bool
   - Description: bool with `true` activating entropy evolution code
@@ -28,23 +28,23 @@ void ghl_initialize_params(
   - Description: bool with `true` activating temperature evolution code
 - calc_prim_guess
   - Type: bool
-  - Description: sets whether the provided `ghl_primitive_quantities` struct contains an initial Con2Prim guess for the 'ghl_con2prim_multi_method` function
+  - Description: sets whether the provided [[ghl_primitive_quantities]] struct contains an initial Con2Prim guess for the [[ghl_con2prim_multi_method]] function
 - psi6threshold
   - Type: double
   - Description: upper limit of $\psi^6$ above which the limits on conservatives and primitives are adjusted
 - Cupp_fix
   - Type: bool
-  - Description: skips error with `Noble` Con2Prim routines
+  - Description: skips error code 5 from `Noble` Con2Prim routines
 - Lorenz_damping_factor
   - Type: bool
   - Description: sets the damping factor for the Lorenz gauge term in $\tilde{\Phi}^\mathrm{RHS}$
 
 ## Output Arguments:
 - params
-  - Type: pointer to [ghl_parameters](ghl_parameters) struct
+  - Type: pointer to [[ghl_parameters]] struct
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_initialize_params` function sets all the elements of the `ghl_parameters` struct based on the inputs. These are used to control the behavior of various aspects of the GRHayL library.
+The `ghl_initialize_params` function sets all the elements of the [[ghl_parameters]] struct based on the inputs. These are used to control the behavior of various aspects of the GRHayL library.
