@@ -3,12 +3,12 @@
 * [GRHayL Structures](GRHayL-Structures)
 
 * GRHayL_Core
-  * [Struct Packing and Unpacking]]
+  * [Struct Packing and Unpacking](Struct-Packing-and-Unpacking)
   * [[ghl_compute_smallb_and_b2]]
   * [[ghl_compute_TDNmunu]]
   * [[ghl_compute_TUPmunu]]
   * [[ghl_limit_v_and_compute_u0]]
-  * [Raising and Lowering Operators]]
+  * [Raising and Lowering Operators](Raising-and-Lowering-Operators)
 
 * [Atmosphere](Atmosphere-Gem-Guide)
   * [[ghl_set_prims_to_constant_atm]]
