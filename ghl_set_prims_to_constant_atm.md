@@ -9,12 +9,12 @@ void ghl_set_prims_to_constant_atm(
 ## Input Arguments:
 - eos
   - Type: ghl_eos_parameters*
-  - Description: pointer to [ghl_eos_parameters](TODO) struct
+  - Description: pointer to [ghl_eos_parameters](ghl_eos_parameters) struct
 
 ## Output Arguments:
 - prims
   - Type: ghl_primitive_quantities*
-  - Description: pointer to [ghl_primitive_quantities](https://github.com/GRHayL/GRHayL/wiki/ghl_primitive_quantities) struct
+  - Description: pointer to [ghl_primitive_quantities](ghl_primitive_quantities) struct
 
 ## Returns `void`
 
