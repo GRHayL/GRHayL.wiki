@@ -39,50 +39,22 @@ void ghl_apply_conservative_limits(
 
 # Function Description
 
-The `ghl_apply_conservative_limits` function applies limits to $\tilde{\tau}$ and $\tilde{S\_i}$ based on the TODO.
+The `ghl_apply_conservative_limits` function applies limits to $\tilde{\tau}$ and $\tilde{S\_i}$ based on the work by [Faber _et al._](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.76.104021) and [Etienne _et al._](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.85.064029).
 
 The only primitive that needs to be provided is `prims->BU` (this is used before the Con2Prim solver, so $B^i$ is the only available primitive).
 
 ## Function Step-by-Step
 
-## Computing Magnetic Quantities: $\bar{B}^{i}$, $\bar{B}_{i}$, $\bar{B}^{2}$, and $\bar{B}$
+## Computing Intermediate Quantities
 
-We first set
-
-$$\boxed{\bar{B}^{i} = \frac{B^{i}}{\sqrt{4\pi}}}$$
-
-and
+We first compute $\tilde{S}^2$ and $B^2$ using `ghl_compute_vec2_from_vec3D()`. Then, we compute $B\cdot S$, $\hat{B}\cdot S$ and some other intermediate quantities:
 
 $$
-\boxed{
-\begin{matrix}
-\bar{B}\_{x} = \gamma\_{xx}\bar{B}^{x} + \gamma\_{xy}\bar{B}^{y} + \gamma\_{xz}\bar{B}^{z}\\
-\bar{B}\_{y} = \gamma\_{yx}\bar{B}^{x} + \gamma\_{yy}\bar{B}^{y} + \gamma\_{yz}\bar{B}^{z}\\
-\bar{B}\_{z} = \gamma\_{zx}\bar{B}^{x} + \gamma\_{zy}\bar{B}^{y} + \gamma\_{zz}\bar{B}^{z}
-\end{matrix}
-}\ ,
-$$
-
-then
-
-$$
-\bar{B}^{2} \equiv B_{i}B^{i} \implies \boxed{\bar{B}^{2} = B_{x}B^{x} + B_{y}B^{y} + B_{z}B^{z}}\ ,
-$$
-
-and finally
-
-$$
-\boxed{\bar{B} \equiv \sqrt{\bar{B}^{2}}}\ .
-$$
-
-Following this, we compute $\bar{B}\cdot S$, $\hat{\bar{B}}\cdot S$ and some other intermediate quantities:
-
-$$
-\Omega \equiv \mathrm{\texttt{BbardotS}} = \bar{B}^i \tilde{S}_i
+\Omega \equiv \mathrm{\texttt{BdotS}} = B^i \tilde{S}_i
 $$
 
 $$
-\hat{\Omega} \equiv \mathrm{\texttt{hatBbardotS}} = \frac{\Omega}{|\bar{B}|}
+\hat{\Omega} \equiv \mathrm{\texttt{hatBdotS}} = \frac{\Omega}{|B|}
 $$
 
 $$
@@ -90,7 +62,7 @@ W_m \equiv \mathrm{\texttt{Wm}} = \frac{\sqrt{\hat{\Omega}^2 + \rho^2}}{\sqrt{\g
 $$
 
 $$
-S_m^2 \equiv \mathrm{\texttt{Sm2}} = \frac{W_m^2 \tilde{S}^2 + \Omega^2 (\bar{B}^2 + 2 W_m)}{W_m + \bar{B}^2}
+S_m^2 \equiv \mathrm{\texttt{Sm2}} = \frac{W_m^2 \tilde{S}^2 + \Omega^2 (B^2 + 2 W_m)}{W_m + B^2}
 $$
 
 $$
@@ -98,33 +70,91 @@ W_\mathrm{min} \equiv \mathrm{\texttt{Wmin}} = \frac{\sqrt{S_m^2 + \rho^2}}{\sqr
 $$
 
 $$
-\aleph \equiv \mathrm{\texttt{half\\_psi6\\_Bbar2}} = \frac{\sqrt{\gamma}\bar{B}^2}{2}
+\mathrm{\texttt{half\\_psi6\\_B2}} = \frac{\sqrt{\gamma}B^2}{2}
 $$
 
 $$
-\tau_\mathrm{fluid} \equiv = \mathrm{\texttt{tau\\_fluid\\_min}} = \frac{\bar{B}^2 \tilde{S}^2 - \Omega^2}{2 \sqrt{\gamma}\left( W\_\mathrm{min} + \bar{B}^2\right)^2}
+\tilde{\tau}_\mathrm{t3} \equiv \mathrm{\texttt{tau\\_fluid\\_term3}} = \frac{B^2 \tilde{S}^2 - \Omega^2}{2 \sqrt{\gamma}\left( W\_\mathrm{min} + B^2\right)^2}
 $$
 
 This section is written to prevent [floating-point underflow](https://en.wikipedia.org/wiki/Arithmetic_underflow), so we check if $B^2 < 1e-150$. For the case of very small $B$, we compute the previous values using expressions with $B=0$.
 
 ## Modifying $\tilde{\tau}$
 
-Now, we apply the fix to $\tilde{\tau}$ with the conditional
+To start, we enforce that $\tilde{tau} > \tilde{tau}_\mathrm{atm}. Then, we apply the limit to $\tilde{\tau}$ with the conditional
 
 $$
-\tilde{\tau} < \frac{\psi^6 \bar{B}^2}{2}
+\tilde{\tau} < \frac{\psi^6 B^2}{2}
 $$
 
 If this condition is met, then we reset $\tilde{\tau}$ to
 
 $$
-\tilde{\tau} = \tilde{\tau}_\mathrm{atm} \frac{\psi^6 \bar{B}^2}{2}
+\tilde{\tau} = \tilde{\tau}_\mathrm{atm} + \frac{\psi^6 B^2}{2}
 $$
 
 ## Modifying $\tilde{S}_{i}$
 
-The logic for modifying $\tilde{S}_i$ changes depending on the size of the magnetic field. If $\bar{B}^2 < \frac{P_\mathrm{atm}}{10^{32}}$, then we check if $\tilde{S}^2 > \tilde{\tau}(\tilde{\tau} + 2\tilde{D})$. If it is, then we set
+The logic for modifying $\tilde{S}\_i$ changes depending on the size of the magnetic field. We simply give the full logic below:
+
+If
 
 $$
-\tilde{S}_i = 
+B^2 < \frac{P\_\mathrm{atm}}{10^{-32}}
+$$
+
+and
+
+$$
+\tilde{S}^2 > \tilde{\tau}(\tilde{\tau} + 2\tilde{\tilde{D}})
+$$
+
+then
+
+$$
+\tilde{S}_i = \tilde{S}_i\sqrt{\frac{\tilde{\tau}(\tilde{\tau} + 2\tilde{D})}{\tilde{S}^2}}
+$$
+
+***
+
+If $B$ is not almost zero, then
+
+If
+
+$$
+\sqrt{\gamma} > \psi^6_\mathrm{threshold}
+$$
+
+then
+
+$$
+\tilde{\tau}\_\mathrm{min} = \tilde{\tau} + \frac{\sqrt{\gamma}B^2}{2} + \tilde{\tau}\_\mathrm{t3}
+$$
+
+We immediately check the magnitude of this quantity with
+
+$$
+\tilde{\tau}\_\mathrm{min} < 1.001 \tilde{\tau}\_\mathrm{atm}
+$$
+
+and adjust $\tilde{\tau}\_\mathrm{min}$ and $\tilde{\tau}$ if triggered:
+
+$$
+\tilde{\tau}\_\mathrm{min} = 1.001 \tilde{\tau}\_\mathrm{atm}
+$$
+
+$$
+\tilde{\tau} = \tilde{\tau}\_\mathrm{min} + \frac{\psi^6 B^2}{2} + \tilde{\tau}_\mathrm{t3}
+$$
+
+Finally, if
+
+$$
+\tilde{S}^2 > \tilde{\tau}\_\mathrm{min}(\tilde{\tau}\_\mathrm{min} + 2\tilde{\tilde{D}})
+$$
+
+then
+
+$$
+\tilde{S}_i = \tilde{S}_i\sqrt{\frac{\tilde{\tau}\_\mathrm{min}(\tilde{\tau}\_\mathrm{min} + 2\tilde{D})}{\tilde{S}^2}}
 $$
