@@ -1,7 +1,7 @@
 # ghl_initialize_hybrid_eos
 
 ```c
-void ghl_initialize_hybrid_eos_functions_and_params(
+void ghl_initialize_hybrid_eos(
       const double rho_atm,
       double rho_min,
       double rho_max,
