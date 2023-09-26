@@ -19,6 +19,13 @@
   * [[ghl_compute_conservs]]
 
 * [EOS](EOS-Gem-Guide)
+  * [[ghl_initialize_simple_eos_functions_and_params]]
+  * [[ghl_initialize_hybrid_eos_functions_and_params]]
+  * [[ghl_initialize_tabulated_eos_functions_and_params]]
+  * [[ghl_initialize_eos_functions]]
+  * [[ghl_initialize_simple_eos]]
+  * [[ghl_initialize_hybrid_eos]]
+  * [[ghl_initialize_tabulated_eos]]
   * [Tabulated EOS table formats](Tabulated-Equation-of-State-Formats)
 
 * [Induction](Induction-Gem-Guide)
@@ -31,5 +38,3 @@
   * [[ghl_minmod_reconstruction]]
   * [[ghl_mc_reconstruction]]
   * [[ghl_superbee_reconstruction]]
-
-[In-progress](In%E2%80%90progress)
