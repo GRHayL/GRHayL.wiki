@@ -16,6 +16,11 @@ For quick navigation, please use the following links:
 * [Hybrid EOS parameters](ghl_eos_parameters#hybrid-eos-parameters)
 * [Tabulated EOS parameters](ghl_eos_parameters#tabulated-eos-parameters)
 
+For more information on initializing this struct, see the initialization functions:
+* [[ghl_initialize_simple_eos_functions_and_params]]
+* [[ghl_initialize_hybrid_eos_functions_and_params]]
+* [[ghl_initialize_tabulated_eos_functions_and_params]]
+
 **Note**: we define an EOS type via the following enumeration:
 
 ```c
