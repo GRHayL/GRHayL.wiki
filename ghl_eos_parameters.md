@@ -69,10 +69,10 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
 
 ```c
   int neos;
-  double rho_ppoly[MAX_EOS_PARAMS-1];
-  double Gamma_ppoly[MAX_EOS_PARAMS];
-  double K_ppoly[MAX_EOS_PARAMS];
-  double eps_integ_const[MAX_EOS_PARAMS];
+  double rho_ppoly[neos-1];
+  double Gamma_ppoly[neos];
+  double K_ppoly[neos];
+  double eps_integ_const[neos];
   double Gamma_th;
 ```
 
@@ -82,16 +82,16 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
   - Type: int
   - Description: number of piecewise polytrope pieces
 - rho_ppoly
-  - Type: double[MAX_EOS_PARAMS-1]
+  - Type: double[neos-1]
   - Description: density divisions for piecewise polytrope (only initialized if `neos>1`)
 - Gamma_ppoly
-  - Type: double[MAX_EOS_PARAMS]
+  - Type: double[neos]
   - Description: polytropic exponents
 - K_ppoly
-  - Type: double[MAX_EOS_PARAMS]
+  - Type: double[neos]
   - Description: pressure/density scale factors
 - eps_integ_const
-  - Type: double[MAX_EOS_PARAMS]
+  - Type: double[neos]
   - Description: integration constants used to compute the specific internal energy, with `eps_integ_const[0] = 0`
 - Gamma_th
   - Type: double
