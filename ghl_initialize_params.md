@@ -65,5 +65,5 @@ $$\mathrm{ppm\\_shock\\_k0}           = 0.1$$
 $$\mathrm{ppm\\_shock\\_eta1}         = 20.0$$
 $$\mathrm{ppm\\_shock\\_eta2}         = 0.05$$
 $$\mathrm{ppm\\_shock\\_epsilon}      = 0.01$$
-which come from the original Colella and Woodward (paper)[https://www.sciencedirect.com/science/article/abs/pii/0021999184901438?via%3Dihub].
+which come from the original Colella and Woodward [paper](https://www.sciencedirect.com/science/article/abs/pii/0021999184901438?via%3Dihub).
 
