@@ -5,6 +5,7 @@ Several structs are frequently packed with grid variable data and unpacked into 
 
 * [[ghl_initialize_params]]
 * [[ghl_initialize_metric]]
+* [[ghl_enforce_detgtij_and_initialize_ADM_metric]]
 * [[ghl_compute_ADM_auxiliaries]]
 * [[ghl_initialize_extrinsic_curvature]]
 * [[ghl_initialize_conservatives]]
