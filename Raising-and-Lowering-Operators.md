@@ -1,6 +1,6 @@
 # Metric Helpers
 
-Since there are many cases where vectors need to be raised, lowered, or squared, GRHayL provides basic functions to compute these via C preprocessor macros. These macros can be passed the `gammaDD` or `gammaUU` elements from `ghl_metric_quantities` for 3D vectors, and `g4DD` or `g4UU` from `ADM_metric_aux` for 4D vectors. They can also be used with any other array with the same memory scheme, as they are not tied to the actual struct.
+Since there are many cases where vectors need to be raised, lowered, or squared, GRHayL provides basic functions to compute these. These functions can be passed the `gammaDD` or `gammaUU` elements from `ghl_metric_quantities` for 3D vectors, and `g4DD` or `g4UU` from `ADM_metric_aux` for 4D vectors. They can also be used with any other array with the same memory scheme, as they are not tied to the actual struct.
 
 3D:
 
