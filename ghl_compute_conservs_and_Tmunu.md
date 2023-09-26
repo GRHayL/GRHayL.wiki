@@ -18,7 +18,7 @@ void ghl_compute_conservs_and_Tmunu(
   - Description: pointer to a [[ghl_ADM_aux_quantities]] struct
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [[ghl_primitive_quantities]] struct. Note that both `prims->eps` and `prims->u0` *must* be valid for this function.
+  - Description: A pointer to a [[ghl_primitive_quantities]] struct. Note that both `prims->eps` and `prims->u0` **must** be valid for this function.
 
 ## Output Arguments:
 - cons
