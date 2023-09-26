@@ -20,7 +20,9 @@ The tabulated EOS uses a table of computed values for many quantities to define 
 # EOS initialization
 
 Setting up the EOS using GRHayL consists of two steps. First, a [[ghl_eos_parameters]] struct should be declared once per simulation (the specifics of this depend on the infrastructure). For long simulations with checkpoint/restart, simply re-initializing the struct on restart is generally the best solution. This struct can then be initialized by using one of these functions:
+
 * [[[ghl_initialize_simple_eos_functions_and_params]]
 * [[[ghl_initialize_hybrid_eos_functions_and_params]]
 * [[[ghl_initialize_tabulated_eos_functions_and_params]]
+
 which will properly set up all the function pointers and struct parameters for the chosen EOS.
