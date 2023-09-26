@@ -32,4 +32,4 @@ The `ghl_compute_TDNmunu` function computes $T_{\mu\nu}$:
 $$T_{\mu\nu} = \left( \rho\_b h + b^2 \right)u\_\mu u\_\nu + \left( P + \frac{b^2}{2} \right) g\_{\mu\nu} - b_\mu b_\nu$$
 where $h$ is the enthalpy
 $$h = 1 + \epsilon + \frac{P}{\rho_b}$$
-and $b$ is computed using [ghl_compute_smallb_and_b2](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_smallb_and_b2).
+and $b$ is computed using [[ghl_compute_smallb_and_b2]].
