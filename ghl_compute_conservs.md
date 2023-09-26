@@ -17,7 +17,7 @@ void ghl_compute_conservs(
   - Description: pointer to a [[ghl_ADM_aux_quantities]] struct
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [[ghl_primitive_quantities]] struct
+  - Description: A pointer to a [[ghl_primitive_quantities]] struct. Note that both `prims->eps` and `prims->u0` **must** be valid for this function.
 
 ## Output Arguments:
 - cons
