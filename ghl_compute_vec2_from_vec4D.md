@@ -1,17 +1,9 @@
 # ghl_compute_vec2_from_vec4D
 
 ```c
-#define ghl_compute_vec2_from_vec4D(g4, vec) \
-  (g4[0][0] * vec[0] * vec[0] +        \
-   g4[1][1] * vec[1] * vec[1] +        \
-   g4[2][2] * vec[2] * vec[2] +        \
-   g4[3][3] * vec[3] * vec[3] +        \
-   2.0 * (g4[0][1] * vec[0] * vec[1] + \
-          g4[0][2] * vec[0] * vec[2] + \
-          g4[0][3] * vec[0] * vec[3] + \
-          g4[1][2] * vec[1] * vec[2] + \
-          g4[1][3] * vec[1] * vec[3] + \
-          g4[2][3] * vec[2] * vec[3]))
+static inline double ghl_compute_vec2_from_vec4D(
+      const double g4[][4],
+      const double vec[4])
 ```
 
 ## Input Arguments:
@@ -27,7 +19,7 @@
 
 # Function Description
 
-The `ghl_compute_vec2_from_vec4D` function macro computes the square of a given 4-vector `vec`. The macro should either be given
+The `ghl_compute_vec2_from_vec4D` function computes the square of a given 4-vector `vec`. The function should either be given
 
 $v^\alpha$ and $g\_{\alpha \beta}$
 
