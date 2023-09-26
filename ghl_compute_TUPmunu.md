@@ -17,7 +17,7 @@ void ghl_compute_TUPmunu(
   - Description: pointer to a [[ghl_ADM_aux_quantities]] struct
 - prims
   - Type: `ghl_primitive_quantities`*
-  - Description: A pointer to a [[ghl_primitive_quantities]] struct
+  - Description: A pointer to a [[ghl_primitive_quantities]] structNote that both `prims->eps` and `prims->u0` **must** be valid for this function.
 
 ## Output Arguments:
 - smallb
@@ -32,3 +32,4 @@ The `ghl_compute_TUPmunu` function computes $T^{\mu\nu}$:
 $$T^{\mu\nu} = \left( \rho\_b h + b^2 \right)u^\mu u^\nu + \left( P + \frac{b^2}{2} \right) g^{\mu\nu} - b^\mu b^\nu$$
 where $h$ is the enthalpy
 $$h = 1 + \epsilon + \frac{P}{\rho_b}$$
+and $b$ is computed using [ghl_compute_smallb_and_b2](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_smallb_and_b2).
