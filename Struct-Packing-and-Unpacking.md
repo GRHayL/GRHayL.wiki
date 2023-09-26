@@ -16,7 +16,3 @@ The following are simple data unpacking functions:
 * [[ghl_return_conservatives]]
 * [[ghl_return_primitives]]
 * [[ghl_return_stress_energy]]
-
-
-
-# EOS Setup functions
