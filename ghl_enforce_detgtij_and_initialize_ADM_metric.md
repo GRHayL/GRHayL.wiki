@@ -34,6 +34,4 @@ void ghl_enforce_detgtij_and_initialize_ADM_metric(
 
 # Function Description
 
-As with [[ghl_initialize_metric]], the `ghl_enforce_detgtij_and_initialize_ADM_metric` function takes pointwise information about the spacetime and uses it to initialize every element of the given [[ghl_metric_quantities]] struct. It also computes all the additional struct elements which are derived from these inputs.
-
-However, this function takes the additional steps of ensuring that the metric is conformally flat by computing the BSSN metric and enforcing that the determinant is 1. It then computes the ADM metric from the resulting BSSN metric.
+As with [[ghl_initialize_metric]], the `ghl_enforce_detgtij_and_initialize_ADM_metric` function takes pointwise information about the spacetime and uses it to initialize every element of the given [[ghl_metric_quantities]] struct. However, this function takes the additional steps of ensuring that the metric is conformally flat by computing the BSSN metric and enforcing that the determinant is 1. It then computes the ADM metric from the resulting BSSN metric.
