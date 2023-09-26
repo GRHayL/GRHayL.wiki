@@ -80,7 +80,7 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
 
 - neos
   - Type: int
-  - Description: number of piecewise polytrope pieces
+  - Description: number of piecewise polytrope pieces. Currently, the code supports up to a maximum of 10 pieces.
 - rho_ppoly
   - Type: double[neos-1]
   - Description: density divisions for piecewise polytrope (only initialized if `neos>1`)
