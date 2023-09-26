@@ -10,7 +10,7 @@ In addition, citation of the papers associated with the specific method are also
 
 The `Con2Prim` gem provides a variety of conservative-to-primitive routines for both hybrid and tabulated equation of state. There is no (known) closed-form solution that allows for directly computing the primitive variables from the conservative variables, so this inversion must be done numerically using an iterative solver. Here we briefly describe the provided Con2Prim methods and link to the function documentation pages.
 
-# Simple Hybrid EOS
+# Hybrid EOS
 
 The routines provided for the hybrid (a.k.a. piecewise polytrope) equation of state are given in the table below.
 
