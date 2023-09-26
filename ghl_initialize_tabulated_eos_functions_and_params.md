@@ -55,4 +55,4 @@ void ghl_initialize_tabulated_eos_functions_and_params(
 
 # Function Description
 
-The `ghl_initialize_tabulated_eos_functions_and_params` function initializes the given [[ghl_eos_parameters]] struct to the `simple` EOS type with the given parameters. This uses the [[ghl_initialize_eos_functions]] and [[ghl_initialize_tabulated_eos]] functions.
+The `ghl_initialize_tabulated_eos_functions_and_params` function initializes the given [[ghl_eos_parameters]] struct to the tabualted EOS type with the given parameters. This uses the [[ghl_initialize_eos_functions]] and [[ghl_initialize_tabulated_eos]] functions.
