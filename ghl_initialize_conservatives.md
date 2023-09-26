@@ -30,4 +30,4 @@ void ghl_initialize_conservatives(
 
 # Function Description
 
-The `ghl_initialize_conservatives` function takes pointwise information about the hydrodynamic conservative variables and uses it to initialize every element of the given [[ghl_conservative_quantities]] struct.
+The `ghl_initialize_conservatives` function takes pointwise information about the hydrodynamic conservative variables and uses it to initialize every element of the given [[ghl_conservative_quantities]] struct. This struct is used for both densitized and undensitized conservative variables, and Con2Prim functions which expect the undensitized values explicitly state this in their documentation.
