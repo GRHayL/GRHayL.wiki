@@ -16,3 +16,8 @@ The following are simple data unpacking functions:
 * [[ghl_return_conservatives]]
 * [[ghl_return_primitives]]
 * [[ghl_return_stress_energy]]
+
+The following are the primary EOS initialization functions:
+* [[ghl_initialize_simple_eos_functions_and_params]]
+* [[ghl_initialize_hybrid_eos_functions_and_params]]
+* [[ghl_initialize_tabulated_eos_functions_and_params]]
