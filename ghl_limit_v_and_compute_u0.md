@@ -31,7 +31,7 @@ void ghl_limit_v_and_compute_u0(
 ## Returns `void`
 
 # Function Description:
-The `ghl_limit_v_and_compute_u0` function applies a speed limit to $v^i$ based on `params->W_max` and computes `prims->u0`.
+The `ghl_limit_v_and_compute_u0` function applies a speed limit to $v^i$ based on `params->max_lorenz_factor` and computes `prims->u0`.
 
 Let the maximum Lorenz factor be $W_\mathrm{max} \equiv 1 - \left( 1 - u^\mu u_\mu \right)^{-1/2}$. Then, we want to compute `u0` and
 enforce the speed limit. However, GRHayL uses the velocity used by IllinoisGRMHD, which is defined as $v^i = u^i/u^0$ where $u^\mu$ is the 4-velocity. Note that this is different from another common choice of velocity, the Valencia 3-velocity $\tilde{u}^i = (v^i + \beta^i)/\alpha$. We then calculate
