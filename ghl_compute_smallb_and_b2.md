@@ -32,17 +32,17 @@ void ghl_compute_smallb_and_b2(
 
 # Function Description
 
-The `ghl_compute_smallb_and_b2` function computes the quantity $b^\mu$ and its square using equations from [Duez _et al_](https://arxiv.org/abs/astro-ph/0503420v2). The 0th component is computed using Eqs. 23 and 31:
-$$b^t = \frac{u_i B^i}{\sqrt{4\pi}}$$
+The `ghl_compute_smallb_and_b2` function computes the quantity $b^\mu$ and its square using equations from [Duez _et al_](https://arxiv.org/abs/astro-ph/0503420v2). Note that GRHayL's definition of $B$ differs by a factor of $\frac{1}{\sqrt{4\pi}}$ with respect to that paper. The 0th component is computed using Eqs. 23 and 31:
+$$b^t = \frac{u_i B^i}{\alpha}$$
 
 The spatial components are computed using Eq. 24
-$$b^i = \frac{1}{\sqrt{4\pi}} B^i_u$$
-$$= \frac{1}{u^0 \sqrt{4\pi}} \left( B^i/\alpha + B^0_u u^i \right)$$
-$$= \frac{1}{u^0 \sqrt{4\pi}} \left( B^i/\alpha + \sqrt{4\pi} b^t u^i \right)$$
-$$= \frac{1}{\alpha u^0 \sqrt{4\pi}} \left( B^i + \alpha \sqrt{4\pi} b^t u^i \right)$$
-$$= \frac{1}{\alpha \sqrt{4\pi}} \left( B^i/u^0 + \alpha \sqrt{4\pi} b^t u^i/u^0 \right)$$
-$$= \frac{1}{\alpha \sqrt{4\pi}} \left( B^i/u^0 + \alpha \sqrt{4\pi} b^t v^i \right)$$
-$$= \frac{B^i}{\alpha u^0 \sqrt{4\pi}} + b^t v^i$$
+$$b^i = B^i_u$$
+$$= \frac{1}{u^0} \left( B^i/\alpha + B^0_u u^i \right)$$
+$$= \frac{1}{u^0} \left( B^i/\alpha + b^t u^i \right)$$
+$$= \frac{1}{\alpha u^0} \left( B^i + b^t u^i \right)$$
+$$= \frac{1}{\alpha} \left( B^i/u^0 + b^t u^i/u^0 \right)$$
+$$= \frac{1}{\alpha} \left( B^i/u^0 + b^t v^i \right)$$
+$$= \frac{B^i}{\alpha u^0} + b^t v^i$$
 
 Then, we compute $b^2$ with
 $$b^2 = g_{\mu\nu}$$
