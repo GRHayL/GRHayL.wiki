@@ -43,7 +43,7 @@ $$
 u^i = u^0 v^i
 $$
 
-where the zeroth component $u^0$ is an expected input `prims->u0`. We then compute $u_\mu$ using `ghl_raise_lower_vector_4D`, followed by $b^\mu$ and $b^2$ using `ghl_compute_smallb_and_b2`. We then compute $b_\mu$ with `ghl_raise_lower_vector_4D`. Now, we have everything we need to compute the conservatives and stress-energy tensor:
+where the zeroth component $u^0$ is an expected input `prims->u0`. We then compute $u_\mu$, $b^\mu$, $b^2$ and $b_\mu$ using `ghl_compute_smallb_and_b2` and `ghl_raise_lower_vector_4D`. Now, we have everything we need to compute the conservatives and stress-energy tensor:
 
 $$
 \tilde{D} = \alpha\sqrt{\gamma} \rho u^0
