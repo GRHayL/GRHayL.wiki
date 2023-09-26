@@ -32,7 +32,7 @@ typedef struct ghl_metric_quantities {
 - detgamma
   - Type: double
   - Description: the determinant of the metric $\gamma$
-- detgamma
+- sqrt_detgamma
   - Type: double
   - Description: the square root of the determinant of the metric $\sqrt{\gamma}$
 
