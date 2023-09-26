@@ -19,11 +19,10 @@ For quick navigation, please use the following links:
 **Note**: we define an EOS type via the following enumeration:
 
 ```c
-typedef enum {ghl_eos_hybrid, ghl_eos_tabulated} ghl_eos_t;
+typedef enum {ghl_eos_simple ghl_eos_hybrid, ghl_eos_tabulated} ghl_eos_t;
 ```
 
-Some functions in `GRHayL` will use variables in this enumeration to determine which EOS is being used.
-
+Some functions in `GRHayL` will use variables in this enumeration to determine which EOS is being used. The `simple` EOS is just a special case of the hybrid EOS, so it does not have a special section. This EOS does not have a notion of cold and thermal. There's only a single piece with $\Gamma\_0 = \Gamma\_\mathrm{th}$. The $K$ for the $\Gamma$-law equation cancels out of nearly every equation, so there's no direct dependence on this. The few places that explicitly depend on $K$ by using $P\_\mathrm{cold}$ have special cases added for this EOS.
 
 # General parameters
 
@@ -32,7 +31,6 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
   double rho_atm, rho_min, rho_max;
   double tau_atm;
   double press_atm, press_min, press_max;
-  double W_max, inv_W_max_squared;
 ```
 
 ## Elements
@@ -61,12 +59,6 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
 - press_max
   - Type: double
   - Description: maximum allowed pressure
-- W_max
-  - Type: double
-  - Description: maximum allowed Lorentz factor $W$
-- inv_W_max_squared
-  - Type: double
-  - Description: auxiliary variable, $1/W_{\rm max}^{2}$.
 
 # Hybrid EOS parameters
 
@@ -98,7 +90,7 @@ Some functions in `GRHayL` will use variables in this enumeration to determine w
   - Description: integration constants used to compute the specific internal energy, with `eps_integ_const[0] = 0`
 - Gamma_th
   - Type: double
-  - Description: determines the conversion efficiency of kinetic to thermal energy at shocks via $P = P_{\rm cold} + P_{\rm th}$ and $P_{\rm th} = \bigl(\epsilon - \epsilon_{\rm cold}\bigr)\rho\bigl(\Gamma_{\rm th}-1\bigr)$.
+  - Description: determines the conversion efficiency of kinetic to thermal energy at shocks via $P = P_\mathrm{cold} + P_\mathrm{th}$ and $P_\mathrm{th} = \bigl(\epsilon - \epsilon_\mathrm{cold}\bigr)\rho\bigl(\Gamma_\mathrm{th}-1\bigr)$.
 
 # Tabulated EOS parameters
 
