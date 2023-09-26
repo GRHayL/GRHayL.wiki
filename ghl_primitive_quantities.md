@@ -39,4 +39,4 @@ typedef struct ghl_primitive_quantities {
   - Description: temperature
 
 ## Notes
-This struct stores the hydrodynamic primitive variables for a gridpoint. The [[ghl_initialize_primitives]] function initializes all the elements except for $u0$, which is only needed for functions which compute the stress-energy tensor and conservatives.
+This struct stores the hydrodynamic primitive variables for a gridpoint. The [[ghl_initialize_primitives]] function initializes all the elements except for $u0$, which is only needed for functions which compute the stress-energy tensor and conservatives. Many functions do not actually require $\epsilon$, as pressure is the primary variable in GRHayL's formulation. Most functions requiring $\epsilon$ (such as [[ghl_compute_conservs]]) normally run directly after a function which compute $\epsilon$ (such as a Con2Prim routine), so this variable does not need to be set in most use cases.
