@@ -53,6 +53,10 @@ void ghl_initialize_tabulated_eos(
 
 ## Returns `void`
 
+# Important Note
+
+For users wishing to set up the EOS completely and not manually set up the EOS or call their own EOS functions, using the `ghl_initialize_tabulated_eos_functions_and_params` function is strongly recommended.
+
 # Function Description
 
 The `ghl_initialize_tabulated_eos` function initializes the given [[ghl_eos_parameters]] struct to the `simple` EOS type with the given parameters. Unlike other EOS, the floors and ceilings cannot be disabled and are instead set to the bounds of the table if they are negative. If the given limits are outside the table, then they are also reset to the table bounds. Finally, `root_finding_precision` is set to the default value of $10^{-10}$.
