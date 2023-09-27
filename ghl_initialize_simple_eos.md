@@ -41,6 +41,10 @@ void ghl_initialize_simple_eos(
 
 ## Returns `void`
 
+# Important Note
+
+For users wishing to set up the EOS completely and not manually set up the EOS or call their own EOS functions, using the `ghl_initialize_simple_eos_functions_and_params` function is strongly recommended.
+
 # Function Description
 
 The `ghl_initialize_simple_eos` function initializes the given [[ghl_eos_parameters]] struct to the `simple` EOS type with the given parameters. This automatically sets $K=1$ and $\Gamma\_0 = \Gamma\_\mathrm{th}$ to reduce equations to the desired EOS. Since there is no concept of cold vs thermal, the pressure limits have to be given explicitly. As with the hybrid EOS, the floors and ceilings can be disabled by passing negative values.
