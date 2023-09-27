@@ -45,6 +45,10 @@ void ghl_initialize_hybrid_eos(
 
 ## Returns `void`
 
+# Important Note
+
+For users wishing to set up the EOS completely and not manually set up the EOS or call their own EOS functions, using the `ghl_initialize_hybrid_eos_functions_and_params` function is strongly recommended.
+
 # Function Description
 
 The `ghl_initialize_hybrid_eos` function initializes the given [[ghl_eos_parameters]] struct to the hybrid EOS type with the given parameters. The floor and ceiling on the density can be disabled by setting them to negative values. The scale factors for pieces after the first are automatically computed and stored. Additionally, atmospheric values, floors and ceilings for other variables are computed using the corresponding densities.
