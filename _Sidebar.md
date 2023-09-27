@@ -20,10 +20,10 @@
 
 * [EOS](EOS-Gem-Guide)
   * [[ghl_initialize_eos_functions]]
-  * [[ghl_initialize_simple_eos_functions_and_params]]
-  * [[ghl_initialize_simple_eos]]
   * [[ghl_initialize_hybrid_eos_functions_and_params]]
   * [[ghl_initialize_hybrid_eos]]
+  * [[ghl_initialize_simple_eos_functions_and_params]]
+  * [[ghl_initialize_simple_eos]]
   * [[ghl_initialize_tabulated_eos_functions_and_params]]
   * [[ghl_initialize_tabulated_eos]]
   * [Tabulated EOS table formats](Tabulated-Equation-of-State-Formats)
