@@ -54,13 +54,14 @@ Returns success/failure mode of the Con2Prim routine:
                  (occurrence of "nan" or "+/-inf")
 
 - 4 -> $Z<0$ or $Z>1e20$
+
 - 5 -> v^2 < 0 returned by the Newton-Raphson solver
 
 - 6 -> computed pressure is negative
 
 # Function Description
 
-The `ghl_hybrid_Noble2D` function uses the Noble2D routine from [Noble _et al_](https://arxiv.org/abs/astro-ph/0512420) to recover the primitive variables from the conservative variables. The variables this method solves for are
+The `ghl_hybrid_Noble2D` function uses the Noble2D routine from [Noble _et al_](https://arxiv.org/abs/astro-ph/0512420) to recover the primitive variables from the conservative variables. This method solves for
 
 $$
 \tilde{v}^2 \equiv \tilde{u}^2/\gamma^2
