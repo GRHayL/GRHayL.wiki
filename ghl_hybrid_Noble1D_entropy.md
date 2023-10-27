@@ -59,16 +59,16 @@ Returns success/failure mode of the Con2Prim routine:
 
 # Function Description
 
-The `ghl_hybrid_Noble1D_entropy` function uses the Noble1D<sub>W</sub> routine from [Noble _et al_](https://arxiv.org/abs/0808.3140) to recover the primitive variables from the conservative variables. The method differs from the original Noble1D<sub>W</sub> method by replacing the total energy equation with the entropy equation
+The `ghl_hybrid_Noble1D_entropy` function uses the Noble1D routine from [Noble _et al_](https://arxiv.org/abs/0808.3140) to recover the primitive variables from the conservative variables. The method differs from the original Noble1D<sub>W</sub> method by replacing the total energy equation with the entropy equation
 
 $$
 S = \frac{P}{\rho^{\Gamma - 1}}
 $$
 
-This method solves for
+and using two separate 1D solves. This method solves for $\rho$ and
 
 $$
 Z = \rho h
 $$
 
-where $h$ is the enthalpy. This is calculated using a one-dimensional Newton-Raphson iterative solver. The return value gives information on the success or failure of the recovery attempt.
+where $h$ is the enthalpy. This is calculated using a one-dimensional Newton-Raphson iterative solver. Each iteration for $Z$ also solves for $\rho$ using the current $Z$ value. Once it converges, $\rho$ is solved for one final time. The return value gives information on the success or failure of the recovery attempt.
