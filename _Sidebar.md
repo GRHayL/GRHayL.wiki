@@ -1,5 +1,7 @@
 * [Home](https://github.com/GRHayL/GRHayL/wiki)
 
+* [Citation Guide](Citation-Guide)
+
 * [GRHayL Structures](GRHayL-Structures)
 
 * GRHayL_Core
