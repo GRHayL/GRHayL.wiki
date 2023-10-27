@@ -1,0 +1,13 @@
+The GRHayL library contains methods and code contributions from several sources, and these should be properly cited according to usage.
+
+Any work using GRHayL should cite its release paper [TBD] ([arxiv]).
+
+Additionally, all components of the library contain elements adapted from IllinoisGRMHD, and its [release paper](https://doi.org/10.1088/0264-9381/32/17/175009) ([arxiv](https://arxiv.org/abs/1501.07276)) should be cited.
+
+### EOS citations:
+The tabulated EOS is adapted from the Werneck et al fork of IllinoisGRMHD, and its [release paper](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.107.044037) ([arxiv](https://arxiv.org/abs/2208.14487)) should be cited.
+
+### Con2Prim citations:
+The Noble routines are adapted from the HARM code, and the code papers [here](https://iopscience.iop.org/article/10.1086/374594) ([arxiv](https://arxiv.org/abs/astro-ph/0301509)) and [here](https://iopscience.iop.org/article/10.1086/500349) ([arxiv](https://arxiv.org/abs/astro-ph/0512420)) should be cited.
+
+The Palenzuela and Newman routines are adapted from the GRMHD_con2prim code, and the [release paper](https://iopscience.iop.org/article/10.3847/1538-4357/aabcc5) ([arxiv](https://arxiv.org/abs/1712.07538)) should be cited.
