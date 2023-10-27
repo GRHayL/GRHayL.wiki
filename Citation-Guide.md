@@ -10,4 +10,4 @@ The tabulated EOS is adapted from the Werneck et al fork of IllinoisGRMHD, and i
 ### Con2Prim citations:
 The Noble routines are adapted from the HARM code, and the code papers [here](https://iopscience.iop.org/article/10.1086/374594) ([arxiv](https://arxiv.org/abs/astro-ph/0301509)) and [here](https://iopscience.iop.org/article/10.1086/500349) ([arxiv](https://arxiv.org/abs/astro-ph/0512420)) should be cited.
 
-The Palenzuela and Newman routines are adapted from the GRMHD_con2prim code, and the [release paper](https://iopscience.iop.org/article/10.3847/1538-4357/aabcc5) ([arxiv](https://arxiv.org/abs/1712.07538)) should be cited.
+The Palenzuela and Newman routines are adapted from the [GRMHD_con2prim](https://bitbucket.org/dsiegel/grmhd_con2prim/src/master/) code, and the [release paper](https://iopscience.iop.org/article/10.3847/1538-4357/aabcc5) ([arxiv](https://arxiv.org/abs/1712.07538)) should be cited.
