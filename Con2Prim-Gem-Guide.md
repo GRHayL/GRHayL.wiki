@@ -10,9 +10,10 @@ The routines provided for the hybrid (a.k.a. piecewise polytrope) equation of st
 
 | Method                    | Function Name                       | Method Paper |
 |:-------------------------:|:-----------------------------------:|:------------:|
-| Noble2D                   | [[ghl_Noble2D]]                     | [Noble _et al._ (2006)](https://arxiv.org/abs/astro-ph/0512420) |
-| Noble1D with entropy      | [[ghl_Noble1D_entropy]]             | [Noble _et al._ (2009)](https://arxiv.org/abs/0808.3140) |
-| Font1D                    | [[ghl_Font1D]]                      | [Font _et al._ (2000)](https://arxiv.org/abs/gr-qc/9811015) |
+| Noble2D                   | [[ghl_hybrid_Noble2D]]                     | [Noble _et al._ (2006)](https://arxiv.org/abs/astro-ph/0512420) |
+| Noble1D                   | [[ghl_hybrid_Noble1D]]                     | [Noble _et al._ (2006)](https://arxiv.org/abs/astro-ph/0512420) |
+| Noble1D with entropy      | [[ghl_hybrid_Noble1D_entropy]]             | [Noble _et al._ (2009)](https://arxiv.org/abs/0808.3140) |
+| Font1D                    | [[ghl_hybrid_Font1D]]                      | [Font _et al._ (2000)](https://arxiv.org/abs/gr-qc/9811015) |
 | Palenzuela1D              | [[ghl_hybrid_Palenzuela1D_energy]]  | [Palenzuela _et al._ (2015)](https://arxiv.org/abs/1505.01607) |
 | Palenzuela1D with entropy | [[ghl_hybrid_Palenzuela1D_entropy]] | [Werneck _et al._ (2023)](https://arxiv.org/abs/2208.14487) |
 
