@@ -47,11 +47,9 @@ Returns success/failure mode of the Con2Prim routine:
 
 - 1 -> initial $v^2 < 0$ with initial primitive guess;
 
-- 2 -> Newton-Raphson solver did not converge to a solution with the
-                 given tolerances
+- 2 -> Newton-Raphson solver did not converge to a solution with the given tolerances
 
-- 3 -> Newton-Raphson procedure encountered a numerical divergence
-                 (occurrence of "nan" or "+/-inf")
+- 3 -> Newton-Raphson procedure encountered a numerical divergence (occurrence of "nan" or "+/-inf")
 
 - 4 -> $Z<0$ or $Z>1e20$
 
