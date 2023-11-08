@@ -4,7 +4,7 @@
 double (*ghl_hybrid_compute_epsilon)(
       const ghl_eos_parameters *restrict eos,
       const double rho,
-      const double P)
+      const double press)
 ```
 
 ## Input Arguments:
@@ -14,7 +14,7 @@ double (*ghl_hybrid_compute_epsilon)(
 - rho
   - Type: double
   - Description: input density
-- P
+- press
   - Type: double
   - Description: input pressure
 
