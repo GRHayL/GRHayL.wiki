@@ -19,7 +19,7 @@ double (*ghl_hybrid_compute_entropy_function)(
   - Description: input pressure
 
 ## Returns `int`
-Returns entropy computed from $\rho$, $P$
+Returns entropy $S$ computed from $\rho$, $P$
 
 # Function Description
 
