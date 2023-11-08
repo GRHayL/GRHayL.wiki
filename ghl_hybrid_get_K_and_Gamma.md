@@ -28,4 +28,4 @@ void (*ghl_hybrid_get_K_and_Gamma)(
 
 # Function Description
 
-The `ghl_hybrid_get_K_and_Gamma` function finds the polytropic index $i$ using [[ghl_find_polytropic_index]] and uses it to return the $K_i$ and $\Gamma_i$ that correspond to that part of the piecewise polytrope.
+The `ghl_hybrid_get_K_and_Gamma` function finds the polytropic index $i$ using [[ghl_hybrid_find_polytropic_index]] and uses it to return the $K_i$ and $\Gamma_i$ that correspond to that part of the piecewise polytrope.
