@@ -24,9 +24,7 @@ void (*ghl_hybrid_compute_P_cold)(
 
 # Function Description
 
-The `ghl_hybrid_compute_P_cold` function uses [[ghl_hybrid_get_K_and_Gamma]] to find $K_i$ and $\Gamma_i$
-
-and then computes
+The `ghl_hybrid_compute_P_cold` function uses [[ghl_hybrid_get_K_and_Gamma]] to find $K_i$ and $\Gamma_i$ and then computes
 
 $$
 P\_\mathrm{cold} = K\_i \rho^{\Gamma\_i}
