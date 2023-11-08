@@ -16,13 +16,16 @@ void (*ghl_hybrid_get_K_and_Gamma)(
   - Type: double
   - Description: input density
 
-## Returns `int`
-Returns value of the polytropic index for the given density
+## Output Arguments:
+- K
+  - Type: double*
+  - Description: Polytropic constant $K_i$ value returned via pointer
+- Gamma
+  - Type: double*
+  - Description: Adiabatic index $Gamma_i$ value returned via pointer
+
+## Returns `void`
 
 # Function Description
 
-The `ghl_hybrid_get_K_and_Gamma` function finds and returns the polytropic index $i$ for which
-
-$$
-\rho\_{i-1} < \rho\_\mathrm{in} < \rho\_i
-$$
+The `ghl_hybrid_get_K_and_Gamma` function finds the polytropic index $i$ using [[ghl_find_polytropic_index]] and uses it to return the $K_i$ and $\Gamma_i$ that correspond to that part of the piecewise polytrope.
