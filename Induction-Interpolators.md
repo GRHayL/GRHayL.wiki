@@ -18,7 +18,19 @@ When computing the right-hand sides for the scalar and vector potentials, one ne
 | $\Phi$ | vertex | vertex | vertex |
 | metric | varies | varies | varies |
 
-To compute $A_i^\mathrm{RHS}$, we want to compute $\alpha \Phi - \beta^j A_j$. For $\tilde{\Phi}^\mathrm{RHS}$, we want to compute $\sqrt{-g} A^i$ and $\beta^j \tilde{\Phi}$. We can divide this into two categories: cell-centered spacetime and vertex-centered spacetime. For both, we need to compute $\alpha \Phi - \beta^j A_j$ and $\sqrt{-g} A^i$ by interpolating to various grid centerings
+To compute $A_i^\mathrm{RHS}$, we want to compute
+
+$$
+\alpha \Phi - \beta^j A_j
+$$
+
+For $\tilde{\Phi}^\mathrm{RHS}$, we want to compute
+
+$$
+\tilde{\Phi}^\mathrm{RHS} = -\partial\_i \left( \alpha \sqrt{\gamma} A^i - \beta^i\tilde{\Phi} \right) - \lambda \alpha \tilde{\Phi}
+$$
+
+We can divide the needed interpolations into two categories: cell-centered spacetime and vertex-centered spacetime. For both, we need to compute $\alpha \Phi - \beta^j A_j$ and $\sqrt{-g} A^i$ by interpolating to various grid centerings
 
 |  Interpolated Quantity  | x centering | y centering | z centering |
 |:-----:|:------:|:------:|:------:|
@@ -27,4 +39,4 @@ To compute $A_i^\mathrm{RHS}$, we want to compute $\alpha \Phi - \beta^j A_j$. F
 | $\sqrt{-g} A^y$  | vertex |  cell  | vertex |
 | $\sqrt{-g} A^z$  | vertex | vertex |  cell  |
 
-For cell-centered spacetime, we also need to interpolate the lapse and shift to vertices for $\tilde{\Phi}^\mathrm{RHS}$.
+For a cell-centered spacetime, we also need to interpolate the lapse and shift to vertices for $\tilde{\Phi}^\mathrm{RHS}$.
