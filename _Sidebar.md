@@ -4,7 +4,7 @@
 
 * [GRHayL Structures](GRHayL-Structures)
 
-* GRHayL_Core
+* [GRHayL_Core](https://github.com/GRHayL/GRHayL/wiki/GRHayL_Core-Guide)
   * [Struct Packing and Unpacking](Struct-Packing-and-Unpacking)
   * [[ghl_compute_smallb_and_b2]]
   * [[ghl_compute_TDNmunu]]
