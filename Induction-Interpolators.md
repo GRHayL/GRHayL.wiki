@@ -27,7 +27,7 @@ $$
 For $\tilde{\Phi}^\mathrm{RHS}$, we want to compute
 
 $$
-\tilde{\Phi}^\mathrm{RHS} = -\partial\_i \left( \alpha \sqrt{\gamma} A^i - \beta^i\tilde{\Phi} \right) - \lambda \alpha \tilde{\Phi}
+-\partial\_i \left( \alpha \sqrt{\gamma} A^i - \beta^i\tilde{\Phi} \right) - \lambda \alpha \tilde{\Phi}
 $$
 
 We can divide the needed interpolations into two categories: cell-centered spacetime and vertex-centered spacetime. For both, we need to compute $\alpha \Phi - \beta^j A_j$ and $\sqrt{-g} A^i$ by interpolating to various grid centerings
