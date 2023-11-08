@@ -11,7 +11,7 @@ Lower-level EOS initialization functions (not recommended for most users):
 * [[ghl_initialize_tabulated_eos]]
 
 ### EOS-specific functions
-These functions are all defined as pointers. They are set by the EOS initialization functions which sets them to the provided NRPyEOS functions. By redirecting the function pointer to the new function, individual EOS functions can be swapped out with alternative versions.
+These functions are all defined as pointers. They are set to point to the provided NRPyEOS functions by the EOS initialization functions. By redirecting the function pointer to the new function, individual EOS functions can be swapped out with alternative versions.
 
 ### Hybrid EOS
 * [[ghl_hybrid_find_polytropic_index]]
