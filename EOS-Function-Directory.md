@@ -9,3 +9,11 @@ Lower-level EOS initialization functions (not recommended for most users):
 * [[ghl_initialize_simple_eos]]
 * [[ghl_initialize_hybrid_eos]]
 * [[ghl_initialize_tabulated_eos]]
+
+## Hybrid EOS
+* [[ghl_hybrid_find_polytropic_index]]
+* [[ghl_hybrid_get_K_and_Gamma]]
+* [[ghl_hybrid_compute_P_cold]]
+* [[ghl_hybrid_compute_P_cold_and_eps_cold]]
+* [[ghl_hybrid_compute_epsilon]]
+* [[ghl_hybrid_compute_entropy_function]]
