@@ -28,7 +28,7 @@ void (*ghl_hybrid_compute_P_cold_and_eps_cold)(
 
 # Function Description
 
-The `ghl_hybrid_compute_P_cold_and_eps_cold` function uses [[ghl_hybrid_find_polytropic_index]] to find $P_i$ and uses it to compute
+The `ghl_hybrid_compute_P_cold_and_eps_cold` function finds the polytropic index $i$ using [[ghl_hybrid_find_polytropic_index]] and computes
 
 $$
 P\_\mathrm{cold} = K\_i \rho^{\Gamma\_i}
