@@ -19,7 +19,7 @@ double (*ghl_hybrid_compute_epsilon)(
   - Description: input pressure
 
 ## Returns `double`
-Returns specific internal energy
+Returns specific internal energy $\epsilon$
 
 # Function Description
 
