@@ -18,7 +18,7 @@ void (*ghl_hybrid_compute_P_cold)(
 ## Output Arguments:
 - P_cold_ptr
   - Type: double*
-  - Description: P_cold value returned via pointer
+  - Description: cold pressure returned via pointer
 
 ## Returns `void`
 
