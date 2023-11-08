@@ -5,11 +5,8 @@
 * [GRHayL Structures](GRHayL-Structures)
 
 * [GRHayL_Core](https://github.com/GRHayL/GRHayL/wiki/GRHayL_Core-Guide)
+  * [GRHayL_Core Function Directory](GRHayL_Core-Function-Directory)
   * [Struct Packing and Unpacking](Struct-Packing-and-Unpacking)
-  * [[ghl_compute_smallb_and_b2]]
-  * [[ghl_compute_TDNmunu]]
-  * [[ghl_compute_TUPmunu]]
-  * [[ghl_limit_v_and_compute_u0]]
   * [Raising and Lowering Operators](Raising-and-Lowering-Operators)
 
 * [Atmosphere](Atmosphere-Gem-Guide)
