@@ -14,7 +14,7 @@ double (*ghl_hybrid_compute_epsilon)(
 - rho
   - Type: double
   - Description: input density
-- press
+- P
   - Type: double
   - Description: input pressure
 
