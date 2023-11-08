@@ -77,7 +77,7 @@ $$
 \tilde{\tau}_\mathrm{t3} \equiv \mathrm{\texttt{tau\\_fluid\\_term3}} = \frac{B^2 \tilde{S}^2 - \Omega^2}{2 \sqrt{\gamma}\left( W\_\mathrm{min} + B^2\right)^2}
 $$
 
-To prevent possible [floating-point underflow](https://en.wikipedia.org/wiki/Arithmetic_underflow) or division by zero errors, so we check if $B^2 < 1e-150$. For the case of very small $B$, we compute the previous values using expressions with $B=0$.
+To prevent possible [floating-point underflow](https://en.wikipedia.org/wiki/Arithmetic_underflow) or division by zero errors, we check if $B^2 < 1e-150$. For the case of very small $B$, we compute the previous values using expressions with $B=0$.
 
 ## Modifying $\tilde{\tau}$
 
