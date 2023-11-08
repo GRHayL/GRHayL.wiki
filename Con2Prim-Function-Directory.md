@@ -1,15 +1,15 @@
-## Con2Prim Routines
+## Con2Prim routines
 
-### Hybrid Routines
+### Hybrid routines
   * [[ghl_hybrid_Noble2D]]
   * [[ghl_hybrid_Noble1D]]
   * [[ghl_hybrid_Noble1D_entropy]]
   * [[ghl_hybrid_Font1D]]
 
-### Hybrid Routines
+### Hybrid routines
 
 
-## Other Functions
+## Other functions
   * [[ghl_apply_conservative_limits]]
   * [[ghl_compute_conservs_and_Tmunu]]
   * [[ghl_compute_conservs]]
