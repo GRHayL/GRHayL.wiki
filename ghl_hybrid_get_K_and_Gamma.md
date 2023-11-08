@@ -22,7 +22,7 @@ void (*ghl_hybrid_get_K_and_Gamma)(
   - Description: Polytropic constant $K_i$ value returned via pointer
 - Gamma
   - Type: double*
-  - Description: Adiabatic index $Gamma_i$ value returned via pointer
+  - Description: Adiabatic index $\Gamma_i$ value returned via pointer
 
 ## Returns `void`
 
