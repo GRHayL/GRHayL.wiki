@@ -40,7 +40,7 @@ void (*ghl_calculate_HLLE_fluxes_dirn0)(
 
 # Function Description
 
-The `ghl_calculate_HLLE_fluxes` function computes the numerical fluxes for the RHSs of the hydrodynamic conservative variables. This comes in many different varieties. The prototype shown above is for the x direction (`dirn0`), and the other two directions simply change the 0 to 1 or 2. Additionally, entropy evolution requires the computation of fluxes for the entropy, and tabulated EOS requires the computation of fluxes for the electron fraction. The EOS initialization functions automatically swap out the specific EOS+entropy variant depending on input parameters, so using the general function is recommended. All the variants are listed in the [Flux_Source Function Directory](Flux_Source-Function-Directory).
+The `ghl_calculate_HLLE_fluxes` functions compute the numerical fluxes for the RHSs of the hydrodynamic conservative variables. This comes in many different flavors. The prototype shown above is for the x direction (`dirn0`), and the other two directions simply change to `dirn1` or `dirn2` for y and z, respectively. Additionally, entropy evolution requires the computation of fluxes for the entropy, and tabulated EOS requires the computation of fluxes for the electron fraction. The EOS initialization functions automatically swap out the specific EOS+entropy variant depending on input parameters, so using the general function is recommended. All the variants are listed in the [Flux_Source Function Directory](Flux_Source-Function-Directory).
 
 Each variable uses the HLL approximate Riemann solver, for which the fluxes take the form
 
