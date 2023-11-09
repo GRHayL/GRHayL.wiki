@@ -21,7 +21,7 @@ ghl_hybrid_Noble1D_entropy(
 - ADM_metric
   - Type: `ghl_metric_quantities`*
   - Description: A pointer to a [[ghl_metric_quantities]] struct containing the ADM metric
-- ADM_metric
+- metric_aux
   - Type: `ghl_ADM_aux_quantities`*
   - Description: A pointer to a [[ghl_ADM_aux_quantities]] struct
 - cons_undens
