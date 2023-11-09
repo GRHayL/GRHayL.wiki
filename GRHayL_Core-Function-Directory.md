@@ -32,7 +32,7 @@ Lower-level EOS initialization functions:
 * [[ghl_raise_lower_vector_4D]]
 
 ## Other functions
-  * [[ghl_compute_smallb_and_b2]]
-  * [[ghl_compute_TDNmunu]]
-  * [[ghl_compute_TUPmunu]]
-  * [[ghl_limit_v_and_compute_u0]]
+* [[ghl_compute_smallb_and_b2]]
+* [[ghl_compute_TDNmunu]]
+* [[ghl_compute_TUPmunu]]
+* [[ghl_limit_v_and_compute_u0]]
