@@ -5,3 +5,14 @@ Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
 The `Flux_Source` gem provides the functions necessary to compute the right-hand sides (RHS) for the hydrodynamic variables. This includes computing characteristic speeds, fluxes, and RHS source terms. The currently available flux method uses HLLE flux-conservative approach, and the primitive variable inputs are expected to be at cell faces. To compute these, see the [Reconstruction gem](Reconstruction-Gem-Guide) on how to reconstruct variables using GRHayL. The source terms also require metric derivatives, and these can be computed in whatever way is most natural to the surrounding code and provided as input to those functions.
 
 For a full list of provided functions, see the [Flux_Source Function Directory](Flux_Source-Function-Directory).
+
+# EOS-specific functions
+
+While most of the functions in this gem are independent of EOS, the actual HLLE flux calculations are not. Depending on EOS and whether the entropy is being evolved, additional fluxes need to be computed by the function. The general form and behavior of the function are documented on the [[ghl_calculate_HLLE_fluxes]] page. These pointers are automatically set to the correct function by the EOS function initialization, but they can also be directly accessed by using e.g.
+
+* ghl_calculate_HLLE_fluxes_dirn0_hybrid
+* ghl_calculate_HLLE_fluxes_dirn0_hybrid_entropy
+* ghl_calculate_HLLE_fluxes_dirn0_tabulated
+* ghl_calculate_HLLE_fluxes_dirn0_tabulated_entropy
+
+Since these have identical interfaces to the general function, they do not have individual documentation pages.
