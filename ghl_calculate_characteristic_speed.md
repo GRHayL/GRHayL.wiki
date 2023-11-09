@@ -58,4 +58,4 @@ $$
 v_{0}^{2} \equiv \omega^2 k^2 = v_\mathrm{A}^{2} + c_\mathrm{s}^{2}\left(1-v_\mathrm{A}^{2}\right)
 $$
 
-Since these calculations take place at the faces, there are two versions of this equation at the face for a total of four solutions. The speed $c^{+}$ is set as the maximum of all four possible values, and $c^{-}$ is set as the minimum. Note that this is not the exact dispersion relation, but a simplified form that approximates the dispersion as only being quadratic in the wave vector $k$.
+Since these calculations take place at the faces, there are two versions of this equation at the face for a total of four solutions. The speed $c^{+}$ is set as the maximum of all four possible values, and $c^{-}$ is set as the minimum. Note that this is not the exact dispersion relation, but a simplified form that approximates the dispersion $\omega$ as only being quadratic in the wave vector $k$.
