@@ -8,7 +8,9 @@
 * [ghl_calculate_HLLE_fluxes_dirn2](ghl_calculate_HLLE_fluxes)
 * [[ghl_calculate_source_terms]]
 
-## EOS-specific functions (above flux function pointers alias these functions)
+## EOS-specific functions
+
+Note that the above flux function pointers alias these functions, so these are rarely called directly.
 
 ### Hybrid EOS
 * [ghl_calculate_HLLE_fluxes_dirn0_hybrid](ghl_calculate_HLLE_fluxes)
