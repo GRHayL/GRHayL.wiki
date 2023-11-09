@@ -1,4 +1,4 @@
-Authors: Samuel Cupp, Leo Werneck, and Zach Etienne
+Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
 
 # Introduction
 
