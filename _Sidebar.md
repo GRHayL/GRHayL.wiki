@@ -23,9 +23,7 @@
   * [Flux_Source Function Directory](Flux_Source-Function-Directory)
 
 * [Induction](Induction-Gem-Guide)
-  * [[ghl_HLL_2D_flux_with_B]]
-  * [[ghl_HLL_2D_flux_with_Btilde]]
-  * [[ghl_calculate_phitilde_rhs]]
+  * [Induction Function Directory](Induction-Function-Directory)
   * [Interpolators](Induction-Interpolators)
 
 * [Reconstruction](Reconstruction-Gem-Guide)
