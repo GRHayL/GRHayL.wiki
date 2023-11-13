@@ -15,7 +15,7 @@ These functions are all defined as pointers. They are set to point to the provid
 
 
 ### General-use function pointer
-* [[ghl_compute_enthalpy_and_cs2]]
+* [[ghl_compute_h_and_cs2]]
 
 ### Hybrid EOS
 * [[ghl_hybrid_compute_P_cold]]
