@@ -27,6 +27,4 @@
   * [Interpolators](Induction-Interpolators)
 
 * [Reconstruction](Reconstruction-Gem-Guide)
-  * [[ghl_mc_reconstruction]]
-  * [[ghl_minmod_reconstruction]]
-  * [[ghl_superbee_reconstruction]]
+  * [Reconstruction Function Directory](Reconstruction-Function-Directory)
