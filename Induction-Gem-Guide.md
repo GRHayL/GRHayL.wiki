@@ -2,7 +2,9 @@ Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
 
 # Introduction
 
-The `Induction` gem provides several functions assist with computing the right-hand sides (RHS) for the induction equation. These functions are split between those which are naturally computed in a single direction (flux contributions to $A_i^\mathrm{RHS}$) and those which are direction-independent ($\tilde{\Phi}^\mathrm{RHS}$ and gauge contributions to $A_i^\mathrm{RHS}$).
+The `Induction` gem provides several functions assist with computing the right-hand sides (RHS) for the induction equation. These functions are split between those which are naturally computed in a single direction (flux contributions to $A_i^\mathrm{RHS}$) and those which are direction-independent ($\tilde{\Phi}^\mathrm{RHS}$ and gauge contributions to $A_i^\mathrm{RHS}$). The flux terms require characteristic speeds, which can be computed using functions from the [Flux_Source](Flux_Source-Gem-Guide) gem.
+
+For a full list of provided functions, see the [Induction Function Directory](Induction-Function-Directory).
 
 # General Design
 
