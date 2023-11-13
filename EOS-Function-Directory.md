@@ -21,11 +21,12 @@ These functions are all defined as pointers. They are set to point to the provid
 * [[ghl_hybrid_compute_P_cold]]
 * [[ghl_hybrid_compute_P_cold_and_eps_cold]]
 * [[ghl_hybrid_compute_epsilon]]
-* [[ghl_hybrid_compute_enthalpy_and_cs2]]
 * [[ghl_hybrid_compute_entropy_function]]
 * [[ghl_hybrid_find_polytropic_index]]
 * [[ghl_hybrid_get_K_and_Gamma]]
 * [[ghl_hybrid_set_K_ppoly_and_eps_integ_consts]]
 
 ### Tabulated EOS
-* [[ghl_tabulated_compute_enthalpy_and_cs2]]
+*
+*
+*
