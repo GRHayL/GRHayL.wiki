@@ -48,14 +48,14 @@ where the derivative term is given by
 
 $$
 \begin{align}
-\frac{\partial P\_\mathrm{cold}}{\partial \rho} &= \partial\_\rho \left( K \rho^\Gamma \right) \\
-&= \Gamma K \rho^{\Gamma-1} \\
-&= \frac{\Gamma}{\rho} K \rho^{\Gamma} \\
-&= \frac{\Gamma P\_\mathrm{cold}}{\rho} \\
+\frac{\partial P\_\mathrm{cold}}{\partial \rho} &= \partial\_\rho \left( K \rho^\Gamma\_i \right) \\
+&= \Gamma\_i K \rho^{\Gamma\_i - 1} \\
+&= \frac{\Gamma\_i}{\rho} K \rho^{\Gamma\_i} \\
+&= \frac{\Gamma\_i}{\rho} P\_\mathrm{cold}
 \end{align}
 $$
 
-Finally, the enthalpy is simply given by
+and $\Gamma\_i$ is the polytropic $\Gamma$ corresponding to $\rho$. Finally, the enthalpy is simply given by
 
 $$
 h = 1 + \epsilon + \frac{P}{\rho}
