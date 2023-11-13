@@ -51,4 +51,4 @@ $$
 \tilde{S}\_i^\mathrm{source\ RHS} = \frac{\alpha\sqrt{\gamma}}{2} T^{\mu\nu} g\_{\mu\nu,i}
 $$
 
-where $\Theta^{ij} \equiv T^{00}\beta^i\beta^j + 2 T^{0i}\beta^j + T^{ij}$.
+where $\Theta^{ij} \equiv T^{00}\beta^i\beta^j + 2 T^{0i}\beta^j + T^{ij}$. All other elements of `cons` are unset and should not be used.
