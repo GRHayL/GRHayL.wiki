@@ -60,3 +60,5 @@ and $\Gamma\_i$ is the polytropic $\Gamma$ corresponding to $\rho$. Finally, the
 $$
 h = 1 + \epsilon + \frac{P}{\rho}
 $$
+
+## Tabulated EOS
