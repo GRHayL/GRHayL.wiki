@@ -36,9 +36,9 @@ void ghl_ppm(
 - v_flux_dirn
   - Type: array
   - Description: array containing the 1D stencil for the velocity in the direction of the reconstruction (e.g. $v^x$ when reconstructing in the $x$ direction)
-- rho
-  - Type: double array
-  - Description: array containing the 1D stencil for density
+- Gamma_eff
+  - Type: double
+  - Description: value of $\Gamma \equiv \left( \frac{\partial P}{\partial \rho}|_s \right) \frac{\rho}{P}$ used for shock detection
 
 ## Output Arguments:
 - rhor
