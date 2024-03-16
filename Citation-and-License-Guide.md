@@ -11,3 +11,6 @@ The tabulated EOS is adapted from the Werneck et al fork of IllinoisGRMHD, and i
 The Noble routines are adapted from the HARM code, and the code papers [here](https://iopscience.iop.org/article/10.1086/374594) ([arxiv](https://arxiv.org/abs/astro-ph/0301509)) and [here](https://iopscience.iop.org/article/10.1086/500349) ([arxiv](https://arxiv.org/abs/astro-ph/0512420)) should be cited. HARM is licensed under the GNU General Public License.
 
 The Palenzuela and Newman routines are adapted from the [GRMHD_con2prim](https://bitbucket.org/dsiegel/grmhd_con2prim/src/master/) code, and the [release paper](https://iopscience.iop.org/article/10.3847/1538-4357/aabcc5) ([arxiv](https://arxiv.org/abs/1712.07538)) should be cited. GRMHD_con2prim is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.
+
+### Reconstruction citations:
+The PPM method is adapted from the work by Del Zanna et al, and the [release paper](https://www.aanda.org/articles/aa/abs/2003/11/aa3107/aa3107.html) ([arxiv](https://arxiv.org/abs/astro-ph/0210618)) should be cited.
