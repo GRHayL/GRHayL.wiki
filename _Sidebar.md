@@ -1,6 +1,6 @@
 * [Home](https://github.com/GRHayL/GRHayL/wiki)
 
-* [Citation Guide](Citation-Guide)
+* [Citation Guide](https://github.com/GRHayL/GRHayL/wiki/Citation-and-License-Guide)
 
 * [GRHayL Structures](GRHayL-Structures)
 
