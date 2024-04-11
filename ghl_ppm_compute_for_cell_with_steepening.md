@@ -12,23 +12,26 @@ void ghl_ppm_compute_for_cell_with_steepening(
 ```
 
 ## Input Arguments:
+- params
+  - Type: `ghl_parameters`*
+  - Description: A pointer to a [[ghl_parameters]] struct
 - pressure
   - Type: double array
   - Description: array containing the 1D stencil for the pressure
 - Gamma_eff
   - Type: double
   - Description: the value of Gamma to be used during the reconstruction
-- var_data
+- U
   - Type: double array
   - Description: array containing the 1D stencil for the variable to be reconstructed
 
 ## Output Arguments:
-- var_datar
+- Ur_ptr
   - Type: double*
-  - Description: reconstructed value for the right side of the face returned via pointer
-- var_datal
+  - Description: reconstructed value for the right face returned via pointer
+- Ul_ptr
   - Type: double*
-  - Description: reconstructed value for the left side of the face returned via pointer
+  - Description: reconstructed value for the left face returned via pointer
 
 ## Returns `void`
 
