@@ -9,7 +9,7 @@ void ghl_initialize_params(
       const bool calc_prim_guess,
       const double psi6threshold,
       const bool ignore_negative_pressure,
-      const double max_lorenz_factor,
+      const double max_Lorentz_factor,
       const double Lorenz_damping_factor,
       ghl_parameters *restrict params)
 ```
@@ -36,7 +36,7 @@ void ghl_initialize_params(
 - ignore_negative_pressure
   - Type: bool
   - Description: skips error code 5 from `Noble` Con2Prim routines
-- max_lorenz_factor
+- max_Lorentz_factor
   - Type: double
   - Description: maximum allowed Lorenz factor $W$ in the simulation
 - Lorenz_damping_factor
