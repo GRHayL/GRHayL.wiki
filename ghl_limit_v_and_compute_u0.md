@@ -1,17 +1,16 @@
 # ghl_limit_v_and_compute_u0
 
 ```c
-void ghl_limit_v_and_compute_u0(
-      const ghl_eos_parameters *restrict eos,
+int ghl_limit_v_and_compute_u0(
+      const ghl_parameters *restrict params,
       const ghl_metric_quantities *restrict ADM_metric,
-      ghl_primitive_quantities *restrict prims,
-      int *restrict speed_limit)
+      ghl_primitive_quantities *restrict prims)
 ```
 
 ## Input Arguments:
 - eos
-  - Type: ghl_eos_parameters*
-  - Description: pointer to a [[ghl_eos_parameters]] struct
+  - Type: ghl_parameters*
+  - Description: pointer to a [[ghl_parameters]] struct
 - ADM_metric
   - Type: ghl_metric_quantities*
   - Description: pointer to a [[ghl_metric_quantities]] struct
@@ -24,11 +23,9 @@ void ghl_limit_v_and_compute_u0(
 - prims
   - Type: ghl_primitive_quantities*
   - Description: pointer to a [[ghl_primitive_quantities]] struct 
-- speed_limit
-  - Type: int*
-  - Description: pointer to integer; set to `1` if the speed limiter is triggered
 
-## Returns `void`
+## Returns `int`
+Returns 1 if speed limiter is triggered; otherwise returns 0
 
 # Function Description:
 The `ghl_limit_v_and_compute_u0` function applies a speed limit to $v^i$ based on `params->max_lorenz_factor` and computes `prims->u0`.
