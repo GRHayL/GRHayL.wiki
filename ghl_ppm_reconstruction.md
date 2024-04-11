@@ -9,6 +9,9 @@ void ghl_ppm_reconstruction(
 ```
 
 ## Input Arguments:
+- ftilde
+  - Type: double array
+  - Description: array containing the $\tilde{f}$ values for shock detection
 - var_data
   - Type: double array
   - Description: array containing the 1D stencil for the variable to be reconstructed
