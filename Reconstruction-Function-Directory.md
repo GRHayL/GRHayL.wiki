@@ -4,5 +4,5 @@
 * [[ghl_superbee_reconstruction]]
 
 ## Piecewise Polytropic Method (PPM)
-* [[ghl_ppm]]
-* [[ghl_ppm_no_rho_P]]
+* [[ghl_ppm_reconstruction]]
+* [[ghl_ppm_reconstruction_with_steepening]]
