@@ -31,7 +31,7 @@ void ghl_ppm_compute_for_cell(
 
 # Function Description
 
-The `ghl_ppm_compute_for_cell` function computes the right and left face values of a cell for a single variable using the piecewise parabolic method (PPM). This process occurs in several stages.
+The `ghl_ppm_compute_for_cell` function computes the right and left face values of a cell for a single variable using the piecewise parabolic method (PPM). This process occurs in several stages. Before that, it is important to note that this method assumes a uniform grid, and thus all the 'slopes' here do not divide by the grid spacing because it cancels out in the end. Hence, they are technically only differences between grid functions instead of actual approximate slopes.
 
 First, we use the slope limiter to compute the limited slopes for various stencil combinations. The [[ghl_slope_limit]] function handles the individual slope limits, and we compute the following arguments:
 
@@ -75,7 +75,7 @@ $$
 \Delta U = U\_{r} - U\_{l}
 $$
 
-and the the difference between the cell value and the average of the faces
+and also multiply this by the slope of the cell value and the average of the faces
 
 $$
 U\_\mathrm{temp} = \Delta U \left( U\_i - \frac{U\_{r} + U\_{l}}{2} \right)
