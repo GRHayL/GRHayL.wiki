@@ -57,4 +57,53 @@ $$
 |\rho_{i+1} - \rho_{i-1}| \ge \epsilon_0\ \mathrm{min}\left(\rho_{i+1}, \rho_{i-1}\right)
 $$
 
-The constants $K_0$, $\epsilon_0$, $\eta_1$, and $\eta_2$ are all changeable by the user, and the [[ghl_initialize_params]] sets these to reasonable default values.
+If all three conditions are met, then we apply the steepening procedure. We start by computing the MC reconstruction with the limited slope. We first compute the slopes using the same prescription as in [[ghl_ppm_compute_for_cell]]:
+
+$$
+\begin{aligned}
+s\_- &= \mathrm{slope}\\_ \mathrm{limit} \left( U_{i-1} U_{i-2}, U_{i} - U_{i-1} \right) \\
+s\_+ &= \mathrm{slope}\\_ \mathrm{limit} \left( U_{i+1} U_{i}, U_{i+2} - U_{i+1} \right)
+\end{aligned}
+$$
+
+Then, we compute the MC-reconstructed face values
+
+$$
+\begin{aligned}
+\rho^\mathrm{MC}\_R &= \rho\_{i+1} - \frac{s_+}{2} \\
+\rho^\mathrm{MC}\_L &= \rho\_{i-1} + \frac{s_-}{2}
+\end{aligned}
+$$
+
+We also compute \eta using
+
+$$
+\eta = \mathrm{max}\left[0,\ \mathrm{min}\left( 1,\ \eta_1 (\tilde{\eta} - \eta_2) \right) \right]
+$$
+
+where
+
+$$
+\tilde{\eta} = - \frac{\partial^2 \rho\_+ - \partial^2 \rho\_-}{6\partial \rho}
+$$
+
+and
+
+$$
+\begin{aligned}
+\partial \rho &= \rho_{i+1} - \rho_{i-1} \\
+\partial^2 \rho\_+ &= \rho_{i+2} + \rho_{i} - 2\rho_{i+1} \\
+\partial^2 \rho\_- &= \rho_{i-2} + \rho_{i} - 2\rho_{i-1}
+\end{aligned}
+$$
+
+Using these, the steepening procedure is applied to $\rho_R$ and $\rho_L$:
+
+$$
+\begin{aligned}
+\rho_R &= (1 - \eta) \rho_R + \eta\ \rho^\mathrm{MC}\_R \\
+\rho_L &= (1 - \eta) \rho_L + \eta\ \rho^\mathrm{MC}\_L \\
+\end{aligned}
+$$
+
+The constants $K_0$, $\epsilon_0$, $\eta_1$, and $\eta_2$ are all changeable by the user, and the [[ghl_initialize_params]] sets these to reasonable default values based on the original Colella & Woodward [paper](https://doi.org/10.1016/0021-9991(84)90143-8).
