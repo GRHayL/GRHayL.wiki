@@ -1,4 +1,4 @@
-# ghl_ppm_reconstruction
+# ghl_ppm_reconstruction_with_steepening
 
 ```c
 void ghl_ppm_reconstruction_with_steepening(
@@ -17,7 +17,10 @@ void ghl_ppm_reconstruction_with_steepening(
   - Description: array containing the 1D stencil for the pressure
 - Gamma_eff
   - Type: double
-  - Description: the value of Gamma to be used during the reconstruction
+  - Description: the value of Gamma to be used during the steepening procedure
+- ftilde
+  - Type: double array
+  - Description: array containing the $\tilde{f}$ values for flattening procedure
 - var_data
   - Type: double array
   - Description: array containing the 1D stencil for the variable to be reconstructed
