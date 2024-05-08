@@ -2,27 +2,15 @@
 
 ```c
 void ghl_mc_reconstruction(
-      const double U_m2,
-      const double U_m1,
-      const double U,
-      const double U_p1,
+      const double U[4],
       double *restrict Ur,
       double *restrict Ul)
 ```
 
 ## Input Arguments:
-- U_m2
-  - Type: double
-  - Description: value of variable at index $i-2$
-- U_m1
-  - Type: double
-  - Description: value of variable at index $i-1$
 - U
-  - Type: double
-  - Description: value of variable at index $i$
-- U_p1
-  - Type: double
-  - Description: value of variable at index $i+1$
+  - Type: double array
+  - Description: array containing values of variable $U$
 
 ## Output Arguments:
 - Ur
@@ -36,7 +24,7 @@ void ghl_mc_reconstruction(
 
 # Function Description
 
-The `ghl_mc_reconstruction` function computes the right and left face values of variable $U$ at the face $i-\frac{1}{2}$ using the `monotized central` method. For the right face,
+The `ghl_mc_reconstruction` function computes the right and left face values of variable $U$ using the `monotized central` method. For example, to reconstruct the values for the face $i-\frac{1}{2}$ , the array $U$ should contain a stencil centered around that face (i.e. values from $i-2$ to $i+1$). For the right face,
 $$
 U_R \equiv U_{i+\epsilon-1/2} = U_i - \frac{\Delta U}{2}
 $$
