@@ -6,7 +6,7 @@ The `Reconstruction` gem provides several methods for computing the face values 
 
 # Methods
 
-All the methods return the left and right face for a single face instead of returning the face values for a cell. This allows for easier pointwise operations and computation of fluxes. However, if one wants to compute the individual faces and store them (saves some computation at significant memory expense), it is possible to do this as well using the lower-level functions in GRHayL.
+All the methods return the left and right face for a single face instead of returning the face values for a cell. This allows for easier pointwise operations and computation of fluxes. However, if one wants to compute the individual faces and store them (saves some computation at significant memory expense), it is possible to do this as well using the lower-level functions in GRHayL. These internal functions are called within each individual method, and extracting the correct face values for a given cell is reasonably straightforward.
 
 ## PLM
 
@@ -14,6 +14,5 @@ We currently have methods we collectively refer as piecewise linear methods (PLM
 
 ## PPM
 
-The highest order method currently in GRHayL is the piecewise parabolic method (PPM). This method uses information about the pressure to determine if there is a shock and uses additional flattening, monotonizing, and other algorithms to compute the face values. The most generally useful functions are [[ghl_ppm_reconstruction]] and [[ghl_ppm_reconstruction_with_steepening]], which both compute the face values for a set of variables. Because the method treats the density differently, it needs to know which variable is the density. Pressure values always have to be passed in even if pressure isn't being reconstructed, but generally pressure is only reconstructed at the same time as density. Hence, the two functions provide the most common use cases for PPM.
-
-To get the faces for a cell or reconstruct a single variable, the [[ghl_ppm_compute_for_cell]] and [[ghl_ppm_compute_for_cell_with_steepening]] functions provide this functionality. Note that this will require properly pairing up the face values with the correct faces later (the details depending on the core infrastructure and implementation). An example of this is in the PPM functions.
+The highest order method currently in GRHayL is the piecewise parabolic method (PPM). This method uses information about the pressure to determine if there is a shock and uses additional flattening, monotonizing, and other algorithms to compute the face values. The primary library routines are [[ghl_ppm_reconstruction]] and [[ghl_ppm_reconstruction_with_steepening]]. Because the method normally applies an additional steepening algorithm to the density, the `_with_steepening` function is provided that applies this additional step.
+Unlike other methods, PPM requires 
