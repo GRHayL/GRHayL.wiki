@@ -2,7 +2,7 @@ Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
 
 # Introduction
 
-The `Reconstruction` gem provides several methods for computing the face values of the hydrodynamic quantities. These are needed for computing numerical fluxes in the `Flux_Source` gem. Naively interpolating hydrodynamic quantities leads to smoothing out of the variables. Since shocks are a common feature of many hydrodynamic systems, interpolations are insufficient to properly capture the physics. Reconstruction instead computes a right and left value for the face and uses those to compute the fluxes. These reconstructions can be handled far more carefully in the presence of shocks than interpolations, allowing for more accurate numerics. We currently provide several total variation diminishing (TVD) methods, with others (such as WENO) planned for future inclusion.
+The `Reconstruction` gem provides several methods for computing the face values of the hydrodynamic quantities. These are needed for computing numerical fluxes in the `Flux_Source` and `Induction` gems. Naively interpolating hydrodynamic quantities leads to smoothing out of the variables. Since shocks are a common feature of many hydrodynamic systems, interpolations are insufficient to properly capture the physics. Reconstruction instead computes a right and left value for the face and uses those to compute the fluxes. These reconstructions can be handled far more carefully in the presence of shocks than interpolations, allowing for more accurate numerics. We currently provide several total variation diminishing (TVD) methods, with others (such as WENO) planned for future inclusion.
 
 # Methods
 
