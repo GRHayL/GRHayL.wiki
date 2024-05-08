@@ -3,7 +3,7 @@
 * [[ghl_minmod_reconstruction]]
 * [[ghl_superbee_reconstruction]]
 
-## Piecewise Polytropic Method (PPM)
+## Piecewise Parabolic Method (PPM)
 * [[ghl_ppm_reconstruction]]
 * [[ghl_ppm_reconstruction_with_steepening]]
 * [[ghl_ppm_compute_for_cell]]
