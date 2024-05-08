@@ -1,4 +1,4 @@
-Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
+Gem Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
 
 # Introduction
 
