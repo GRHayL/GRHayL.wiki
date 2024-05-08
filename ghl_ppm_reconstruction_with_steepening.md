@@ -12,6 +12,9 @@ void ghl_ppm_reconstruction_with_steepening(
 ```
 
 ## Input Arguments:
+- params
+  - Type: `ghl_parameters`*
+  - Description: A pointer to a [[ghl_parameters]] struct
 - pressure
   - Type: double array
   - Description: array containing the 1D stencil for the pressure
