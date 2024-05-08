@@ -4,4 +4,4 @@ The General Relativistic Hydrodynamics Library (GRHayL) is an infrastructure-agn
 
 Adding onto [GRHayL_Core](https://github.com/GRHayL/GRHayL/wiki/GRHayL_Core-Guide) are several gems which provide specific features. These currently include [Atmosphere](Atmosphere-Gem-Guide), [Con2Prim](Con2Prim-Gem-Guide), [EOS](EOS-Gem-Guide), [Flux_Source](Flux_Source-Gem-Guide), [Induction](Induction-Gem-Guide), Neutrinos, and [Reconstruction](Reconstruction-Gem-Guide). Each gem implements infrastructure-agnostic functions for computing quantities for GRMHD simulations. Individual pages summarize the provided features of these gems.
 
-When using GRHayL, please consult the [citation guide](https://github.com/GRHayL/GRHayL/wiki/Citation-Guide) for information on the citations for various components of the library.
+When using GRHayL, please consult the [citation guide](https://github.com/GRHayL/GRHayL/wiki/Citation-and-License-Guide) for information on the citations for various components of the library.
