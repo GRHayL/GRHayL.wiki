@@ -9,22 +9,25 @@ void ghl_compute_ftilde(
 ```
 
 ## Input Arguments:
-- var_data
+- params
+  - Type: `ghl_parameters`*
+  - Description: A pointer to a [[ghl_parameters]] struct
+- pressure
+  - Type: double pressure
+  - Description: array containing the 1D stencil for the pressure
+- v_flux_dirn
   - Type: double array
-  - Description: array containing the 1D stencil for the variable to be reconstructed
-- var_data
-  - Type: double array
-  - Description: array containing the 1D stencil for the variable to be reconstructed
+  - Description: array containing the 1D stencil for the velocity in the direction of the reconstruction
 
 ## Output Arguments:
 - ftilde
   - Type: double array
-  - Description: array containing the $\tilde{f}$ values for flattening procedure
+  - Description: array containing the computed $\tilde{f}$ values
 
 ## Returns `void`
 
 # Function Description
 
-The `ghl_ppm_reconstruction` function computes the right and left face values of a variable using the piecewise parabolic method (PPM). The returned face depends on the provided stencil. Fore example, providing a data stencil from $(i-3)$ to $(i+2)$ of the cell centers will return the right and left values for the face at $i-\frac{1}{2}$. This involves two calls to [[ghl_ppm_compute_for_cell]], and this function filters the returned data to provide the desired return values. For more detail on the implemented PPM routine, see documentation on the [[ghl_ppm_compute_for_cell]] function.
+The `ghl_compute_ftilde` function computes the $\tilde{f}$ values needed for the flattening procedure inside of the PPM reconstruction routine. As with all the reconstruction functions, this function is designed to facilitate the computation of the right and left reconstructed variables for a face instead of a cell. As such, this function computes two values for $\tilde{f}$, one for each side of the face. This 2-element array can then be directly passed to the PPM routine.
 
-The input `ftilde` can be computed by using [[ghl_compute_ftilde]], which uses the same stencil range as this function and populates the `ftilde` array with the needed data.
+The core routine for a single value uses a 5-element stencil of the input values to compute $\tilde{f}$. It also uses the `ppm_flattening` parameters from `params`. This procedure is described in the appendix of the Colella and Woodward [paper](https://www.sciencedirect.com/science/article/abs/pii/0021999184901438) from which it originates.
