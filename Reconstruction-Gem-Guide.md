@@ -15,4 +15,4 @@ We currently have methods we collectively refer as piecewise linear methods (PLM
 ## PPM
 
 The highest order method currently in GRHayL is the piecewise parabolic method (PPM). This method uses information about the pressure to determine if there is a shock and uses additional flattening, monotonizing, and other algorithms to compute the face values. The primary library routines are [[ghl_ppm_reconstruction]] and [[ghl_ppm_reconstruction_with_steepening]]. Because the method normally applies an additional steepening algorithm to the density, the `_with_steepening` function is provided that applies this additional step.
-Unlike other methods, PPM requires 
+Unlike other methods, PPM requires additional arguments, especially with steepening. These are described in more detail within the individual function documentaiton.
