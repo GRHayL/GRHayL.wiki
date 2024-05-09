@@ -8,3 +8,4 @@
 * [[ghl_ppm_reconstruction_with_steepening]]
 * [[ghl_ppm_compute_for_cell]]
 * [[ghl_ppm_compute_for_cell_with_steepening]]
+* [[ghl_compute_ftilde]] - computes input quantity needed for PPM routines
