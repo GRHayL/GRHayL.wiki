@@ -3,8 +3,9 @@
 # Table of Contents
 1. [Introduction](#Introduction)
 2. [Deriving the stress-energy tensor](#deriving-the-stress-energy-tensor)
-   1. Solving for $F_{\alpha\beta}F^{\alpha\beta}$: [shortcut](#solving-for-f_alphabetafalphabeta)
-   2. Solving for $F^{\mu\lambda}F^{\nu}_{\ \ \ \lambda}$: [shortcut](#solving-for-fmulambdafnu_--lambda)
+   1. [Solving for term 1](#solving-for-f_alphabetafalphabeta)
+   2. [Solving for term 2](#solving-for-fmulambdafnu_--lambda)
+   3. [Finishing Touches](#finishing-touches)
 
 ************************************************************************
 
@@ -141,3 +142,71 @@ $$
 $$
 
 where we have again used the fact that $\xi_\alpha \xi_\sigma \epsilon^{\sigma\alpha\beta\mu} = 0$.
+
+
+************************************************************************
+
+## Finishing Touches
+
+Now we just need to put all these pieces together. The final expression for the electromagnetic stress-energy tensor for an arbitrary observer is
+
+$$
+\begin{aligned}
+T\_{EM}^{\mu\nu}|\_{\xi\rightarrow n} &= \frac{1}{4\pi}\left( \xi^\mu \xi^\nu E^\lambda E\_\lambda + \left(g^{\mu\nu} + \xi^\mu \xi^\nu\right) B\_{\beta} B^{\beta} - E^\mu E^\nu - B^{\mu} B^{\nu} +  \xi\_\alpha E\_\lambda B\_{\beta} \left(\xi^\mu \epsilon^{\alpha\nu\lambda\beta} + \xi^\nu \epsilon^{\alpha\mu\lambda\beta}\right) \\
+&\ \ \ - \frac{1}{4}g^{\mu\nu}(-2E^\beta E\_\beta + 2B^{\mu} B\_{\mu}) \right) \\
+&= \frac{1}{8\pi}\left(g^{\mu\nu} + 2\xi^\mu \xi^\nu\right)\left(E^\alpha E\_\alpha + B^{\alpha} B\_{\alpha}\right) - \frac{1}{4\pi} \left(E^\mu E^\nu + B^{\mu} B^{\nu}\right) + \frac{1}{4\pi} + \xi\_\alpha E\_\lambda B\_{\beta} \left(\xi^\mu \epsilon^{\alpha\nu\lambda\beta + \xi^\nu \epsilon^{\alpha\mu\lambda\beta}\right)
+\end{aligned}
+$$
+
+Now, we can consider two special cases. First, let's consider the normal observer, in which case the normalized 4-velocity becomes the unit normal vector $\xi\rightarrow n$
+
+\begin{align}
+n^\nu &= \left( \frac{1}{\alpha}, -\frac{\beta^i}{\alpha} \right) \\
+n_\nu &= \left( -\alpha, 0 \right).
+\end{align}
+
+If we also define
+
+$$
+\xi_\alpha \epsilon^{\alpha\nu\lambda\beta} \equiv \epsilon^{\nu\lambda\beta}
+$$
+
+then the stress-energy tensor becomes
+
+\begin{align}
+T_{EM}^{\mu\nu}|_{\xi\rightarrow n} &= \frac{1}{8\pi}\left(g^{\mu\nu} + 2n^\mu n^\nu\right)\left(E^\alpha E_\alpha + B_{\alpha} B^{\alpha}\right)
+  - \frac{1}{4\pi}\left(E^\mu E^\nu + B^{\mu} B^{\nu}\right)
+  + \frac{1}{4\pi}E_\alpha B_{\beta} n^{(\mu} \epsilon^{\nu)\alpha\beta}
+\end{align}
+
+We can also consider the observer co-moving with the fluid. We can call this co-moving velocity $u_\mu$. In the case of ideal conditions (that is to say, a fluid with perfect conductivity), we have (from Ohm's law) that
+
+$$
+u_\mu F^{\mu\nu}=0
+$$
+
+which implies that
+
+$$
+E^\mu = u_\nu F^{\mu\nu} = 0
+$$
+
+Since $E^\mu = 0$, the stress-energy tensor simplifies significantly in this frame:
+
+$$
+T_{EM}^{\mu\nu}|_{\xi\rightarrow u} = \frac{1}{8\pi}\left(g^{\mu\nu} + 2u^\mu u^\nu\right)B_{\beta} B^{\beta}
+  - \frac{1}{4\pi}B^{\mu} B^{\nu}
+$$
+
+However, variable $b$ is often used instead of $B^\mu_{(u)}$, given by
+
+$$
+b^\mu = \frac{B^\mu_{(u)}}{\sqrt{4\pi}}
+$$
+
+In terms of $b$, the electromagnetic energy-momentum tensor is given by
+
+$$
+T_{EM}^{\mu\nu}|_{\xi\rightarrow u} = b^2\left(\frac{1}{2}g^{\mu\nu} + u^\mu u^\nu\right)
+  - b^{\mu} b^{\nu}
+$$
