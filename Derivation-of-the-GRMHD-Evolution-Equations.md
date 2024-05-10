@@ -34,10 +34,10 @@ $$
 T\_{EM}^{\mu\nu} = \frac{1}{4\pi}\left( F^{\mu\lambda}F^{\nu}\_{\ \ \ \lambda} - \frac{1}{4}g^{\mu\nu}F\_{\alpha\beta}F^{\alpha\beta} \right)
 $$
 
-where $F^{\mu\nu}$ is the Faraday tensor. Here we note that we define the magnetic field as
+where $F^{\mu\nu}$ is the Faraday tensor. The magnetic field is given by
 
 $$
-B^\mu = \frac{1}{2\sqrt{4\pi}} \epsilon^{\mu\nu\beta\alpha}n_\nu F_{\alpha\beta} = \frac{1}{\sqrt{4\pi}}n_\nu F^{*\nu\mu}.
+\mathcal{B}^\mu = \frac{1}{2} \epsilon^{\mu\nu\beta\alpha}n_\nu F_{\alpha\beta} = n_\nu F^{*\nu\mu},
 $$
 
 where
@@ -46,7 +46,13 @@ $$
 F^{*\mu\nu} = \frac{1}{2} \epsilon^{\mu\nu\alpha\beta}F_{\alpha\beta}
 $$
 
-is the dual of the Faraday tensor. By rescaling $B^\mu$ by a factor of $\sqrt{4\pi}$, we remove necessary rescalings within all subsequent hydrodynamic evolution equations. As the induction equations relate $B^i$ and $A_i$, rescaling both quantities results in identical evolution equations for the magnetic sector regardless of this choice.
+is the dual of the Faraday tensor. **However, in GRHayL we instead use the rescaled magnetic field**
+
+$$
+B^\mu = \frac{1}{\sqrt{4\pi}}\mathcal{B}^\mu.
+$$
+
+By rescaling $B^\mu$ by a factor of $\sqrt{4\pi}$, we remove this factor from all subsequent hydrodynamic evolution equations. As the induction equations relate $B^i$, $E^i$, and $A_i$, rescaling all quantities results in identical evolution equations for the magnetic sector regardless of this choice. This effectively removes many unneeded mathematical operations that would occur on every point, at every time step, for nearly every hydrodynamic function. For the remainder of this documentation---and everywhere else in the GRHayL documentation---magnetic quantities are assumed to be rescaled by this factor.
 
 Now, we want to examine this with respect to an arbitrary observer with normalized four-velocity $\xi^\mu$. If we consider the electromagnetic fields in the rest frame of this observer,
 
@@ -152,18 +158,20 @@ Now we just need to put all these pieces together. The final expression for the 
 
 $$
 \begin{aligned}
-T\_{EM}^{\mu\nu}|\_{\xi\rightarrow n} &= \frac{1}{4\pi}\left( \xi^\mu \xi^\nu E^\lambda E\_\lambda + \left(g^{\mu\nu} + \xi^\mu \xi^\nu\right) B\_{\beta} B^{\beta} - E^\mu E^\nu - B^{\mu} B^{\nu} +  \xi\_\alpha E\_\lambda B\_{\beta} \left(\xi^\mu \epsilon^{\alpha\nu\lambda\beta} + \xi^\nu \epsilon^{\alpha\mu\lambda\beta}\right) \\
-&\ \ \ - \frac{1}{4}g^{\mu\nu}(-2E^\beta E\_\beta + 2B^{\mu} B\_{\mu}) \right) \\
-&= \frac{1}{8\pi}\left(g^{\mu\nu} + 2\xi^\mu \xi^\nu\right)\left(E^\alpha E\_\alpha + B^{\alpha} B\_{\alpha}\right) - \frac{1}{4\pi} \left(E^\mu E^\nu + B^{\mu} B^{\nu}\right) + \frac{1}{4\pi} + \xi\_\alpha E\_\lambda B\_{\beta} \left(\xi^\mu \epsilon^{\alpha\nu\lambda\beta + \xi^\nu \epsilon^{\alpha\mu\lambda\beta}\right)
+T\_{EM}^{\mu\nu}|\_{\xi\rightarrow n} &= \xi^\mu \xi^\nu E^\lambda E\_\lambda + \left(g^{\mu\nu} + \xi^\mu \xi^\nu\right) B\_{\beta} B^{\beta} - E^\mu E^\nu - B^{\mu} B^{\nu} + \xi\_\alpha E\_\lambda B\_{\beta} \left(\xi^\mu \epsilon^{\alpha\nu\lambda\beta} + \xi^\nu \epsilon^{\alpha\mu\lambda\beta}\right) \\
+&\ \ \ \ \ - \frac{1}{4}g^{\mu\nu}\left( -2E^\beta E\_\beta + 2B^{\mu} B\_{\mu} \right) \\
+&= \frac{1}{2}\left(g^{\mu\nu} + 2\xi^\mu \xi^\nu\right)\left(E^\alpha E\_\alpha + B^{\alpha} B\_{\alpha}\right) - \left(E^\mu E^\nu + B^{\mu} B^{\nu}\right) + \xi\_\alpha E\_\lambda B\_{\beta} \left(\xi^\mu \epsilon^{\alpha\nu\lambda\beta} + \xi^\nu \epsilon^{\alpha\mu\lambda\beta} \right)
 \end{aligned}
 $$
 
-Now, we can consider two special cases. First, let's consider the normal observer, in which case the normalized 4-velocity becomes the unit normal vector $\xi\rightarrow n$
+As a reminder, all the factors of $\frac{1}{4\pi}$ have been absorbed by $E$ and $B$ due to our choice of rescaling. Now, we can consider two special cases. First, let's consider the normal observer, in which case the normalized 4-velocity becomes the unit normal vector $\xi\rightarrow n$
 
-\begin{align}
+$$
+\begin{aligned}
 n^\nu &= \left( \frac{1}{\alpha}, -\frac{\beta^i}{\alpha} \right) \\
 n_\nu &= \left( -\alpha, 0 \right).
-\end{align}
+\end{aligned}
+$$
 
 If we also define
 
@@ -173,11 +181,9 @@ $$
 
 then the stress-energy tensor becomes
 
-\begin{align}
-T_{EM}^{\mu\nu}|_{\xi\rightarrow n} &= \frac{1}{8\pi}\left(g^{\mu\nu} + 2n^\mu n^\nu\right)\left(E^\alpha E_\alpha + B_{\alpha} B^{\alpha}\right)
-  - \frac{1}{4\pi}\left(E^\mu E^\nu + B^{\mu} B^{\nu}\right)
-  + \frac{1}{4\pi}E_\alpha B_{\beta} n^{(\mu} \epsilon^{\nu)\alpha\beta}
-\end{align}
+$$
+T\_{EM}^{\mu\nu}|\_{\xi\rightarrow n} = \frac{1}{2}\left(g^{\mu\nu} + 2n^\mu n^\nu\right)\left(E^\alpha E\_\alpha + B\_{\alpha} B^{\alpha}\right) - \left(E^\mu E^\nu + B^{\mu} B^{\nu}\right) + E\_\alpha B\_{\beta} n^{(\mu} \epsilon^{\nu)\alpha\beta}
+$$
 
 We can also consider the observer co-moving with the fluid. We can call this co-moving velocity $u_\mu$. In the case of ideal conditions (that is to say, a fluid with perfect conductivity), we have (from Ohm's law) that
 
@@ -188,25 +194,23 @@ $$
 which implies that
 
 $$
-E^\mu = u_\nu F^{\mu\nu} = 0
+E^\mu = \frac{1}{\sqrt{4\pi}} u_\nu F^{\mu\nu} = 0
 $$
 
 Since $E^\mu = 0$, the stress-energy tensor simplifies significantly in this frame:
 
 $$
-T_{EM}^{\mu\nu}|_{\xi\rightarrow u} = \frac{1}{8\pi}\left(g^{\mu\nu} + 2u^\mu u^\nu\right)B_{\beta} B^{\beta}
-  - \frac{1}{4\pi}B^{\mu} B^{\nu}
+T\_{EM}^{\mu\nu}|\_{\xi\rightarrow u} = \frac{1}{2}\left(g^{\mu\nu} + 2u^\mu u^\nu\right)B\_{\beta} B^{\beta} - B^{\mu} B^{\nu}
 $$
 
-However, variable $b$ is often used instead of $B^\mu_{(u)}$, given by
+For clarity, we henceforth refer to the magnetic field in the co-moving frame as $B^\mu_{(u)}$. The more common expression for the stress-energy tensor defines a variable $b^\mu$. However, this variable is identical to our rescaled magnetic field in the co-moving frame:
 
 $$
-b^\mu = \frac{B^\mu_{(u)}}{\sqrt{4\pi}}
+b^\mu = B^\mu_{(u)}
 $$
 
 In terms of $b$, the electromagnetic energy-momentum tensor is given by
 
 $$
-T_{EM}^{\mu\nu}|_{\xi\rightarrow u} = b^2\left(\frac{1}{2}g^{\mu\nu} + u^\mu u^\nu\right)
-  - b^{\mu} b^{\nu}
+T\_{EM}^{\mu\nu}|\_{\xi\rightarrow u} = b^2\left(\frac{1}{2}g^{\mu\nu} + u^\mu u^\nu\right) - b^{\mu} b^{\nu}
 $$
