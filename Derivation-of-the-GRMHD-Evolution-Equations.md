@@ -6,6 +6,10 @@
    1. [Solving for term 1](#solving-for-f_alphabetafalphabeta)
    2. [Solving for term 2](#solving-for-fmulambdafnu_--lambda)
    3. [Finishing Touches](#finishing-touches)
+3. [Evolution equations for the conservative variables](#evolution-equations-for-the-conservative-variables)
+   1. [Evolution Equation for the Fluid Density](#evolution-equation-for-the-fluid-density)
+   2. [Evolution Equation for Momentum Density Variable](#evolution-equation-for-momentum-density-variable)
+   3. [Evolution Equation for Energy Density Variable]
 
 ************************************************************************
 
@@ -14,7 +18,7 @@
 When considering the evolution of magnetohydrodynamics in a general relativistic setting, there are generally two sets of variables that are used. These are the primitive variables
 
 $$
-\mathbf{P} = \left( \rho_0, P, v^i, B^i \right)
+\mathbf{P} = \left( \rho_b, P, v^i, B^i \right)
 $$
 
 and the conservative variables
@@ -52,7 +56,7 @@ $$
 B^\mu = \frac{1}{\sqrt{4\pi}}\mathcal{B}^\mu.
 $$
 
-By rescaling $B^\mu$ by a factor of $\sqrt{4\pi}$, we remove this factor from all subsequent hydrodynamic evolution equations. As the induction equations relate $B^i$, $E^i$, and $A_i$, rescaling all quantities results in identical evolution equations for the magnetic sector regardless of this choice. This effectively removes many unneeded mathematical operations that would occur on every point, at every time step, for nearly every hydrodynamic function. For the remainder of this documentation---and everywhere else in the GRHayL documentation---magnetic quantities are assumed to be rescaled by this factor.
+By rescaling $B^\mu$ by a factor of $\sqrt{4\pi}$, we remove this factor from all subsequent hydrodynamic evolution equations. As the induction equations relate $B^i$, $E^i$, and $A_i$, rescaling all quantities results in identical evolution equations for the magnetic sector regardless of this choice. This effectively removes many unneeded mathematical operations that would occur on every point, at every time step, for nearly every hydrodynamic function. For the remainder of this documentation--and everywhere else in the GRHayL documentation--magnetic quantities are assumed to be rescaled by this factor.
 
 Now, we want to examine this with respect to an arbitrary observer with normalized four-velocity $\xi^\mu$. If we consider the electromagnetic fields in the rest frame of this observer,
 
@@ -149,7 +153,6 @@ $$
 
 where we have again used the fact that $\xi_\alpha \xi_\sigma \epsilon^{\sigma\alpha\beta\mu} = 0$.
 
-
 ************************************************************************
 
 ## Finishing Touches
@@ -214,3 +217,262 @@ In terms of $b$, the electromagnetic energy-momentum tensor is given by
 $$
 T\_{EM}^{\mu\nu}|\_{\xi\rightarrow u} = b^2\left(\frac{1}{2}g^{\mu\nu} + u^\mu u^\nu\right) - b^{\mu} b^{\nu}
 $$
+
+************************************************************************
+
+# Evolution Equations for the Conservative Variables
+
+Before discussing the evolution variables, recall the 3+1 decomposition which is used for GRMHD evolution. The metric is given by the line element
+
+$$
+ds^2 = -\alpha^2 dt^2 + \gamma\_{i j}\left(dx^i + \beta^j dt\right)\left(dx^j + \beta^i dt\right)
+$$
+
+where $\alpha$, $\beta^i$, and $\gamma\_{i j}$ are the lapse, shift, and spatial 3-metric, respectively. These quantities are used in the definitions of the conservative variables which we will soon introduce.
+
+In GRMHD simulations, there are two sets of variables which are used during evolution. The first set, called primitive variables, are
+
+$$
+\mathbf{P} = \left\( \rho\_b, P, v^i, B^i \right\)
+$$
+
+where $\rho_b$ is the fluid rest-mass density, $P$ is the pressure, $v^i$ is the rescaled three-velocity $u^i/u^0$, and $B^i$ is the magnetic field. An important sidenote here is that different GRMHD codes define different velocities. As an example, the widely used GRHydro thorn in the Einstein Toolkit uses the Valencia formalism defined by
+
+$$
+\tilde{u}^i = \frac{u^i}{W} + \frac{\beta^i}{\alpha}
+$$
+
+where $W=\sqrt{1-\tilde{u}^i \tilde{u}_i}$ is the Lorentz factor. The quantity $v^i$ used by IllinoisGRMHD is **not** the Valencia three-velocity, so those interested in seeing more about the Valencia formulation of the evolution equations can look to the [GRHydro paper](https://arxiv.org/abs/1304.5544) and its references.
+
+The second set, the conservative variables, are
+
+$$
+\mathbf{C} = \left\( \tilde{D}, \tilde{\tau}, \tilde{S}_i, \tilde{B}^i \right\)
+$$
+
+where
+
+$$
+\mathbf{C} = 
+\begin{bmatrix}
+  \tilde{D} \\
+  \tilde{\tau} \\
+  \tilde{S}\_{i} \\
+  \tilde{B}^{i}
+\end{bmatrix}
+\equiv
+\sqrt{\gamma}
+\begin{bmatrix}
+  W \rho_b \\
+  \tau \\
+  S\_{i} \\
+  B^{i}
+\end{bmatrix}
+= \sqrt{\gamma}
+\begin{bmatrix}
+  W \rho_b \\
+  \alpha^{2} T^{00} - W \rho_b \\
+  \alpha T^{0}\_{i} \\
+  B^{i}
+\end{bmatrix}
+$$
+
+The variable $\tilde{D} \equiv \sqrt{\gamma} W \rho_b$ is also referred to as $\rho_*$, and both notations are used in the literature. All of our previous derivation, of course, only considered the electromagnetic contribution. We do not derive the hydrodynamic part of the stress-energy tensor and instead merely state that in the ideal MHD limit the full stress energy tensor takes the form
+
+$$
+T^{\mu\nu} = \rho\_b h u^\mu u^\nu + P g^{\mu\nu} + T\_{EM}^{\mu\nu}
+$$
+
+where $h = 1 + \epsilon + P/\rho_b$ is the enthalpy and $\epsilon$ is the specific internal energy. Our next step is to derive the actual evolution equations for our evolution variables $\mathbf{C}$. To this end, we will use the identity
+
+$$
+\Gamma^\nu\_{\gamma\nu} = \frac{1}{\sqrt{-g}} \partial\_\gamma\sqrt{-g}
+$$
+
+to simplify the equations. We will be frequently using this to condense two terms into one in the following way:
+
+$$
+\begin{aligned}
+\partial\_\nu T\_\mu^\nu + \Gamma^\nu\_{\gamma\nu} T^\gamma\_\mu &= \partial\_\nu T\_\mu^\nu + \frac{1}{\sqrt{-g}} T^\gamma_\mu \partial\_\gamma\sqrt{-g} \\
+&= \partial\_\nu T\_\mu^\nu + \frac{1}{\sqrt{-g}} T^\gamma\_\mu \partial\_\gamma\sqrt{-g} \\
+&= \frac{1}{\sqrt{-g}} \left(\sqrt{-g} \partial\_\nu T\_\mu^\nu + T^\gamma\_\mu \partial\_\gamma\sqrt{-g}\right) \\
+&= \frac{1}{\sqrt{-g}} \partial\_\gamma \left(\sqrt{-g}T^\gamma\_\mu\right)
+\end{aligned}
+$$
+
+************************************************************************
+
+## Evolution Equation for the Fluid Density
+
+The first evolution equation comes from the baryon number conservation equation
+
+$$
+\begin{aligned}
+0 &= \nabla\_\nu\left( \rho\_b u^\nu \right) \\
+&= \partial\_\nu\left( \rho\_b u^\nu \right) + \Gamma^\nu\_{\gamma\nu} \rho\_b u^\gamma \\
+&= \partial\_\nu\left( \rho\_b u^\nu \right) + \rho_b u^\gamma \frac{1}{\sqrt{-g}} \partial\_\gamma\sqrt{-g} \\
+&= \frac{1}{\sqrt{-g}}\partial\_\nu \left(\sqrt{-g}\rho\_b u^\nu \right) \\
+&= \partial\_t \left( \alpha\sqrt{\gamma}\rho_b u^0 \right) + \partial_i \left( \alpha\sqrt{\gamma}\rho_0 u^i \right) \\
+&= \partial\_t \left( \sqrt{\gamma} W \rho_b \right) + \partial_i \left( \sqrt{\gamma} u^i \frac{W}{u^0} \rho_0 \right) \\
+&= \partial\_t \tilde{D} + \partial\_i \left( \frac{\tilde{D}}{u^0} u^i \right) \\
+&= \partial\_t \tilde{D} + \partial\_i \left( \tilde{D} v^i \right)
+\end{aligned}
+$$
+
+************************************************************************
+
+## Evolution Equation for Momentum Density Variable
+
+The next two sections derive their equations from the energy-momentum conservation equation
+
+$$
+\begin{aligned}
+\nabla\_\nu T\_\mu^\nu &= 0 \\
+&= \partial\_\nu T\_\mu^\nu + \Gamma^\nu\_{\gamma\nu} T^\gamma\_\mu - \Gamma^\gamma\_{\mu\nu} T^\nu\_\gamma
+\end{aligned}
+$$
+
+Rearranging and using the identity for $\Gamma^\nu\_{\gamma\nu}$, we get
+
+$$
+\frac{1}{\sqrt{-g}}\partial\_\nu \left(\sqrt{-g} T\_\mu^\nu \right) = \Gamma^\gamma\_{\mu\nu} T^\nu\_\gamma
+$$
+
+For the momentum density variable $\tilde{S}_i$, we consider the indices $\mu\in\{1,2,3\}$. Replacing $\mu$ with $i$ to find the evolution equation,
+
+$$
+\begin{aligned}
+\frac{1}{\sqrt{-g}}\partial\_\nu \left(\sqrt{-g} T\_i^\nu \right) &= \Gamma^\gamma\_{i\nu} T^\nu\_\gamma \\
+%
+\frac{1}{\sqrt{-g}}\partial\_t \left(\sqrt{-g} T\_i^0 \right) + \frac{1}{\sqrt{-g}}\partial\_j \left(\sqrt{-g} T\_i^j \right) &= \frac{1}{2}T^\nu\_\gamma g^{\gamma\beta}\left( g\_{\beta\nu, i} + g\_{i\beta, \nu} - g\_{i\nu, \beta} \right) \\
+%
+\partial\_t \tilde{S}\_i + \partial\_j \left(\alpha\sqrt{\gamma} T\_i^j \right) &= \frac{\alpha\sqrt{\gamma}}{2} T^{\beta\nu}g\_{\beta\nu, i} + \frac{\alpha\sqrt{\gamma}}{2} T^{\beta\nu}\left( g\_{i\beta, \nu} - g\_{i\nu, \beta} \right) \\
+%
+\partial\_t \tilde{S}\_i + \partial\_j \left(\alpha\sqrt{\gamma} T\_i^j \right) &= \frac{\alpha\sqrt{\gamma}}{2} T^{\beta\nu}g\_{\beta\nu,i}
+\end{aligned}
+$$
+
+************************************************************************
+
+## Evolution Equation for Energy Density Variable
+
+The energy evolution equation comes from the same conservation equation as the previous section, but with $\mu=0$. However, we choose to start with $\mu$ raised instead of lowered. Then,
+
+$$
+\begin{aligned}
+0 &= \nabla\_\nu T^{\mu\nu} \\
+&= \partial\_\nu T^{\mu\nu} + \Gamma^\mu\_{\sigma\nu} T^{\sigma\nu} + \Gamma^\nu\_{\sigma\nu} T^{\mu\sigma} \\
+&= \frac{1}{\sqrt{-g}}\partial\_\nu \left(\sqrt{-g} T^{\mu\nu} \right) + \Gamma^\mu\_{\sigma\nu} T^{\sigma\nu}
+\end{aligned}
+$$
+
+Setting $\mu=0$,
+
+$$
+\begin{aligned}
+\frac{1}{\sqrt{-g}}\partial\_\nu \left(\sqrt{-g} T^{0\nu} \right) &= -\Gamma^0\_{\sigma\nu} T^{\sigma\nu} \\
+\partial\_t \left(\alpha\sqrt{\gamma} T^{00} \right) + \partial\_i \left(\alpha\sqrt{\gamma} T^{0i} \right) &= -\alpha\sqrt{\gamma}\Gamma^0\_{\sigma\nu} T^{\sigma\nu} \\
+&= -\frac{\alpha\sqrt{\gamma}}{2} T^{\sigma\nu} g^{0\beta}\left( g\_{\beta\sigma,\nu} + g\_{\beta\nu,\sigma} - g\_{\sigma\nu,\beta} \right) \\
+&= -\frac{\alpha\sqrt{\gamma}}{2} T^{\sigma\nu} g^{0\beta}\left(2 g\_{\beta\sigma,\nu} - g\_{\sigma\nu,\beta} \right)
+\end{aligned}
+$$
+
+where the final step follows from the fact that $T^{\sigma\nu}$ is symmetric. Now, we will consider the right-hand side for various components of $T^{\sigma\nu}$. For these derivations, we will use derivations relating to the extrinsic curvature in [Appendix B](#curv_tensor). For $T^{00}$,
+
+$$
+\begin{aligned}
+-\frac{\alpha\sqrt{\gamma}}{2} T^{00} g^{0\beta}\left(2 g\_{\beta 0,0} - g\_{00,\beta} \right) &= -\frac{\alpha\sqrt{\gamma}}{2} T^{00} \left[2 \left(g^{00} g\_{00,0} + g^{0i}g\_{0i,0}\right) - g^{00}g\_{00,0} - g^{0i}g\_{00,i} \right] \\
+&= -\frac{\alpha\sqrt{\gamma}}{2} T^{00} \left( g^{00} g\_{00,0} + 2g^{0i}g\_{0i,0}  - g^{0i}g\_{00,i} \right) \\
+&= -\frac{\alpha\sqrt{\gamma}}{2} T^{00} \left[ -\alpha^{-2} \partial_t \left(\beta^2 - \alpha^2\right) + \frac{2\beta^i}{\alpha^2} \partial\_t \beta\_i - \frac{\beta^i}{\alpha^2} \partial\_i \left(\beta^2 - \alpha^2\right) \right] \\
+&= -\frac{\sqrt{\gamma}}{2\alpha} T^{00} \left[ -\partial\_t \left(\beta^2 - \alpha^2\right) + 2\beta^i \partial\_t \beta\_i - \beta^i \partial\_i \left(\beta^2 - \alpha^2\right) \right] \\
+&= -\frac{\sqrt{\gamma}}{\alpha} T^{00} \left( \alpha\partial\_t \alpha + \beta^i \alpha\partial\_i \alpha - \beta^i \beta^j \partial\_i \beta\_j \right) \\
+&= \sqrt{\gamma} T^{00} \left( \beta^i \beta^j K\_{ij} - \partial\_t \alpha - \beta^i \partial\_i \alpha \right)
+\end{aligned}
+$$
+
+where we have used the identity in [Appendix B](#curv_tensor). Next, we look at the mixed term $T^{0i} + T^{i0}$:
+
+$$
+\begin{aligned}
+-\frac{\alpha\sqrt{\gamma}}{2} T^{0i} g^{0\beta}\left(2 g\_{\beta 0,i} - g\_{0i,\beta} + 2 g\_{\beta i,0} - g\_{i 0,\beta} \right) &= -\alpha\sqrt{\gamma} T^{0i} \left[ g^{00}\left( g\_{00,i} + g\_{0i,0} \right) + g^{0j}\left( g\_{0j,i} + g\_{ij,0} \right) - \left(g^{00} g\_{0i,0} + g^{0j} g\_{0i,j}\right) \right] \\
+&= -\alpha\sqrt{\gamma} T^{0i} \left[ g^{00} g\_{00,i} + g^{0j}\left( g\_{0j,i} + g\_{ij,0} - g\_{0i,j} \right) \right] \\
+&= -\alpha\sqrt{\gamma} T^{0i} \left[ -\alpha^{-2} \partial\_i \left( \beta^2 - \alpha^2 \right) + \frac{\beta^j}{\alpha^2} \left( \partial\_i \beta\_j + \partial\_t \gamma\_{ij} - \partial\_j \beta\_i \right) \right] \\
+&= -\frac{\sqrt{\gamma}}{\alpha} T^{0i} \left[ 2\alpha\partial\_i \alpha + \beta^j \left( ZZZ + \partial\_t \gamma\_{ij} - \partial\_i \beta\_j - \partial\_j \beta\_i \right) \right] \\
+&= -\frac{\sqrt{\gamma}}{\alpha} T^{0i} \left[ 2\alpha\partial\_i \alpha + \beta^j \left( - 2\alpha K\_{ij} - 2\Gamma^k\_{ij}\beta\_k \right) \right] \\
+&= 2\sqrt{\gamma} T^{0i} \left( \beta^j K\_{ij} - \partial\_i \alpha \right) + \frac{2\sqrt{\gamma}}{\alpha} T^{0i} \beta^j \Gamma^k\_{ij}\beta\_k \\
+&= 2\sqrt{\gamma} T^{0i} \left( \beta^j K\_{ij} - \partial\_i \alpha \right)
+\end{aligned}
+$$
+
+Finally, for $T^{ij}$ we have
+
+$$
+\begin{aligned}
+-\frac{\alpha\sqrt{\gamma}}{2} T^{ij} g^{0\beta}\left(2 g\_{\beta i,j} - g\_{ij,\beta} \right) &= -\frac{\alpha\sqrt{\gamma}}{2} T^{ij} \left[ 2\left(g^{00} g\_{0i,j} + g^{0k} g\_{ki,j}\right) - g^{0\beta} g\_{ij,\beta} \right] \\
+&= -\frac{\alpha\sqrt{\gamma}}{2} T^{ij} \left[ 2\left(g^{00} \partial\_j \beta_i + g^{0k} \partial\_j \gamma\_{ki}\right) - g^{0\beta} \partial\_\beta \gamma\_{ij} \right] \\
+&= -\frac{\alpha\sqrt{\gamma}}{2} T^{ij} \left[ g^{00}\left( 2\partial\_j \beta\_i - \partial\_t \gamma\_{ij} \right) + g^{0k}\left( 2\partial\_j \gamma\_{ki} - \partial\_k \gamma\_{ij} \right) \right] \\
+&= -\frac{\alpha\sqrt{\gamma}}{2} T^{ij} \left[ -\alpha^{-2}\left( 2\partial\_j \beta\_i - \partial\_t \gamma\_{ij} \right) + \frac{\beta^k}{\alpha^2}\left( 2\partial\_j \gamma\_{ki} - \partial\_k \gamma\_{ij} \right) \right] \\
+\end{aligned}
+$$
+
+We can see that, thanks to the symmetry of $T^{ij}$,
+
+$$
+\begin{aligned}
+T^{ij}\beta^k\left(2\partial\_j \gamma\_{ki} - \partial\_k \gamma\_{ij}\right) &= T^{ij}\beta\_n g^{kn}\left(\partial\_j \gamma\_{ki} + \partial\_i \gamma\_{kj} - \partial\_k \gamma\_{ij}\right) \\
+&= 2T^{ij}\Gamma^k\_{ij}\beta\_k
+\end{aligned}
+$$
+
+Using this and using the definition of $K_{ij}$ to replace $\partial_t \gamma_{ij}$,
+
+$$
+\begin{aligned}
+-\frac{\alpha\sqrt{\gamma}}{2} T^{ij} g^{0\beta}\left(2 g\_{\beta i,j} - g\_{ij,\beta} \right) &= \frac{\sqrt{\gamma}}{2\alpha} T^{ij} \left( 2\partial\_j \beta\_i + 2\alpha K\_{ij} - \partial\_i\beta\_j - \partial\_j\beta_i + 2\Gamma^k\_{ij}\beta\_k - 2\Gamma^k\_{ij}\beta\_k \right) \\
+&= \frac{\sqrt{\gamma}}{2\alpha} T^{ij} \left( 2\alpha K\_{ij} + \partial\_j \beta\_i - \partial\_i\beta\_j \right) \\
+&= \sqrt{\gamma} T^{ij} K\_{ij} \\
+\end{aligned}
+$$
+
+where the final step again follows from the symmetry of $T^{ij}$. Putting all this together and multiplying through by $\alpha$,
+
+$$
+\begin{aligned}
+\alpha\partial\_t \left(\alpha\sqrt{\gamma} T^{00} \right) + \alpha\partial\_i \left(\alpha\sqrt{\gamma} T^{0i} \right) &= \alpha\sqrt{\gamma} T^{00} \left( \beta^i \beta^j K\_{ij} - \partial\_t \alpha - \beta^i \partial\_i \alpha \right) \\
+&\ \ \ \ \ \ \ + 2\alpha\sqrt{\gamma} T^{0i} \left( \beta^j K\_{ij} - \partial\_i \alpha \right) + \alpha\sqrt{\gamma} T^{ij} K\_{ij} \\
+\alpha\sqrt{\gamma} T^{00}\partial\_t \alpha + 2\alpha\sqrt{\gamma} T^{0i}\partial\_i \alpha + \alpha\partial\_t \left(\alpha\sqrt{\gamma} T^{00} \right) + \alpha\partial\_i \left(\alpha\sqrt{\gamma} T^{0i} \right) &= \alpha\sqrt{\gamma} T^{00} \left( \beta^i \beta^j K\_{ij} - \beta^i \partial\_i \alpha \right) + 2\alpha\sqrt{\gamma} T^{0i}\beta^j K\_{ij} \\
+&\ \ \ \ \ \ \ - \alpha\sqrt{\gamma} T^{0i} \partial\_i \alpha + \alpha\sqrt{\gamma} T^{ij} K\_{ij} \\
+\partial\_t \left(\alpha^2\sqrt{\gamma} T^{00} \right) + \partial\_i \left(\alpha^2\sqrt{\gamma} T^{0i} \right) &= \alpha\sqrt{\gamma} \left[ \left( T^{00} \beta^i \beta^j + 2T^{0i}\beta^j + T^{ij} \right) K\_{ij} - \left( T^{00} \beta^i + T^{0i} \right)\partial\_i \alpha \right]
+\end{aligned}
+$$
+
+We have finally arrived at the evolution equation. However, we still need to get it in terms of the evolution variable $\tilde{\tau} = \alpha^2 \sqrt{\gamma} T^{00} - \rho_*$. To do so, we can add the fluid density evolution equation to the left-hand side. We also define the source term
+
+$$
+s = \alpha\sqrt{\gamma} \left[ \left( T^{00} \beta^i \beta^j + 2T^{0i}\beta^j + T^{ij} \right) K\_{ij} - \left( T^{00} \beta^i + T^{0i} \right)\partial\_i \alpha \right]
+$$
+
+Then, the energy evolution equation becomes
+
+$$
+\begin{aligned}
+\partial\_t \left(\alpha^2\sqrt{\gamma} T^{00} \right) + \partial\_i \left(\alpha^2\sqrt{\gamma} T^{0i} \right) - \partial\_t \tilde{D} - \partial\_i \left(\tilde{D} v^i \right) &= s \\
+\partial\_t \tilde{\tau} + \partial\_i \left(\alpha^2\sqrt{\gamma} T^{0i} - \tilde{D} v^i \right) &= s
+\end{aligned}
+$$
+
+************************************************************************
+
+
+
+************************************************************************
+
+
+
+************************************************************************
+
+
+
+************************************************************************
+
+
