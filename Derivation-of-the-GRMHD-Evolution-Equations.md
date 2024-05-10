@@ -75,7 +75,7 @@ $$
 F^{\mu\nu} = \sqrt{4\pi} \left( \xi^\mu E^\nu - \xi^\nu E^\mu + \xi_\gamma \epsilon^{\gamma\mu\nu\delta} B_{\delta} \right).
 $$
 
-where $\epsilon^{\gamma\mu\nu\delta}$ is the Levi-Civita tensor. As many elements of the subsequent derivation revolves around ~~abusing~~taking advantage of various identities and symmetries of this tensor, I refer readers to the [Appendix](#??) for more details about these identities.
+where $\epsilon^{\gamma\mu\nu\delta}$ is the Levi-Civita tensor. As many elements of the subsequent derivation revolves around ~~abusing~~taking advantage of various identities and symmetries of this tensor, I refer readers to the [appendix](#levi-civita-contractions) for more details about these identities.
 
 ************************************************************************
 
@@ -135,7 +135,7 @@ $$
 \end{aligned}
 $$
 
-where we have again used the relations $\xi^\mu \xi_\mu=-1$ and $\xi_\mu E^\mu = 0 = \xi_\mu B^\mu$. We've also taken the liberty to re-label dummy indices to simplify the resulting expression. To simplify the final term, we must (unfortunately) once again rely on the generalized Kronecker delta. This time we use the second (far more complicated) expression in [Appendix A](#??):
+where we have again used the relations $\xi^\mu \xi_\mu=-1$ and $\xi_\mu E^\mu = 0 = \xi_\mu B^\mu$. We've also taken the liberty to re-label dummy indices to simplify the resulting expression. To simplify the final term, we must (unfortunately) once again rely on the generalized Kronecker delta. This time we use the second (far more complicated) expression in the [appendix](#levi-civita-contractions):
 
 $$
 \begin{aligned}
@@ -382,7 +382,7 @@ $$
 \end{aligned}
 $$
 
-where the final step follows from the fact that $T^{\sigma\nu}$ is symmetric. Now, we will consider the right-hand side for various components of $T^{\sigma\nu}$. For these derivations, we will use derivations relating to the extrinsic curvature in [Appendix B](#curv_tensor). For $T^{00}$,
+where the final step follows from the fact that $T^{\sigma\nu}$ is symmetric. Now, we will consider the right-hand side for various components of $T^{\sigma\nu}$. For these derivations, we will use derivations relating to the extrinsic curvature in the [appendix](#extrinsic-curvature-identities). For $T^{00}$,
 
 $$
 \begin{aligned}
@@ -395,7 +395,7 @@ $$
 \end{aligned}
 $$
 
-where we have used the identity in [Appendix B](#curv_tensor). Next, we look at the mixed term $T^{0i} + T^{i0}$:
+where we have used the identity in the [appendix](#extrinsic-curvature-identities). Next, we look at the mixed term $T^{0i} + T^{i0}$:
 
 $$
 \begin{aligned}
@@ -546,7 +546,7 @@ $$
 \end{aligned}
 $$
 
-where we have again used the Levi-Civita identity from [Appendix A](#levi_civita). Next, we need to find a relationship between the magnetic field of the normal observer and the co-moving observer. For clarity, let the co-moving magnetic field be $B^\mu_{(u)}$ and the normal magnetic field be $B^\mu$. Then, we can define a projection operator
+where we have again used the Levi-Civita identity from the [appendix](#levi-civita-contractions). Next, we need to find a relationship between the magnetic field of the normal observer and the co-moving observer. For clarity, let the co-moving magnetic field be $B^\mu_{(u)}$ and the normal magnetic field be $B^\mu$. Then, we can define a projection operator
 
 $$
 P^{\mu\nu} = g^{\mu\nu} + u^\mu u^\nu
