@@ -9,7 +9,7 @@
 3. [Evolution equations for the conservative variables](#evolution-equations-for-the-conservative-variables)
    1. [Evolution Equation for the Fluid Density](#evolution-equation-for-the-fluid-density)
    2. [Evolution Equation for Momentum Density Variable](#evolution-equation-for-momentum-density-variable)
-   3. [Evolution Equation for Energy Density Variable]
+   3. [Evolution Equation for Energy Density Variable](#evolution-equation-for-energy-density-variable)
 
 ************************************************************************
 
@@ -397,7 +397,7 @@ $$
 -\frac{\alpha\sqrt{\gamma}}{2} T^{0i} g^{0\beta}\left(2 g\_{\beta 0,i} - g\_{0i,\beta} + 2 g\_{\beta i,0} - g\_{i 0,\beta} \right) &= -\alpha\sqrt{\gamma} T^{0i} \left[ g^{00}\left( g\_{00,i} + g\_{0i,0} \right) + g^{0j}\left( g\_{0j,i} + g\_{ij,0} \right) - \left(g^{00} g\_{0i,0} + g^{0j} g\_{0i,j}\right) \right] \\
 &= -\alpha\sqrt{\gamma} T^{0i} \left[ g^{00} g\_{00,i} + g^{0j}\left( g\_{0j,i} + g\_{ij,0} - g\_{0i,j} \right) \right] \\
 &= -\alpha\sqrt{\gamma} T^{0i} \left[ -\alpha^{-2} \partial\_i \left( \beta^2 - \alpha^2 \right) + \frac{\beta^j}{\alpha^2} \left( \partial\_i \beta\_j + \partial\_t \gamma\_{ij} - \partial\_j \beta\_i \right) \right] \\
-&= -\frac{\sqrt{\gamma}}{\alpha} T^{0i} \left[ 2\alpha\partial\_i \alpha + \beta^j \left( ZZZ + \partial\_t \gamma\_{ij} - \partial\_i \beta\_j - \partial\_j \beta\_i \right) \right] \\
+&= -\frac{\sqrt{\gamma}}{\alpha} T^{0i} \left[ 2\alpha\partial\_i \alpha + \beta^j \left( \partial\_t \gamma\_{ij} - \partial\_i \beta\_j - \partial\_j \beta\_i \right) \right] \\
 &= -\frac{\sqrt{\gamma}}{\alpha} T^{0i} \left[ 2\alpha\partial\_i \alpha + \beta^j \left( - 2\alpha K\_{ij} - 2\Gamma^k\_{ij}\beta\_k \right) \right] \\
 &= 2\sqrt{\gamma} T^{0i} \left( \beta^j K\_{ij} - \partial\_i \alpha \right) + \frac{2\sqrt{\gamma}}{\alpha} T^{0i} \beta^j \Gamma^k\_{ij}\beta\_k \\
 &= 2\sqrt{\gamma} T^{0i} \left( \beta^j K\_{ij} - \partial\_i \alpha \right)
@@ -446,7 +446,7 @@ $$
 \end{aligned}
 $$
 
-We have finally arrived at the evolution equation. However, we still need to get it in terms of the evolution variable $\tilde{\tau} = \alpha^2 \sqrt{\gamma} T^{00} - \rho_*$. To do so, we can add the fluid density evolution equation to the left-hand side. We also define the source term
+We have finally arrived at the evolution equation. However, we still need to get it in terms of the evolution variable $\tilde{\tau} = \alpha^2 \sqrt{\gamma} T^{00} - \tilde{D}$. To do so, we can add the fluid density evolution equation to the left-hand side. We also define the source term
 
 $$
 s = \alpha\sqrt{\gamma} \left[ \left( T^{00} \beta^i \beta^j + 2T^{0i}\beta^j + T^{ij} \right) K\_{ij} - \left( T^{00} \beta^i + T^{0i} \right)\partial\_i \alpha \right]
