@@ -2,6 +2,8 @@
 
 * [Citation Guide](https://github.com/GRHayL/GRHayL/wiki/Citation-and-License-Guide)
 
+* [Derivation of the GRMHD Evolution Equations](Derivation-of-the-GRMHD-Evolution-Equations)
+
 * [GRHayL Structures](GRHayL-Structures)
 
 * [GRHayL_Core](https://github.com/GRHayL/GRHayL/wiki/GRHayL_Core-Guide)
