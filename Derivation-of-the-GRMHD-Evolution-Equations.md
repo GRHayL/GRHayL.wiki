@@ -5,13 +5,16 @@
 2. [Deriving the stress-energy tensor](#deriving-the-stress-energy-tensor)
    1. [Solving for term 1](#solving-for-f_alphabetafalphabeta)
    2. [Solving for term 2](#solving-for-fmulambdafnu_--lambda)
-   3. [Finishing Touches](#finishing-touches)
+   3. [Finishing touches](#finishing-touches)
 3. [Evolution equations for the conservative variables](#evolution-equations-for-the-conservative-variables)
-   1. [Evolution Equation for the Fluid Density](#evolution-equation-for-the-fluid-density)
-   2. [Evolution Equation for Momentum Density Variable](#evolution-equation-for-momentum-density-variable)
-   3. [Evolution Equation for Energy Density Variable](#evolution-equation-for-energy-density-variable)
-   4. [Evolution Equation for the Magnetic Field](#evolution-equation-for-the-magnetic-field)
-   5. [Summary of the Conservative Variable Evolution Equations]()
+   1. [Evolution equation for the fluid density](#evolution-equation-for-the-fluid-density)
+   2. [Evolution equation for momentum density variable](#evolution-equation-for-momentum-density-variable)
+   3. [Evolution equation for energy density variable](#evolution-equation-for-energy-density-variable)
+   4. [Evolution equation for the magnetic field](#evolution-equation-for-the-magnetic-field)
+   5. [Summary of the conservative variable evolution equations](#summary-of-the-conservative-variable-evolution-equations)
+4. [Appendices](#appendices)
+   1. [Levi-Civita contractions](#levi-civita-contractions)
+   2. [Extrinsic curvature identities](#extrinsic-curvature-identities)
 
 ************************************************************************
 
@@ -618,7 +621,7 @@ $$
 
 ************************************************************************
 
-# Appendix
+# Appendices
 
 ## Levi-Civita Contractions
 
@@ -626,7 +629,7 @@ In order to simplify the various combinations of $F^{\mu\nu}$, contractions of t
 
 $$
 \begin{aligned}
-\epsilon^{\alpha\beta\sigma\mu} \epsilon\_{\alpha\beta\gamma\delta} &= -\delta^{\beta\sigma\mu}\_{\ \ \ {\beta\sigma\nu}\beta\gamma\delta} \\
+\epsilon^{\alpha\beta\sigma\mu} \epsilon\_{\alpha\beta\gamma\delta} &= -\delta^{\beta\sigma\mu}\_{\ \ \ \ \ \ \ \ \ \beta\gamma\delta} \\
 &= -\delta^\beta_\beta \delta^{\sigma\mu}\_{\gamma\delta} + \delta^\beta\_\gamma \delta^{\sigma\mu}\_{\beta\delta} - \delta^\beta\_\delta \delta^{\sigma\mu}\_{\beta\gamma} \\
 &= -4 \left(\delta^\sigma\_\gamma \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\gamma\right) + \delta^\beta\_\gamma \left(\delta^\sigma\_\beta \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\beta\right) - \delta^\beta\_\delta \left(\delta^\sigma\_\beta \delta^\mu\_\gamma - \delta^\sigma\_\gamma \delta^\mu\_\beta\right) \\
 &= -4 \left(\delta^\sigma\_\gamma \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\gamma\right) + 2\left(\delta^\sigma\_\gamma \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\gamma\right) \\
@@ -649,5 +652,39 @@ $$
 
 ## Extrinsic Curvature Identities
 
+The source term of the energy equation involves the extrinsic curvature. Defined in terms of the 3+1 formalism quantities, the extrinsic curvature is
 
+$$
+\begin{aligned}
+K\_{ij} &= -\frac{1}{2\alpha}\left( \partial\_t \gamma\_{ij} - \nabla\_i\beta\_j - \nabla\_j\beta\_i \right) \\
+&= -\frac{1}{2\alpha}\left( \partial\_t \gamma\_{ij} - \partial\_i\beta\_j - \partial\_j\beta\_i + 2\Gamma^k\_{ij}\beta\_k \right)
+\end{aligned}
+$$
 
+As for how the extrinsic curvature enters into the energy equations, it involves several relations between it and the other quantities which we must show. First, consider the contraction of the Christoffel symbol with $\beta^i \beta^j$:
+
+$$
+\begin{aligned}
+\beta^j \Gamma^k\_{ij}\beta\_k &= \beta^j \beta^k \left( \gamma\_{k i,j} + \gamma\_{k j,i} - \gamma\_{i j,k} \right) \\
+&= \beta^j \beta^k \gamma\_{k j,i} \\
+&= \alpha^2 \left( \gamma^{jk} - g^{jk} \right) \gamma\_{k j,i} \\
+&\propto \gamma^{jk}\partial\_i \gamma\_{k j} - g\_{jk} \partial\_i \gamma^{k j} \\
+&\propto \gamma^{jk}\partial\_i \gamma\_{k j} - \gamma\_{jk} \partial\_i \gamma^{k j} \\
+&\propto \gamma^{jk} \partial\_i \gamma\_{k j} - \gamma^{jk} \partial\_i \gamma\_{k j} \\
+&= 0
+\end{aligned}
+$$
+
+The change $g_{jk}\rightarrow\gamma_{jk}$ is allowed because the 3-metric is identical to the 4-metric with only spatial indices. We can use this to find a relationship between the partial derivative of $\beta_j$ and the extrinsic curvature:
+
+$$
+\begin{aligned}
+\beta^i \beta^j \partial\_i \beta\_j &= \beta^i \beta^j \left( 2\alpha K\_{ij} + \partial\_t \gamma\_{ij} - \partial\_j\beta\_i + 2\Gamma^k\_{ij}\beta\_k \right) \\
+&= \beta^i \beta^j \left( 2\alpha K\_{ij} + \partial\_t \gamma\_{ij} - \partial\_i\beta\_j + 2\Gamma^k\_{ij}\beta\_k \right) \\
+&= \beta^i \beta^j \left( 2\alpha K\_{ij} + \partial\_t \gamma\_{ij} \right) - \beta^i \beta^j\partial\_i\beta\_j \\
+&= \beta^i \beta^j \left( \alpha K\_{ij} + \frac{1}{2}\partial\_t \gamma\_{ij} \right) \\
+&= \beta^i \beta^j \alpha K\_{ij}
+\end{aligned}
+$$
+
+where in the second step we use the symmetry of $\beta^i \beta^j$. The final step uses the same trick as with $\beta^j \Gamma^k_{ij}\beta_k$, just with the derivative being $\partial_t$ instead of $\partial_i$.
