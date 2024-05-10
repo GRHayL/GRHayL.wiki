@@ -11,6 +11,7 @@
    2. [Evolution Equation for Momentum Density Variable](#evolution-equation-for-momentum-density-variable)
    3. [Evolution Equation for Energy Density Variable](#evolution-equation-for-energy-density-variable)
    4. [Evolution Equation for the Magnetic Field](#evolution-equation-for-the-magnetic-field)
+   5. [Summary of the Conservative Variable Evolution Equations]()
 
 ************************************************************************
 
@@ -495,16 +496,19 @@ By exploiting the symmetries of the Levi-Civita tensor,
 
 $$
 \begin{aligned}
-0 &= 2\nabla\_\lambda F^{*\alpha\lambda} + 2\epsilon^{\alpha\mu\nu\lambda} \nabla\_\mu F\_{\nu\lambda} + 2\epsilon^{\alpha\nu\lambda\mu} \nabla\_\nu F\_{\lambda\mu} + \epsilon^{\alpha\lambda\nu\mu}\nabla\_\lambda F\_{\nu\mu} \\
+0 &= 2\nabla\_\lambda F^{\*\alpha\lambda} + 2\epsilon^{\alpha\mu\nu\lambda} \nabla\_\mu F\_{\nu\lambda} + 2\epsilon^{\alpha\nu\lambda\mu} \nabla\_\nu F\_{\lambda\mu} + \epsilon^{\alpha\lambda\nu\mu}\nabla\_\lambda F\_{\nu\mu} \\
+&= 2\nabla\_\lambda F^{\*\alpha\lambda} + 4\nabla\_\mu F^{\*\alpha\mu} + 4\nabla\_\nu F^{\*\alpha\nu} + 2\nabla\_\lambda F^{\*\alpha\lambda} \\
+&= 12\nabla\_\lambda F^{\*\alpha\lambda} \\
+&= \nabla\_\lambda F^{\*\alpha\lambda} \\
+&= \partial\_\lambda F^{\*\alpha\lambda} + \Gamma^\alpha\_{\beta\lambda} F^{\*\beta\lambda} + \Gamma^\lambda\_{\beta\lambda} F^{\*\alpha\beta} \\
+&= \frac{1}{\sqrt{-g}}\partial\_\lambda \left(\sqrt{-g} F^{\*\alpha\lambda}\right)
 \end{aligned}
 $$
 
-where the first $\Gamma$ term disappears because it is summing over the multiplication of symmetric and anti-symmetric objects.
-
-We can now find the magnetic equations from this. Taking the time component simply gives us the no-monopole constraint. To see this, we need to first consider the individual components of the dual. By the definition of $B$,
+where the first $\Gamma$ term disappears because it is summing over the multiplication of symmetric and anti-symmetric objects. We can now find the magnetic equations from this. Taking the time component simply gives us the no-monopole constraint. To see this, we need to first consider the individual components of the dual. Recall that we defined $B$ to be
 
 $$
-B^\mu = \frac{1}{2} \epsilon^{\mu\nu\beta\alpha}n\_\nu F\_{\alpha\beta} = n\_\nu F^{*\nu\mu}
+B^\mu = \frac{1}{2\sqrt{4\pi}} \epsilon^{\mu\nu\beta\alpha}n\_\nu F\_{\alpha\beta} = \frac{1}{\sqrt{4\pi}} n\_\nu F^{*\nu\mu}
 $$
 
 Since $B$ for the normal observer is purely spatial ($B^\mu n_\mu=0$), this implies that $F^{*00}=0$. Then, the time component of the magnetic equations is
@@ -513,8 +517,8 @@ $$
 \begin{aligned}
 0 &= \frac{1}{\sqrt{-g}}\partial\_\lambda \left(\sqrt{-g} F^{*0\lambda}\right) \\
 &= \partial\_i \left(\alpha\sqrt{\gamma} F^{*0i}\right) \\
-&= \partial\_i \left(\alpha\sqrt{\gamma} \frac{B^i}{\alpha}\right) \\
-0 &= \partial\_i \left(\tilde{B}^i \right)
+&= \partial\_i \left( \alpha\sqrt{\gamma} \frac{B^i}{\alpha}\right) \\
+&= \partial\_i \left(\tilde{B}^i \right)
 \end{aligned}
 $$
 
@@ -522,7 +526,7 @@ Before examining the spatial components of Maxwell's equations, we will do some 
 
 $$
 \begin{aligned}
-F^{\mu\nu} &= u^\mu E^\nu - u^\nu E^\mu + u\_\gamma \epsilon^{\gamma\mu\nu\delta} B\_{\delta} \\
+\frac{1}{\sqrt{4\pi}} F^{\mu\nu} &= u^\mu E^\nu - u^\nu E^\mu + u\_\gamma \epsilon^{\gamma\mu\nu\delta} B\_{\delta} \\
 &= u\_\gamma \epsilon^{\gamma\mu\nu\delta} B\_{\delta}
 \end{aligned}
 $$
@@ -531,7 +535,7 @@ Then, the dual is
 
 $$
 \begin{aligned}
-F^{*\mu\nu} &= \frac{1}{2} \epsilon^{\mu\nu\alpha\beta} F\_{\alpha\beta} \\
+\frac{1}{\sqrt{4\pi}} F^{*\mu\nu} &= \frac{1}{2\sqrt{4\pi}} \epsilon^{\mu\nu\alpha\beta} F\_{\alpha\beta} \\
 &= \frac{1}{2} \epsilon^{\mu\nu\alpha\beta} u^\gamma \epsilon\_{\gamma\alpha\beta\delta} B^{\delta} \\
 &= \frac{1}{2} \epsilon^{\alpha\beta\mu\nu}\epsilon\_{\alpha\beta\gamma\delta} u^\gamma  B^{\delta} \\
 &= \left( \delta^\mu\_\delta \delta^\nu\_\gamma - \delta^\mu\_\gamma \delta^\nu\_\delta \right) u^\gamma  B^{\delta} \\
@@ -558,7 +562,7 @@ where we have used the orthogonality relation $u_\nu B^\nu_{(u)}=0$. Projecting 
 
 $$
 \begin{aligned}
-P^\mu\_\nu B^\nu &= P^\mu\_\nu n\_\alpha F^{*\alpha\nu} \\
+P^\mu\_\nu B^\nu &= \frac{1}{\sqrt{4\pi}} P^\mu\_\nu n\_\alpha F^{*\alpha\nu} \\
 &= P^\mu\_\nu n\_\alpha \left( u^\nu  B^{\alpha}\_{(u)} - u^\alpha  B^{\nu}\_{(u)} \right) \\
 &= n\_\alpha \left( \delta^\mu\_\nu + u^\mu u\_\nu \right) \left( u^\nu  B^{\alpha}\_{(u)} - u^\alpha  B^{\nu}\_{(u)} \right) \\
 &= n\_\alpha \left( u^\mu  B^{\alpha}\_{(u)} +  u^\mu u\_\nu u^\nu  B^{\alpha}\_{(u)} - u^\alpha  B^{\mu}\_{(u)} - u^\mu u\_\nu u^\alpha  B^{\nu}\_{(u)} \right) \\
@@ -593,12 +597,57 @@ $$
 
 ************************************************************************
 
+## Summary of the Conservative Variable Evolution Equations
 
+In the previous sections, we have derived the evolution equations for the conservative variables \mathbf{C}. To summarize, these are
+
+$$
+\begin{aligned}
+\partial\_t \tilde{D} + \partial\_i \left(\tilde{D} v^i \right) &= 0 \\
+\partial\_t \tilde{\tau} + \partial\_i \left(\alpha^2\sqrt{\gamma} T^{0i} - \tilde{D} v^i \right) &= s \\
+\partial\_t \tilde{S}\_i + \partial\_j \left(\alpha\sqrt{\gamma} T\_i^j \right) &= \frac{\alpha\sqrt{\gamma}}{2} T^{\beta\nu}g\_{\beta\nu,i} \\
+\partial\_t \tilde{B}^i  + \partial\_j \left(v^j \tilde{B}^i - v^i \tilde{B}^j \right) &= 0
+\end{aligned}
+$$
+
+where
+
+$$
+s = \alpha\sqrt{\gamma} \left[ \left( T^{00} \beta^i \beta^j + 2T^{0i}\beta^j + T^{ij} \right) K\_{ij} - \left( T^{00} \beta^i + T^{0i} \right)\partial\_i \alpha \right]
+$$
 
 ************************************************************************
 
+# Appendix
 
+## Levi-Civita Contractions
+
+In order to simplify the various combinations of $F^{\mu\nu}$, contractions of the Levi-Civita tensor are required. First, summing over the first indices of two such tensors yields
+
+$$
+\begin{aligned}
+\epsilon^{\alpha\beta\sigma\mu} \epsilon\_{\alpha\beta\gamma\delta} &= -\delta^{\beta\sigma\mu}\_{\ \ \ {\beta\sigma\nu}\beta\gamma\delta} \\
+&= -\delta^\beta_\beta \delta^{\sigma\mu}\_{\gamma\delta} + \delta^\beta\_\gamma \delta^{\sigma\mu}\_{\beta\delta} - \delta^\beta\_\delta \delta^{\sigma\mu}\_{\beta\gamma} \\
+&= -4 \left(\delta^\sigma\_\gamma \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\gamma\right) + \delta^\beta\_\gamma \left(\delta^\sigma\_\beta \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\beta\right) - \delta^\beta\_\delta \left(\delta^\sigma\_\beta \delta^\mu\_\gamma - \delta^\sigma\_\gamma \delta^\mu\_\beta\right) \\
+&= -4 \left(\delta^\sigma\_\gamma \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\gamma\right) + 2\left(\delta^\sigma\_\gamma \delta^\mu\_\delta - \delta^\sigma\_\delta \delta^\mu\_\gamma\right) \\
+&= 2\left(\delta^\sigma\_\delta \delta^\mu\_\gamma - \delta^\sigma\_\gamma \delta^\mu\_\delta\right)
+\end{aligned}
+$$
+
+Second, summing over the third index (with all other components raised) yields
+
+$$
+\begin{aligned}
+\epsilon^{\gamma\mu\lambda\delta} \epsilon^{\alpha\nu\ \ \ \beta}\_{\ \ \ \ \ \ \lambda} &= g^{\alpha\tau}g^{\nu\phi}g^{\beta\theta} \epsilon^{\gamma\mu\lambda\delta} \epsilon\_{\tau\phi\lambda\theta} \\
+&= -g^{\alpha\tau} g^{\nu\phi} g^{\beta\theta} \delta^{\gamma\mu\delta}\_{\tau\phi\theta} \\
+&= -g^{\alpha\tau} g^{\nu\phi} g^{\beta\theta} \left( \delta^\gamma\_\tau\delta^{\mu\delta}\_{\phi\theta} - \delta^\gamma\_\phi \delta^{\mu\delta}\_{\tau\theta} + \delta^\gamma\_\theta \delta^{\mu\delta}\_{\tau\phi} \right) \\
+&= -g^{\alpha\tau}g^{\nu\phi}g^{\beta\theta} \left( \delta^\gamma\_\tau (\delta^\mu\_\phi \delta^\delta\_\theta - \delta^\mu\_\theta \delta^\delta_\phi) - \delta^\gamma\_\phi (\delta^\mu\_\tau \delta^\delta\_\theta - \delta^\mu\_\theta \delta^\delta\_\tau) + \delta^\gamma\_\theta (\delta^\mu\_\tau \delta^\delta\_\phi - \delta^\mu\_\phi \delta^\delta\_\tau) \right) \\
+\end{aligned}
+$$
 
 ************************************************************************
+
+## Extrinsic Curvature Identities
+
 
 
