@@ -10,6 +10,7 @@
    1. [Evolution Equation for the Fluid Density](#evolution-equation-for-the-fluid-density)
    2. [Evolution Equation for Momentum Density Variable](#evolution-equation-for-momentum-density-variable)
    3. [Evolution Equation for Energy Density Variable](#evolution-equation-for-energy-density-variable)
+   4. [Evolution Equation for the Magnetic Field](#evolution-equation-for-the-magnetic-field)
 
 ************************************************************************
 
@@ -463,7 +464,132 @@ $$
 
 ************************************************************************
 
+## Evolution Equation for the Magnetic Field
 
+For evolution of magnetic fields, we elect to evolve the magnetic vector potential $A_i$ instead of directly evolving $B^i$. This ensures that the constraints are always satisfied (i.e. numerical errors will not introduce magnetic monopoles). While unimportant for this derivation, using a vector potential which is on a staggered grid with respect to the hydrodynamic variables is vital for preserving the numerical accuracy on mesh boundaries in a mesh refinement scheme (fixed or adaptive). Cell-centered $A_i$ evolution can still violate the constraint equations around mesh boundaries if $A_i$ is not edge-centered instead of cell-centered.
+
+To find a convenient start for the derivation, I find the dual of Maxwell's equation. Recall that the dual of the Faraday tensor is
+
+$$
+F^{*\mu\nu} = \frac{1}{2} \epsilon^{\mu\nu\alpha\beta}F\_{\alpha\beta}
+$$
+
+Also, since the covariant derivative of the metric is 0,
+
+$$
+\epsilon^{\alpha\lambda\mu\nu} F\_{\mu\nu;\lambda} = \nabla\_\lambda \left(\epsilon^{\alpha\lambda\mu\nu} F\_{\mu\nu}\right) = 2\nabla\_\lambda F^{*\alpha\lambda}
+$$
+
+Therefore, Maxwell's equation becomes
+
+$$
+\begin{aligned}
+0 &= \epsilon^{\alpha\lambda\mu\nu} F\_{[\mu\nu;\lambda]} \\
+&= \epsilon^{\alpha\lambda\mu\nu} \left( F\_{\mu\nu;\lambda} - F\_{\lambda\nu;\mu} + F\_{\nu\lambda;\mu} - F\_{\mu\lambda;\nu} + F\_{\lambda\mu;\nu} - F\_{\nu\mu;\lambda} \right) \\
+&= \epsilon^{\alpha\lambda\mu\nu}F\_{\mu\nu;\lambda} + \epsilon^{\alpha\lambda\mu\nu} \nabla\_\mu \left( F\_{\nu\lambda} - F\_{\lambda\nu} \right) + \epsilon^{\alpha\lambda\mu\nu} \nabla\_\nu \left( F\_{\lambda\mu} - F\_{\mu\lambda}\right) - \epsilon^{\alpha\lambda\mu\nu}\nabla\_\lambda F\_{\nu\mu} \\
+&= 2\nabla\_\lambda F^{*\alpha\lambda} + 2\epsilon^{\alpha\lambda\mu\nu} \nabla\_\mu F\_{\nu\lambda} + 2\epsilon^{\alpha\lambda\mu\nu} \nabla\_\nu F\_{\lambda\mu} - \epsilon^{\alpha\lambda\mu\nu}\nabla\_\lambda F\_{\nu\mu}
+\end{aligned}
+$$
+
+By exploiting the symmetries of the Levi-Civita tensor,
+
+$$
+\begin{aligned}
+0 &= 2\nabla\_\lambda F^{*\alpha\lambda} + 2\epsilon^{\alpha\mu\nu\lambda} \nabla\_\mu F\_{\nu\lambda} + 2\epsilon^{\alpha\nu\lambda\mu} \nabla\_\nu F\_{\lambda\mu} + \epsilon^{\alpha\lambda\nu\mu}\nabla\_\lambda F\_{\nu\mu} \\
+\end{aligned}
+$$
+
+where the first $\Gamma$ term disappears because it is summing over the multiplication of symmetric and anti-symmetric objects.
+
+We can now find the magnetic equations from this. Taking the time component simply gives us the no-monopole constraint. To see this, we need to first consider the individual components of the dual. By the definition of $B$,
+
+$$
+B^\mu = \frac{1}{2} \epsilon^{\mu\nu\beta\alpha}n\_\nu F\_{\alpha\beta} = n\_\nu F^{*\nu\mu}
+$$
+
+Since $B$ for the normal observer is purely spatial ($B^\mu n_\mu=0$), this implies that $F^{*00}=0$. Then, the time component of the magnetic equations is
+
+$$
+\begin{aligned}
+0 &= \frac{1}{\sqrt{-g}}\partial\_\lambda \left(\sqrt{-g} F^{*0\lambda}\right) \\
+&= \partial\_i \left(\alpha\sqrt{\gamma} F^{*0i}\right) \\
+&= \partial\_i \left(\alpha\sqrt{\gamma} \frac{B^i}{\alpha}\right) \\
+0 &= \partial\_i \left(\tilde{B}^i \right)
+\end{aligned}
+$$
+
+Before examining the spatial components of Maxwell's equations, we will do some preliminary work to make our lives easier later. In the co-moving frame,
+
+$$
+\begin{aligned}
+F^{\mu\nu} &= u^\mu E^\nu - u^\nu E^\mu + u\_\gamma \epsilon^{\gamma\mu\nu\delta} B\_{\delta} \\
+&= u\_\gamma \epsilon^{\gamma\mu\nu\delta} B\_{\delta}
+\end{aligned}
+$$
+
+Then, the dual is
+
+$$
+\begin{aligned}
+F^{*\mu\nu} &= \frac{1}{2} \epsilon^{\mu\nu\alpha\beta} F\_{\alpha\beta} \\
+&= \frac{1}{2} \epsilon^{\mu\nu\alpha\beta} u^\gamma \epsilon\_{\gamma\alpha\beta\delta} B^{\delta} \\
+&= \frac{1}{2} \epsilon^{\alpha\beta\mu\nu}\epsilon\_{\alpha\beta\gamma\delta} u^\gamma  B^{\delta} \\
+&= \left( \delta^\mu\_\delta \delta^\nu\_\gamma - \delta^\mu\_\gamma \delta^\nu\_\delta \right) u^\gamma  B^{\delta} \\
+&= u^\nu  B^{\mu} - u^\mu  B^{\nu}
+\end{aligned}
+$$
+
+where we have again used the Levi-Civita identity from [Appendix A](#levi_civita). Next, we need to find a relationship between the magnetic field of the normal observer and the co-moving observer. For clarity, let the co-moving magnetic field be $B^\mu_{(u)}$ and the normal magnetic field be $B^\mu$. Then, we can define a projection operator
+
+$$
+P^{\mu\nu} = g^{\mu\nu} + u^\mu u^\nu
+$$
+
+Naturally, the projection of the co-moving magnetic field should simply project back into the same field:
+
+$$
+\begin{aligned}
+P^\mu\_\nu B^\nu\_{(u)} &= \left( \delta^\mu\_\nu + u^\mu u\_\nu \right)B^\nu\_{(u)} \\
+&= B^\mu\_{(u)}
+\end{aligned}
+$$
+
+where we have used the orthogonality relation $u_\nu B^\nu_{(u)}=0$. Projecting the normal observer's magnetic field,
+
+$$
+\begin{aligned}
+P^\mu\_\nu B^\nu &= P^\mu\_\nu n\_\alpha F^{*\alpha\nu} \\
+&= P^\mu\_\nu n\_\alpha \left( u^\nu  B^{\alpha}\_{(u)} - u^\alpha  B^{\nu}\_{(u)} \right) \\
+&= n\_\alpha \left( \delta^\mu\_\nu + u^\mu u\_\nu \right) \left( u^\nu  B^{\alpha}\_{(u)} - u^\alpha  B^{\nu}\_{(u)} \right) \\
+&= n\_\alpha \left( u^\mu  B^{\alpha}\_{(u)} +  u^\mu u\_\nu u^\nu  B^{\alpha}\_{(u)} - u^\alpha  B^{\mu}\_{(u)} - u^\mu u\_\nu u^\alpha  B^{\nu}\_{(u)} \right) \\
+&= n\_\alpha u^\mu B^{\alpha}\_{(u)} \left( 1 + u\_\nu u^\nu \right) - n\_\alpha u^\alpha \left( B^{\mu}\_{(u)} + u^\mu u\_\nu B^{\nu}\_{(u)} \right) \\
+&= - \alpha u^0 B^{\mu}\_{(u)} \\
+\Rightarrow B^{\mu}\_{(u)} &= \frac{B^\mu + u^\mu u\_\nu B^\nu}{\alpha u^0}
+\end{aligned}
+$$
+
+Since we will only need the spatial component for our purposes,
+
+$$
+\begin{aligned}
+B^{i}\_{(u)} &= \frac{B^i + u^i u\_\nu B^\nu}{\alpha u^0} \\
+&= \frac{B^i + u^i u\_j B^j}{\alpha u^0} \\
+&= \frac{B^i}{\alpha u^0} + \frac{v^i u\_j B^j}{\alpha}
+\end{aligned}
+$$
+
+where $v^i$ is the conservative variable $u^i/u^0$. Finally, the spatial components of the dual of Maxwell's equations gives the induction equation for the magnetic field:
+
+$$
+\begin{aligned}
+0 &= \frac{1}{\sqrt{-g}}\partial\_\nu \left(\sqrt{-g} F^{*i \nu}\right) \\
+0 &= \partial\_t \left(\alpha\sqrt{\gamma} F^{*i 0}\right) + \partial\_j \left(\alpha\sqrt{\gamma} F^{*i j}\right) \\
+0 &= \partial\_t \left(\sqrt{\gamma} B^i \right) + \partial\_j \left(\alpha\sqrt{\gamma} \left[ u^j B^i\_{(u)} - u^i B^j\_{(u)} \right] \right) \\
+0 &= \partial\_t \tilde{B}^i + \partial\_j \left(\alpha\sqrt{\gamma} \left[ u^j \left( \frac{B^i}{\alpha u^0} + \frac{v^i u\_k B^k}{\alpha} \right) - u^i \left( \frac{B^j}{\alpha u^0} + \frac{v^j u\_k B^k}{\alpha} \right) \right] \right) \\
+0 &= \partial\_t \tilde{B}^i  + \partial\_j \left(v^j \tilde{B}^i - v^i \tilde{B}^j + \frac{\sqrt{\gamma}}{u^0}\left[ u^j u^i u\_k B^k - u^i u^j u\_k B^k \right] \right) \\
+0 &= \partial\_t \tilde{B}^i  + \partial\_j \left(v^j \tilde{B}^i - v^i \tilde{B}^j \right)
+\end{aligned}
+$$
 
 ************************************************************************
 
