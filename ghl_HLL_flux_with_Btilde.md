@@ -1,21 +1,21 @@
-# ghl_HLL_2D_flux_with_Btilde
+# ghl_HLL_flux_with_Btilde
 
 ```c
-double ghl_HLL_2D_flux_with_Btilde(
-      const HLL_2D_vars *restrict vars)
+double ghl_HLL_flux_with_Btilde(
+      const ghl_HLL_vars *restrict vars)
 ```
 
 ## Input Arguments:
 - vars
-  - Type: `ghl_HLL_2D_vars`*
-  - Description: A pointer to a [[ghl_HLL_2D_vars]] struct. This contains the reconstructed values for the velocities, $\tilde{B}$ field, and characteristic speeds.
+  - Type: `ghl_HLL_vars`*
+  - Description: A pointer to a [[ghl_HLL_vars]] struct. This contains the reconstructed values for the velocities, $\tilde{B}$ field, and characteristic speeds.
 
 ## Returns `double`
 - $A_i$ RHS from fluxes
 
 # Function Description
 
-The `ghl_HLL_2D_flux_with_Btilde` function computes the right-hand side for a single direction of $A_i$ using the densitized magnetic field $\tilde{B}$. The specific direction $i$ is based on the data in [[ghl_HLL_2D_vars]].
+The `ghl_HLL_flux_with_Btilde` function computes the right-hand side for a single direction of $A_i$ using the densitized magnetic field $\tilde{B}$. The specific direction $i$ is based on the data in [[ghl_HLL_vars]].
 
 Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term. In this case,
 
@@ -42,3 +42,5 @@ That is to say, all the "1" variables are the $x$ components, and the "2" variab
 |         x         | y, z | z | y |
 |         y         | z, x | x | z |
 |         z         | x, y | y | x |
+
+The full RHS expression is given in the description for [[ghl_HLL_flux_with_B]] and is not duplicated here. The only difference is that the explicit $\psi^6$ terms in those equations are absorbed into $\tilde{B}$, simplifying the equations.
