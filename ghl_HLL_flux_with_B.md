@@ -1,18 +1,18 @@
-# ghl_HLL_2D_flux_with_B
+# ghl_HLL_flux_with_B
 
 ```c
-double ghl_HLL_2D_flux_with_B(
+double ghl_HLL_flux_with_B(
       const double psi6,
-      const HLL_2D_vars *restrict vars)
+      const ghl_HLL_vars *restrict vars)
 ```
 
 ## Input Arguments:
 - psi6
   - Type: double
   - Description: The spacetime quantity $\psi^6 = \sqrt{\gamma}$ at the gridpoint of $A_i$
-- HLL_input_vars
-  - Type: `ghl_HLL_2D_vars`*
-  - Description: A pointer to a [[ghl_HLL_2D_vars]] struct. This contains the reconstructed values for the velocities, $B$ field, and characteristic speeds.
+- vars
+  - Type: `ghl_HLL_vars`*
+  - Description: A pointer to a [[ghl_HLL_vars]] struct. This contains the reconstructed values for the velocities, $B$ field, and characteristic speeds.
 
 ## Returns `double`
 - $A_i$ RHS from fluxes
