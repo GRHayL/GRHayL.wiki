@@ -72,7 +72,7 @@ The number subscripts represent spatial coordinates ${x,y,z}$, which for the cha
 
 The $R$ and $L$ superscripts refer to the right/left reconstructed values for an edge. As discussed before, the velocities have to be reconstructed twice, and so we have to list the superscript for each reconstruction. This is used to compute $E$, leading the the notation in the equation above.
 
-Recall from the [gem guide](https://github.com/GRHayL/GRHayL/wiki/Induction-Gem-Guide) that $A_i$ is densitized. Due to this, the equation is multiplied by a factor of $\sqrt{gamma}$ to convert $B^i$ to $\tilde{B}^i$. Additionally, we know that e.g.
+Recall from the [gem guide](https://github.com/GRHayL/GRHayL/wiki/Induction-Gem-Guide) that $A_i$ is densitized. Due to this, the equation is multiplied by a factor of $\sqrt{\gamma}$ to convert $B^i$ to $\tilde{B}^i$. Additionally, we know that e.g.
 
 $$
 E^{LR}\_3 = - \left( v^1\_{LR} B^2\_R - v^2\_{LR} B^1\_R \right)
