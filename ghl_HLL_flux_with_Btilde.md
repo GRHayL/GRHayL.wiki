@@ -43,4 +43,4 @@ That is to say, all the "1" variables are the $x$ components, and the "2" variab
 |         y         | z, x | x | z |
 |         z         | x, y | y | x |
 
-The full RHS expression is given in the description for [[ghl_HLL_flux_with_B]] and is not duplicated here. The only difference is that the explicit $\psi^6$ terms in those equations are absorbed into $\tilde{B}$, simplifying the equations.
+The full RHS expression is given in the description for [[ghl_HLL_flux_with_B]] and is not duplicated here. The only difference is that the explicit $\psi^6$ terms in those equations are absorbed into $\tilde{B}^i$, simplifying the equations.
