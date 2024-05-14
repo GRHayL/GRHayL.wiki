@@ -27,7 +27,7 @@ Returns value of the limited slope at point $i$.
 
 # Function Description
 
-The `ghl_slope_limit` function computes the derivative at a point while limiting the slope by comparing the first and second order derivatives. The core algorithm is quite simple, though we expand it here for more detailed explanations. We first compute the first order derivative
+The `ghl_slope_limit` function computes the derivative at a point while limiting the slope by comparing the first and second order derivatives. The core algorithm is quite simple, though we expand it here for more detailed explanations. This method comes from equation 60 of [Martı́ and Müller](https://www.sciencedirect.com/science/article/pii/S0021999196900017). We first compute the first order derivative
 
 $$
 \begin{aligned}
