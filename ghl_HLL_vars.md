@@ -1,4 +1,4 @@
-# ghl_HLL_2D_vars
+# ghl_HLL_vars
 
 ```c
 typedef struct ghl_HLL_2D_vars {
@@ -8,7 +8,7 @@ typedef struct ghl_HLL_2D_vars {
   double c2_min, c2_max;
   double v1rr, v1rl, v1lr, v1ll;
   double v2rr, v2rl, v2lr, v2ll;
-} ghl_HLL_2D_vars;
+} ghl_HLL_vars;
 ```
 
 ## Notes
