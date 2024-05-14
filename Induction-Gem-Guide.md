@@ -4,6 +4,20 @@ Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
 
 The `Induction` gem provides several functions assist with computing the right-hand sides (RHS) for the induction equation. These functions are split between those which are naturally computed in a single direction (flux contributions to $A_i^\mathrm{RHS}$) and those which are direction-independent ($\tilde{\Phi}^\mathrm{RHS}$ and gauge contributions to $A_i^\mathrm{RHS}$). The flux terms require characteristic speeds, which can be computed using functions from the [Flux_Source](Flux_Source-Gem-Guide) gem.
 
+The induction equation is given in terms of the vector potential as
+
+$$
+\partial\_t A\_i = \epsilon\_{ijk} v^j \tilde{B^k} - \partial\_i \left( \alpha\Phi - \beta^j A_j \right)
+$$
+
+where $\Phi$ is the magnetic scalar potential, $\epsilon\_{ijk}$ is the standard permutation symbol, and
+
+$$
+\tilde{B^i} = \sqrt{\gamma} B^i
+$$
+
+is the densitized magnetic field. As seen, this is technically the densitized vector potential, so computing $B^i$ from $A_i$ requires dividing by $\sqrt{\gamma}$.
+
 For a full list of provided functions, see the [Induction Function Directory](Induction-Function-Directory).
 
 # General Design
