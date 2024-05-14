@@ -19,7 +19,7 @@ double ghl_HLL_flux_with_B(
 
 # Function Description
 
-The `ghl_HLL_2D_flux_with_B` function computes the right-hand side for a single direction of $A_i$ using the undensitized magnetic field $B$. The specific direction $i$ is based on the data in [[ghl_HLL_2D_vars]]. 
+The `ghl_HLL_2D_flux_with_B` function computes the right-hand side for a single direction of $A_i$ using the undensitized magnetic field $B$. The specific direction $i$ is based on the data in [[ghl_HLL_vars]]. 
 
 Since filling this struct is less trivial than for most functions, we give a specific example assuming that we are calculating the $A_z$ term. In this case,
 
