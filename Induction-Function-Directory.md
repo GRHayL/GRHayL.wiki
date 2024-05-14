@@ -1,6 +1,6 @@
 ## RHS functions
-* [[ghl_HLL_2D_flux_with_B]]
-* [[ghl_HLL_2D_flux_with_Btilde]]
+* [[ghl_HLL_flux_with_B]]
+* [[ghl_HLL_flux_with_Btilde]]
 * [[ghl_calculate_phitilde_rhs]]
 
 ## Interpolators
