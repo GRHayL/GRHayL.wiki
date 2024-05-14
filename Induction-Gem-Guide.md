@@ -16,7 +16,7 @@ $$
 \tilde{B^i} = \sqrt{\gamma} B^i
 $$
 
-is the densitized magnetic field. As seen, this is technically the densitized vector potential, so computing $B^i$ from $A_i$ requires dividing by $\sqrt{\gamma}$.
+is the densitized magnetic field. As seen, this vector potential is the one associated with $\tilde{B}^i$, so computing $B^i$ from $A_i$ requires dividing by $\sqrt{\gamma}$.
 
 For a full list of provided functions, see the [Induction Function Directory](Induction-Function-Directory).
 
