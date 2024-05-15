@@ -63,3 +63,5 @@ $$
           \frac{1}{2\Delta x^1} \left( -\beta^1\_{(i+2,j,k)}\tilde{\Phi}\_{(i+2,j,k)} + 4\beta^1\_{(i+1,j,k)}\tilde{\Phi}\_{(i+1,j,k)} - 3\beta^1\_{(i,j,k)}\tilde{\Phi}\_{(i,j,k)} \right) \ , & \beta^1\_{(i,j,k)} \ge 0
        \end{cases}
 $$
+
+The final term arises from the generalized Lorenz gauge, and can be directly computed without any stencils. The quantity $\lambda$ is the input quantity `Lorenz_damping_factor`. To ensure consistency within the code, we recommend using the stored value within an instance of the [[ghl_parameters]] struct.
