@@ -4,19 +4,22 @@ Authors: Samuel Cupp, Leo Werneck, Terrence Pierre Jacques, and Zach Etienne
 
 The `Induction` gem provides several functions assist with computing the right-hand sides (RHS) for the induction equation. These functions are split between those which are naturally computed in a single direction (flux contributions to $A_i^\mathrm{RHS}$) and those which are direction-independent ($\tilde{\Phi}^\mathrm{RHS}$ and gauge contributions to $A_i^\mathrm{RHS}$). The flux terms require characteristic speeds, which can be computed using functions from the [Flux_Source](Flux_Source-Gem-Guide) gem.
 
-The induction equation is given in terms of the vector potential as
+Choosing the generalized Lorenz gauge, the induction equation is given in terms of the vector and scalar potentials as
 
 $$
-\partial\_t A\_i = \epsilon\_{ijk} v^j \tilde{B^k} - \partial\_i \left( \alpha\Phi - \beta^j A_j \right)
+\begin{aligned}
+\partial\_t A\_i &= \epsilon\_{ijk} v^j \tilde{B^k} - \partial\_i \left( \alpha\Phi - \beta^j A_j \right) \\
+\partial\_t \tilde{\Phi} &= -\partial\_i \left( \alpha \sqrt{\gamma} A^i - \beta^i\tilde{\Phi} \right) - \lambda \alpha \tilde{\Phi}
+\end{aligned}
 $$
 
-where $\Phi$ is the magnetic scalar potential, $\epsilon\_{ijk}$ is the standard permutation symbol, and
+where $\Phi$ is the magnetic scalar potential, $\\tilde{\Phi} \equiv \sqrt{\gamma}\Phi$ is the densitized scalar potential, $\epsilon\_{ijk}$ is the standard permutation symbol, and
 
 $$
 \tilde{B^i} = \sqrt{\gamma} B^i
 $$
 
-is the densitized magnetic field. As seen, this vector potential is the one associated with $\tilde{B}^i$, so computing $B^i$ from $A_i$ requires dividing by $\sqrt{\gamma}$.
+is the densitized magnetic field. As seen, this vector potential is the one associated with $\tilde{B}^i$, so computing $B^i$ from $A_i$ requires dividing by $\sqrt{\gamma}$. The $\lambda$ in the last term of the RHS of $\tilde{\Phi}$ is a parameter introduced by the gauge condition and has units of $[Length]^{-1}$ and is typically set to be $\frac{1.5}{\Delta t_\mathrm{max}}$ where $t_\mathrm{max}$ is the timestep of of the simulation. In simulations with multiple meshes (such as adaptive or fixed mesh refinement grids), this is the timestep of the coarsest grid.
 
 For a full list of provided functions, see the [Induction Function Directory](Induction-Function-Directory).
 
