@@ -32,9 +32,9 @@ To compute the RHS, several considerations have to be made. First, we need to de
 double ghl_HLL_flux_with_B(const double psi6, const ghl_HLL_vars *restrict vars);
 double ghl_HLL_flux_with_Btilde(const ghl_HLL_vars *restrict vars);
 ```
-which directly return the RHS contribution. The flux computation is completely independent of direction, as all the data simply needs to be properly packed into the `HLL_2D_vars` struct. The difference between the two functions is based on whether the staggered $B^i$ is densitized or not. The flux calculation is more naturally computed from the densitized $\tilde{B}$ field, so the function which takes undensitized $B$ needs $\psi^6$ to densitize $B$ internally.
+which directly return the RHS contribution. The flux function is completely independent of direction, as all the data simply needs to be properly packed into the [[ghl_HLL_vars]] struct. The difference between the two functions is based on whether the staggered $B^i$ is densitized or not. The flux calculation is more naturally computed from the densitized $\tilde{B}$ field, so the function which takes undensitized $B$ needs $\psi^6$ to densitize $B$ internally.
 
-The `ghl_HLL_vars` struct is more complicated than most `GRHayL` structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the function documentation before using. These functions requires multiple reconstructions of the velocities to get to the staggered gridpoint of $A_i$, and improperly packing the struct will cause unexpected behavior.
+The [[[ghl_HLL_vars]] struct is more complicated than most `GRHayL` structs due to the cross-product terms that require different coordinates depending on the component of the RHS being computed. As such, it is highly recommended that users read the function documentation before using. These functions requires multiple reconstructions of the velocities to get to the staggered gridpoint of $A_i$, and improperly packing the struct will cause unexpected behavior.
 
 ## Gauge Terms
 
