@@ -23,6 +23,9 @@ void ghl_interpolate_with_cell_centered_ADM(
 - Az_stencil
   - Type: 3D double array
   - Description: A multidimensional array of doubles. This contains a stencil of $A_z$. The stencil is from $(i-1, j-1, k-1)$ to $(i+1, j+1, k+1)$.
+- phitilde
+  - Type: double
+  - Description: value of $\tilde{\Phi}$ at the current (vertex-centered) point
 
 ## Output Arguments:
 - interp_vars
