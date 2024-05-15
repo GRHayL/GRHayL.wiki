@@ -26,7 +26,7 @@ To compute the RHS, several considerations have to be made. First, we need to de
 
 ## Flux Terms
 
-`GRHayL` currently only implements the Harten, Lax, and van Leer (HLL) flux method (see e.g. [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618)). This is provided with the `ghl_HLL_2D_flux` functions:
+`GRHayL` currently only implements the Harten, Lax, and van Leer (HLL) flux method (see e.g. [Del Zanna, Bucciantini & Londrillo](https://arxiv.org/abs/astro-ph/0210618)). This is provided with the `ghl_HLL_flux` functions:
 
 ```c
 double ghl_HLL_flux_with_B(const double psi6, const ghl_HLL_vars *restrict vars);
