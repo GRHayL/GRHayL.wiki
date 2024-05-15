@@ -49,9 +49,17 @@ $$
 \tilde{\Phi}^\mathrm{RHS} = -\partial\_i \left( \alpha \sqrt{\gamma} A^i - \beta^i\tilde{\Phi} \right) - \lambda \alpha \tilde{\Phi}
 $$
 
-using interpolated values of the metric and vector potential. These quantities can be computed using the Induction gem [Interpolators](Induction-Interpolators). The vector potential contribution $$ is just a standard finite difference stencil:
+using interpolated values of the metric and vector potential. These quantities can be computed using the Induction gem [Interpolators](Induction-Interpolators). The vector potential contribution is just a standard finite difference stencil
 
 $$
-\frac{\sqrt{A_i}}{dx^0}
+-\frac{\alpha\sqrt{\gamma}}{dx^i} \partial_i A^i = \alpha\sqrt{\gamma} \left( \frac{A^1\_{(i,j,k)} - A^1\_{(i+1,j,k)}}{\Delta x^1} + \frac{A^2\_{(i,j,k)} - A^2\_{(i,j+1,k)}}{\Delta x^2} + \frac{A^3\_{(i,j,k)} - A^3\_{(i,j,k+1)}}{\Delta x^3} \right)
 $$
 
+while the shift term is instead upwinded in a similar manner to the usual BSSN treatment. For example,
+
+$$
+\partial\_1\beta^1\tilde{\Phi} = \begin{cases} 
+          \frac{1}{2\Delta x^1} \left( \beta^1\_{(i-2,j,k)}\tilde{\Phi}\_{(i-2,j,k)} - 4\beta^1\_{(i-1,j,k)}\tilde{\Phi}\_{(i-1,j,k)} + 3\beta^1\_{(i,j,k)}\tilde{\Phi}\_{(i,j,k)} \right) \ , & \beta^1\_{(i,j,k)} < 0 \\
+          \frac{1}{2\Delta x^1} \left( -\beta^1\_{(i+2,j,k)}\tilde{\Phi}\_{(i+2,j,k)} + 4\beta^1\_{(i+1,j,k)}\tilde{\Phi}\_{(i+1,j,k)} - 3\beta^1\_{(i,j,k)}\tilde{\Phi}\_{(i,j,k)} \right) \ , & \beta^1\_{(i,j,k)} \ge 0
+       \end{cases}
+$$
