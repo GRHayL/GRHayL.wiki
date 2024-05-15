@@ -49,4 +49,9 @@ $$
 \tilde{\Phi}^\mathrm{RHS} = -\partial\_i \left( \alpha \sqrt{\gamma} A^i - \beta^i\tilde{\Phi} \right) - \lambda \alpha \tilde{\Phi}
 $$
 
-using interpolated values of the metric and vector potential. These quantities can be computed using the Induction gem [Interpolators](Induction-Interpolators).
+using interpolated values of the metric and vector potential. These quantities can be computed using the Induction gem [Interpolators](Induction-Interpolators). The vector potential contribution $$ is just a standard finite difference stencil:
+
+$$
+\frac{\sqrt{A_i}}{dx^0}
+$$
+
