@@ -16,4 +16,6 @@
 * [[ghl_apply_conservative_limits]]
 * [[ghl_compute_conservs_and_Tmunu]]
 * [[ghl_compute_conservs]]
+* [[ghl_enforce_primitive_limits_and_compute_u0]]
 * [[ghl_guess_primitives]]
+* [[ghl_undensitize_conservatives]]
