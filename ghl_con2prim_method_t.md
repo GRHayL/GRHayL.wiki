@@ -19,4 +19,4 @@ typedef enum {
 
 # Description
 
-This enum lists all Con2Prim routines. This allows for e.g. the Noble2D Con2Prim routine to be referred to via the `Noble2D` enum variable. This is primarily used in the selection routines [[ghl_con2prim_hybrid_select_method] and [[ghl_con2prim_tabulated_select_method]]. Note that while `Noble1D_entropy2` and the `CerdaDuran` routines are listed, they are not yet fully implemented. Please check the Con2Prim gem for information on which routines are fully validated.
+This enum lists all Con2Prim routines. This allows for e.g. the Noble2D Con2Prim routine to be referred to via the `Noble2D` enum variable. This is primarily used in the selection routines [[ghl_con2prim_hybrid_select_method]] and [[ghl_con2prim_tabulated_select_method]]. Note that while `Noble1D_entropy2` and the `CerdaDuran` routines are listed, they are not yet fully implemented. Please check the Con2Prim gem for information on which routines are fully validated.
