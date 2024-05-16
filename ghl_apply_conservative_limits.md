@@ -81,7 +81,7 @@ To prevent possible [floating-point underflow](https://en.wikipedia.org/wiki/Ari
 
 ## Modifying $\tilde{\tau}$
 
-To start, we enforce that $\tilde{tau} > \tilde{tau}_\mathrm{atm}. Then, we apply the limit to $\tilde{\tau}$ with the conditional
+To start, we enforce that $\tilde{\tau} > \tilde{\tau}_\mathrm{atm}. Then, we apply the limit to $\tilde{\tau}$ with the conditional
 
 $$
 \tilde{\tau} < \frac{\psi^6 B^2}{2}
