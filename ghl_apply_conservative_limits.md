@@ -39,7 +39,7 @@ void ghl_apply_conservative_limits(
 
 # Function Description
 
-The `ghl_apply_conservative_limits` function applies limits to $\tilde{\tau}$ and $\tilde{S\_i}$ based on the work by [Faber _et al._](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.76.104021) and [Etienne _et al._](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.85.064029).
+The `ghl_apply_conservative_limits` function applies limits to $\tilde{\tau}$ and $\tilde{S\_i}$ based on the work by [Faber _et al._](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.76.104021) and [Etienne _et al._](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.85.064029). The diagnostics struct records whether any limits were applied in the `tau_fix` and `Stilde_fix` elements.
 
 The only primitive that needs to be provided is `prims->BU` (this is used before the Con2Prim solver, so $B^i$ is the only available primitive).
 
