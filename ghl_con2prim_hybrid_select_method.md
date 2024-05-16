@@ -1,0 +1,55 @@
+# ghl_con2prim_hybrid_select_method
+
+```c
+int ghl_con2prim_hybrid_select_method(
+      const ghl_con2prim_method_t c2p_key,
+      const ghl_parameters *restrict params,
+      const ghl_eos_parameters *restrict eos,
+      const ghl_metric_quantities *restrict ADM_metric,
+      const ghl_ADM_aux_quantities *restrict metric_aux,
+      const ghl_conservative_quantities *restrict cons,
+      ghl_primitive_quantities *restrict prims,
+      ghl_con2prim_diagnostics *restrict diagnostics)
+```
+
+## Input Arguments:
+- params
+  - Type: `ghl_parameters`*
+  - Description: A pointer to a [[ghl_parameters]] struct
+- eos
+  - Type: ghl_eos_parameters*
+  - Description: pointer to a [[ghl_eos_parameters]] struct
+- ADM_metric
+  - Type: `ghl_metric_quantities`*
+  - Description: A pointer to a [[ghl_metric_quantities]] struct containing the ADM metric
+- metric_aux
+  - Type: `ghl_ADM_aux_quantities`*
+  - Description: A pointer to a [[ghl_ADM_aux_quantities]] struct
+- cons_undens
+  - Type: `ghl_conservative_quantities`*
+  - Description: A pointer to a [[ghl_conservative_quantities]] struct containing undensitized conservatives
+- prims
+  - Type: `ghl_primitive_quantities`*
+  - Description: A pointer to a [[ghl_primitive_quantities]] struct containing an initial guess
+
+## Output Arguments:
+- prims
+  - Type: `ghl_primitive_quantities`*
+  - Description: A pointer to a [[ghl_primitive_quantities]] struct containing the recovered primitives
+- diagnostics
+  - Type: `ghl_con2prim_diagnostics`*
+  - Description: pointer to [[ghl_con2prim_diagnostics]] struct
+
+## Returns `int`
+
+Returns success/failure mode of the Con2Prim routine:
+
+- `retval = 0` &rarr; success
+
+- `retval > 0` &rarr; Con2Prim routine failed
+
+- `retval = -1` &rarr; invalid `c2p_key` value
+
+# Function Description
+
+This routine calls a single Con2Prim routine that is compatible with the hybrid EOS. The exact routine is determined by `c2p_key`, and the type [[ghl_con2prim_method_t]] is an enum containing all the possible Con2Prim routines provided by GRHayL. If an invalid routine is selected (i.e. a routine that only works with tabulated EOS), then this function immediately returns `-1`.
