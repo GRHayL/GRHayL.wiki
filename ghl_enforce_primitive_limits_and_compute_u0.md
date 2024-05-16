@@ -1,12 +1,11 @@
 # ghl_enforce_primitive_limits_and_compute_u0
 
 ```c
-void ghl_enforce_primitive_limits_and_compute_u0(
+bool ghl_enforce_primitive_limits_and_compute_u0(
     const ghl_parameters *restrict params,
     const ghl_eos_parameters *restrict eos,
     const ghl_metric_quantities *restrict ADM_metric,
-    ghl_primitive_quantities *restrict prims,
-    int *restrict speed_limited)
+    ghl_primitive_quantities *restrict prims)
 ```
 
 ## Input Arguments:
@@ -28,11 +27,46 @@ void ghl_enforce_primitive_limits_and_compute_u0(
   - Type: `ghl_primitive_quantities`*
   - Description: A pointer to a [[ghl_primitive_quantities]] struct
 
+## Returns `bool`
 
-## Returns `void`
+Returns whether or not a speed limit was triggered in [[ghl_limit_v_and_compute_u0]].
 
 # Function Description
 
-The `ghl_enforce_primitive_limits_and_compute_u0` function uses the EOS information in `eos` to apply simulation limits to the primitives in `prims`.
+The `ghl_enforce_primitive_limits_and_compute_u0` function uses the EOS information in `eos` to apply simulation limits to the primitives in `prims`. The exact prescription here depends on the active EOS.
 
-TODO
+## Simple EOS
+
+This EOS just applies the limits given when initialized the `eos` struct. More specifically, it enforces that
+
+$$
+\begin{aligned}
+\rho_\mathrm{min} <= &\rho <= \rho_\mathrm{max} \\
+P_\mathrm{min} <= &P <= P_\mathrm{max}
+\end{aligned}
+$$
+
+and then computes $\epsilon$ and $S$.
+
+## Hybrid EOS
+
+This EOS is a more complicated version of the previous and uses the cold pressure computed from the density instead of an explicitly prescribed limit. The density is the same:
+
+$$
+\rho_\mathrm{min} <= \rho <= \rho_\mathrm{max}
+$$
+
+The minimum pressure is just the computed value for $P_\mathrm{cold}$, but the maximum pressure is more complicated. First, we approximate whether we are inside the horizon using the parameter `psi6threshold`:
+
+$$
+\mathrm{inhorizon} = \sqrt{\gamma} > \mathrm{psi6threshold}
+$$
+
+This is used to set the maximum pressure using
+
+$$
+P_\mathrm{max} = \begin{cases} 
+          10^5 P_\mathrm{cold} \ , & \mathrm{inhorizon\ is\ true} \\
+          100 P_\mathrm{cold} \ , & \mathrm{inhorizon\ is\ false}
+       \end{cases}
+$$
