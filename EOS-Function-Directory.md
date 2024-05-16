@@ -27,6 +27,6 @@ These functions are all defined as pointers. They are set to point to the provid
 * [[ghl_hybrid_set_K_ppoly_and_eps_integ_consts]]
 
 ### Tabulated EOS
-*[[ghl_tabulated_compute_P_eps_from_T]]
-*[[ghl_tabulated_compute_P_eps_S_from_T]]
-*[[ghl_tabulated_enforce_bounds_rho_Ye_T]]
+* [[ghl_tabulated_compute_P_eps_from_T]]
+* [[ghl_tabulated_compute_P_eps_S_from_T]]
+* [[ghl_tabulated_enforce_bounds_rho_Ye_T]]
