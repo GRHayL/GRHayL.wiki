@@ -4,7 +4,7 @@
 typedef struct ghl_con2prim_diagnostics {
   bool tau_fix;
   bool Stilde_fix;
-  int speed_limited;
+  bool speed_limited;
   ghl_con2prim_method_t which_routine;
   bool backup[3];
   int n_iter;
