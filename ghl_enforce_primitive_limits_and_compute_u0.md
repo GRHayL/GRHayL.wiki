@@ -33,7 +33,7 @@ Returns whether or not a speed limit was triggered in [[ghl_limit_v_and_compute_
 
 # Function Description
 
-The `ghl_enforce_primitive_limits_and_compute_u0` function uses the EOS information in `eos` to apply simulation limits to the primitives in `prims`. The exact prescription here depends on the active EOS.
+The `ghl_enforce_primitive_limits_and_compute_u0` function uses the EOS information in `eos` to apply simulation limits to the primitives in `prims`. The exact prescription here depends on the active EOS. Regardless of EOS, the final step uses [[ghl_limit_v_and_compute_u0]] to compute the velocities and the zeroth component of the 4-velocity $u^0$, which is needed to compute $T_{\mu\nu}$ and the conservatives.
 
 ## Simple EOS
 
