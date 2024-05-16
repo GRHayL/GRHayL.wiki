@@ -41,8 +41,8 @@ This EOS just applies the limits given when initialized the `eos` struct. More s
 
 $$
 \begin{aligned}
-\rho_\mathrm{min} <= &\rho <= \rho_\mathrm{max} \\
-P_\mathrm{min} <= &P <= P_\mathrm{max}
+\rho\_\mathrm{min} <= &\rho <= \rho\_\mathrm{max} \\
+P\_\mathrm{min} <= &P <= P\_\mathrm{max}
 \end{aligned}
 $$
 
@@ -53,7 +53,7 @@ and then computes $\epsilon$ and $S$.
 This EOS is a more complicated version of the previous and uses the cold pressure computed from the density instead of an explicitly prescribed limit. The density is the same:
 
 $$
-\rho_\mathrm{min} <= \rho <= \rho_\mathrm{max}
+\rho\_\mathrm{min} <= \rho <= \rho\_\mathrm{max}
 $$
 
 The minimum pressure is just the computed value for $P_\mathrm{cold}$, but the maximum pressure is more complicated. First, we approximate whether we are inside the horizon using the parameter `psi6threshold`:
@@ -65,8 +65,23 @@ $$
 This is used to set the maximum pressure using
 
 $$
-P_\mathrm{max} = \begin{cases} 
-          10^5 P_\mathrm{cold} \ , & \mathrm{inhorizon\ is\ true} \\
-          100 P_\mathrm{cold} \ , & \mathrm{inhorizon\ is\ false}
+P\_\mathrm{max} = \begin{cases} 
+          10^5 P\_\mathrm{cold} \ , & \mathrm{inhorizon\ is\ true} \\
+          100 P\_\mathrm{cold} \ , & \mathrm{inhorizon\ is\ false}
        \end{cases}
 $$
+
+The pressure ceiling is only applied if both of the following conditions are true
+
+$$
+\begin{aligned}
+P &> P\_\mathrm{max} \\
+\rho > 100 \rho\_\mathrm{atm}\ &\mathrm{OR}\ \mathrm{inhorizon}
+\end{aligned}
+$$
+
+Finally, $\epsilon$ and $S$ are computed.
+
+## Tabulated EOS
+
+For this case, limits are applied to $\rho$, $Y_e$, and $T$ by using [[ghl_tabulated_enforce_bounds_rho_Ye_T]]. Then, $P$ and $\epsilon$ are computed using [[ghl_tabulated_compute_P_eps_from_T]]. If entropy is being evolved, the $S$ is also computed by instead using the function [[ghl_tabulated_compute_P_eps_S_from_T]].
