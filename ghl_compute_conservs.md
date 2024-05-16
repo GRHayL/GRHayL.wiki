@@ -28,4 +28,4 @@ void ghl_compute_conservs(
 
 # Function Description
 
-The `ghl_compute_conservs` function computes the conservative variables from the primitive variables. Since this function is identical to `ghl_compute_conservs_and_Tmunu` except for the calculation of $T_\mu\nu$, we refer users to that function's [documentation](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_conservs_and_Tmunu) for further details.
+The `ghl_compute_conservs` function computes the conservative variables from the primitive variables. Since this function is identical to `ghl_compute_conservs_and_Tmunu` except for the calculation of $T_{\mu\nu}$, we refer users to that function's [documentation](https://github.com/GRHayL/GRHayL/wiki/ghl_compute_conservs_and_Tmunu) for further details.
