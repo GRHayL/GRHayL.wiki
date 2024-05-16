@@ -43,9 +43,9 @@ ghl_hybrid_Font1D(
 
 Returns success/failure mode of the Con2Prim routine:
 
-- 0 -> success
+- 0 &rarr; success
 
-- 1 -> failed to converge
+- 1 &rarr; failed to converge
 
 # Function Description
 
