@@ -10,7 +10,7 @@ void ghl_undensitize_conservatives(
 ## Input Arguments:
 - psi6
   - Type: double
-  - Description: the square root of the determinant $\sqrt{\gamma}$
+  - Description: the square root of the 3-metric determinant $\sqrt{\gamma}$
 - cons
   - Type: `ghl_conservative_quantities`*
   - Description: pointer to [[ghl_conservative_quantities]] struct
