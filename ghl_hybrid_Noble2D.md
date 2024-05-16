@@ -43,19 +43,19 @@ ghl_hybrid_Noble2D(
 
 Returns success/failure mode of the Con2Prim routine:
 
-- 0 -> success
+- 0 &rarr; success
 
-- 1 -> initial $v^2 < 0$ with initial primitive guess;
+- 1 &rarr; initial $v^2 < 0$ with initial primitive guess;
 
-- 2 -> Newton-Raphson solver did not converge to a solution with the given tolerances
+- 2 &rarr; Newton-Raphson solver did not converge to a solution with the given tolerances
 
-- 3 -> Newton-Raphson procedure encountered a numerical divergence (occurrence of "nan" or "+/-inf")
+- 3 &rarr; Newton-Raphson procedure encountered a numerical divergence (occurrence of "nan" or "+/-inf")
 
-- 4 -> $Z<0$ or $Z>1e20$
+- 4 &rarr; $Z<0$ or $Z>1e20$
 
-- 5 -> v^2 < 0 returned by the Newton-Raphson solver
+- 5 &rarr; v^2 < 0 returned by the Newton-Raphson solver
 
-- 6 -> computed pressure is negative
+- 6 &rarr; computed pressure is negative
 
 # Function Description
 
