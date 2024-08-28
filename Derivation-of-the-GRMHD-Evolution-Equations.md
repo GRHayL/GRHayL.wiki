@@ -241,7 +241,7 @@ $$
 \mathbf{P} = \left\( \rho\_b, P, v^i, B^i \right\)
 $$
 
-where $\rho_b$ is the fluid rest-mass density, $P$ is the pressure, $v^i$ is the rescaled three-velocity $u^i/u^0$, and $B^i$ is the magnetic field. An important sidenote here is that different GRMHD codes define different velocities. As an example, the widely used GRHydro thorn in the Einstein Toolkit uses the Valencia formalism defined by
+where $\rho_b$ is the fluid rest-mass density, $P$ is the pressure, $v^i = u^i/u^0$ is the rescaled three-velocity, and $B^i$ is the magnetic field. An important sidenote here is that different GRMHD codes define different velocities. As an example, the widely used GRHydro thorn in the Einstein Toolkit uses the Valencia formalism defined by
 
 $$
 \tilde{v}^i = \frac{u^i}{W} + \frac{\beta^i}{\alpha}
