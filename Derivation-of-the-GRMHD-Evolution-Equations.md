@@ -244,10 +244,10 @@ $$
 where $\rho_b$ is the fluid rest-mass density, $P$ is the pressure, $v^i$ is the rescaled three-velocity $u^i/u^0$, and $B^i$ is the magnetic field. An important sidenote here is that different GRMHD codes define different velocities. As an example, the widely used GRHydro thorn in the Einstein Toolkit uses the Valencia formalism defined by
 
 $$
-\tilde{u}^i = \frac{u^i}{W} + \frac{\beta^i}{\alpha}
+\tilde{v}^i = \frac{u^i}{W} + \frac{\beta^i}{\alpha}
 $$
 
-where $W=\sqrt{1-\tilde{u}^i \tilde{u}_i}$ is the Lorentz factor. The quantity $v^i$ used by IllinoisGRMHD is **not** the Valencia three-velocity, so those interested in seeing more about the Valencia formulation of the evolution equations can look to the [GRHydro paper](https://arxiv.org/abs/1304.5544) and its references.
+where $W=\sqrt{1-\tilde{v}^i \tilde{v}_i}$ is the Lorentz factor. The quantity $v^i$ used by IllinoisGRMHD is **not** the Valencia three-velocity, so those interested in seeing more about the Valencia formulation of the evolution equations can look to the [GRHydro paper](https://arxiv.org/abs/1304.5544) and its references.
 
 The second set, the conservative variables, are
 
