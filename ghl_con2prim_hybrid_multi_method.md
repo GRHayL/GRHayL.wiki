@@ -6,7 +6,7 @@ int ghl_con2prim_hybrid_multi_method(
       const ghl_eos_parameters *restrict eos,
       const ghl_metric_quantities *restrict ADM_metric,
       const ghl_ADM_aux_quantities *restrict metric_aux,
-      const ghl_conservative_quantities *restrict cons,
+      const ghl_conservative_quantities *restrict cons_undens,
       ghl_primitive_quantities *restrict prims,
       ghl_con2prim_diagnostics *restrict diagnostics)
 ```
